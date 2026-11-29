@@ -29,7 +29,7 @@ const TEMPLATE_OPTIONS: { type: EmailTemplateType; label: string; icon: any; col
   { type: "HIRED", label: "Job Offer / Hired", icon: CheckCircle2, color: "bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200 dark:bg-emerald-950/80 dark:text-emerald-200 dark:border-emerald-700 dark:hover:bg-emerald-900/80" },
   { type: "APPROVED", label: "Shortlist Candidate", icon: Star, color: "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/80 dark:hover:bg-emerald-900/60" },
   { type: "INTERVIEW", label: "Invite for Interview", icon: Calendar, color: "bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800/80 dark:hover:bg-purple-900/60" },
-  { type: "REVIEWING", label: "Under Active Review", icon: Search, color: "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/80 dark:hover:bg-blue-900/60" },
+  { type: "REVIEWING", label: "Under Active Review", icon: Search, color: "bg-brand-50 text-brand-700 border-brand-200 hover:bg-brand-100 dark:bg-brand-950/60 dark:text-brand-300 dark:border-brand-800/80 dark:hover:bg-brand-900/60" },
   { type: "REJECTED", label: "Rejection Notice", icon: XCircle, color: "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/80 dark:hover:bg-rose-900/60" },
   { type: "CUSTOM", label: "Custom Message", icon: MessageSquare, color: "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 dark:bg-slate-800/60 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-800" },
 ];
@@ -167,10 +167,10 @@ export function EmailComposerModal({
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.96 }}
-          className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] text-slate-900 dark:text-slate-100 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+          className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] text-slate-900 dark:text-slate-100 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
         >
           {/* Executive Header with Official Clickpoint Logo */}
-          <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-[#131927] flex items-center justify-between">
+          <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-[#0E1426] flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img
                 src={emailLogoSrc}
@@ -198,13 +198,13 @@ export function EmailComposerModal({
           </div>
 
           {/* Subheader Tabs: Edit vs Preview */}
-          <div className="px-6 py-2.5 bg-slate-50 dark:bg-[#0b0f19] border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <div className="px-6 py-2.5 bg-slate-50 dark:bg-[#070A14] border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-1 bg-slate-200/80 dark:bg-slate-800/90 p-1 rounded-xl">
               <button
                 onClick={() => setActiveTab("edit")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
                   activeTab === "edit"
-                    ? "bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-sm"
+                    ? "bg-white dark:bg-brand-600 text-slate-900 dark:text-white shadow-sm"
                     : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
@@ -215,7 +215,7 @@ export function EmailComposerModal({
                 onClick={() => setActiveTab("preview")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
                   activeTab === "preview"
-                    ? "bg-white dark:bg-blue-600 text-slate-900 dark:text-white shadow-sm"
+                    ? "bg-white dark:bg-brand-600 text-slate-900 dark:text-white shadow-sm"
                     : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
@@ -268,17 +268,17 @@ export function EmailComposerModal({
                             <span className="truncate">{label}</span>
                           </div>
                           {isAlreadySent && (
-                            <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 shrink-0">
+                            <span className="text-[9px] font-semibold uppercase px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 shrink-0">
                               Sent ✓
                             </span>
                           )}
                           {isLockedByHired && !isAlreadySent && (
-                            <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 shrink-0">
+                            <span className="text-[9px] font-semibold uppercase px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 shrink-0">
                               Locked
                             </span>
                           )}
                           {isLockedByRejected && !isAlreadySent && (
-                            <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-400 shrink-0">
+                            <span className="text-[9px] font-semibold uppercase px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-400 shrink-0">
                               Locked
                             </span>
                           )}
@@ -297,7 +297,7 @@ export function EmailComposerModal({
                     value={customSubject}
                     onChange={(e) => setCustomSubject(e.target.value)}
                     placeholder="Enter email subject line..."
-                    className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
+                    className="w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070A14] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
                   />
                 </div>
 
@@ -311,13 +311,13 @@ export function EmailComposerModal({
                     value={customMessage}
                     onChange={(e) => setCustomMessage(e.target.value)}
                     placeholder="Type your official message to the applicant..."
-                    className="w-full px-3.5 py-3 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 leading-relaxed font-sans shadow-sm"
+                    className="w-full px-3.5 py-3 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070A14] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 leading-relaxed font-sans shadow-sm"
                   />
                 </div>
 
                 {/* Status Sync Checkbox */}
                 {emailType !== "CUSTOM" && emailType !== "INTERVIEW" && (
-                  <label className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
+                  <label className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-[#070A14] border border-slate-100 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={updateStatusWithEmail}
@@ -341,8 +341,8 @@ export function EmailComposerModal({
               </>
             ) : (
               /* Live Email Preview Box (Matching Candidate Inbox View) */
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#080b11] p-5 sm:p-6 space-y-4 shadow-inner">
-                <div className="bg-white dark:bg-[#131c31] rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 space-y-4 shadow-sm">
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#05070F] p-5 sm:p-6 space-y-4 shadow-inner">
+                <div className="bg-white dark:bg-[#0E1426] rounded-xl border border-slate-200 dark:border-slate-700/80 p-5 sm:p-6 space-y-4 shadow-sm">
                   {/* Email Header in Preview */}
                   <div className="border-b border-slate-100 dark:border-slate-800/80 pb-4 flex items-center justify-between">
                     <img
@@ -381,7 +381,7 @@ export function EmailComposerModal({
           </div>
 
           {/* Modal Footer */}
-          <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] flex items-center justify-between">
+          <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] flex items-center justify-between">
             <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
               Verified Gmail SMTP Dispatch

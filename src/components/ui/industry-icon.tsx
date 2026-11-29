@@ -414,7 +414,7 @@ export function IndustryIconPicker({
   return (
     <div className="space-y-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0e1422] p-4">
       {/* Top Banner: Selected Icon Preview & Quick Clear */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-white dark:bg-[#10162A] border border-slate-200/80 dark:border-slate-800 shadow-xs">
         <div className="flex items-center gap-3">
           <div className="h-11 w-11 rounded-xl bg-violet-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-violet-500/20">
             <CurrentIcon className="h-6 w-6" />
@@ -455,7 +455,7 @@ export function IndustryIconPicker({
           placeholder="Search icons by keyword (e.g. wallet, hospital, cart, server, ai, truck, robot)..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-violet-500"
+          className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#080B16] pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-violet-500"
         />
         {search && (
           <button
@@ -478,7 +478,7 @@ export function IndustryIconPicker({
             className={`px-2.5 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap transition-all cursor-pointer ${
               selectedCategory === cat
                 ? "bg-violet-600 text-white shadow-xs"
-                : "bg-white dark:bg-[#131927] border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-violet-300"
+                : "bg-white dark:bg-[#10162A] border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-violet-300"
             }`}
           >
             {cat}
@@ -500,7 +500,7 @@ export function IndustryIconPicker({
               className={`p-2.5 rounded-xl border flex flex-col items-center justify-center gap-1.5 text-center transition-all cursor-pointer relative group ${
                 isSelected
                   ? "bg-violet-50 dark:bg-violet-950/40 border-violet-600 dark:border-violet-500 ring-2 ring-violet-500/30 text-violet-700 dark:text-violet-300 shadow-xs"
-                  : "bg-white dark:bg-[#131927] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-violet-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                  : "bg-white dark:bg-[#10162A] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-violet-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/40"
               }`}
               title={`${item.name} (${item.category})`}
             >

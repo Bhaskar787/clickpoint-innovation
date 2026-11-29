@@ -23,7 +23,7 @@ export function BrowserErrorState({
   })();
 
   return (
-    <div className="absolute inset-0 z-30 flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-[#070b16] text-slate-800 dark:text-slate-200 select-none overflow-y-auto">
+    <div className="absolute inset-0 z-30 flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-[#05070F] text-slate-800 dark:text-slate-200 select-none overflow-y-auto">
       {/* Safari-Inspired Protection Card */}
       <div className="w-full max-w-md p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#0e1426] border border-slate-200/80 dark:border-white/10 shadow-2xl flex flex-col items-center text-center space-y-4">
         

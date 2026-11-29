@@ -65,12 +65,12 @@ export function AdminSidebar({
       )}
 
       <aside
-        className={`fixed top-0 left-0 z-50 h-screen bg-white dark:bg-[#131927] border-r border-slate-200/80 dark:border-slate-800 flex flex-col justify-between transition-all duration-300 ${
+        className={`surface-night fixed top-0 left-0 z-50 h-screen border-r border-white/[0.06] flex flex-col justify-between transition-all duration-300 ${
           mobileOpen ? "translate-x-0 w-64 shadow-2xl" : "-translate-x-full lg:translate-x-0"
         } ${collapsed ? "lg:w-20" : "lg:w-64"}`}
       >
         {/* Sidebar Header & Brand Logo */}
-        <div className="h-16 shrink-0 flex items-center justify-between px-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="h-16 shrink-0 flex items-center justify-between px-5 border-b border-white/[0.06]">
           <Link href="/" className="flex items-center gap-2 overflow-hidden">
             {!collapsed ? (
               <Image
@@ -97,7 +97,7 @@ export function AdminSidebar({
 
           <button
             onClick={() => setMobileOpen(false)}
-            className="lg:hidden p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="lg:hidden flex h-9 w-9 items-center justify-center rounded-full text-white/60 hover:bg-white/10 hover:text-white transition-colors"
             aria-label="Close menu drawer"
           >
             <X className="h-5 w-5" />
@@ -105,11 +105,11 @@ export function AdminSidebar({
         </div>
 
         {/* Navigation Items List */}
-        <div className="flex-1 overflow-y-auto min-h-0 py-4 px-3 space-y-6 [scrollbar-width:thin] [scrollbar-color:rgba(148,163,184,0.3)_transparent]">
+        <div className="flex-1 overflow-y-auto min-h-0 py-4 px-3 space-y-6 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.15)_transparent]">
           {navItems.map((group) => (
             <div key={group.group}>
               {!collapsed && (
-                <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 truncate">
+                <p className="px-3 text-[10px] font-medium uppercase tracking-[0.18em] text-white/35 mb-2.5 truncate">
                   {group.group}
                 </p>
               )}
@@ -125,10 +125,10 @@ export function AdminSidebar({
                           setSelectedSectionId(null);
                           setMobileOpen(false);
                         }}
-                        className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all ${
+                        className={`relative w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors ${
                           isActive
-                            ? "bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800/40 shadow-xs"
-                            : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100"
+                            ? "bg-white/[0.08] text-white before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-accent-500 [&>svg]:text-accent-400"
+                            : "text-white/60 hover:bg-white/[0.05] hover:text-white"
                         }`}
                         title={collapsed ? item.label : undefined}
                       >
@@ -138,12 +138,12 @@ export function AdminSidebar({
                             <span className="truncate">{item.label}</span>
                             {item.badge && (
                               <span
-                                className={`ml-2 rounded-full px-2 py-0.5 text-[9px] font-extrabold shrink-0 ${
+                                className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold shrink-0 ${
                                   item.id === "testimonials-page"
-                                    ? "bg-amber-500 text-white animate-pulse shadow-sm"
+                                    ? "bg-accent-500 text-night"
                                     : item.id === "job-applied"
-                                    ? "bg-emerald-500 text-white animate-pulse shadow-sm"
-                                    : "bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300"
+                                    ? "bg-emerald-400 text-night"
+                                    : "bg-white/10 text-white/70"
                                 }`}
                               >
                                 {item.badge}
@@ -161,17 +161,17 @@ export function AdminSidebar({
         </div>
 
         {/* Desktop Collapsed Toggle */}
-        <div className="shrink-0 p-3 border-t border-slate-100 dark:border-slate-800 hidden lg:block">
+        <div className="shrink-0 p-3 border-t border-white/[0.06] hidden lg:block">
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="w-full flex items-center justify-center gap-2 rounded-xl py-2 px-3 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="w-full flex items-center justify-center gap-2 rounded-lg py-2.5 px-3 text-[12px] font-medium text-white/50 hover:bg-white/[0.05] hover:text-white transition-colors"
           >
             {collapsed ? (
               <ChevronRight className="h-4 w-4" />
             ) : (
               <>
                 <ChevronLeft className="h-4 w-4" />
-                <span>Collapsed View</span>
+                <span>Collapse sidebar</span>
               </>
             )}
           </button>

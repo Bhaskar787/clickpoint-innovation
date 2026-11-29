@@ -2,12 +2,13 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { HelpCircle, ChevronDown, ArrowRight, MessageSquare, Phone } from "lucide-react";
+import { Plus, ArrowUpRight, Phone } from "lucide-react";
 import QuickEnquiryModal from "@/components/common/quick-enquiry-modal";
 import { FaqItem } from "@/types";
 
 import { DEFAULT_LANDING_DATA, DEFAULT_FAQ_HEADER } from "@/data/default-landing-data";
 
+import { MaskReveal } from "@/components/common/mask-reveal";
 const STACK_TOP = 80; // px top sticky offset right under navbar (navbar height ~64px-72px)
 const STACK_OFFSET = 12; // px stacked card offset
 const MAX_DEPTH = 5;
@@ -159,36 +160,30 @@ export default function FaqSection({
   const telHref = `tel:${phone.replace(/[^+\d]/g, "")}`;
 
   return (
-    <section id="faq" className="relative py-20 lg:py-28 bg-cloud-100/60 dark:bg-[#0f172a]/50 border-t border-slate-200/60 dark:border-slate-800/40 transition-colors duration-300">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section id="faq" className="relative py-24 lg:py-36">
+      <div className="container">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <div className="max-w-2xl">
-            <div className="section-badge mb-3 inline-flex items-center gap-2 rounded-full border border-violet-200 dark:border-slate-800 bg-violet-50 dark:bg-slate-800 px-3.5 py-1 text-violet-600 dark:text-violet-300">
-              <HelpCircle className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
-              {headerContent.badge || "Interactive Knowledgebase"}
-            </div>
-            <h2 className="section-title text-ink dark:text-white">
-              {headerContent.title}{" "}
-              {headerContent.titleHighlight && (
-                <span className="text-violet-600 dark:text-[#f58220]">
-                  {headerContent.titleHighlight}
-                </span>
-              )}
-            </h2>
-            <p className="mt-3 section-subtitle text-ink/70 dark:text-slate-300">
+        <p className="eyebrow text-ink/60 dark:text-white/60">
+          <span className="h-1.5 w-1.5 bg-accent-500" aria-hidden="true" />
+          {headerContent.badge || "Interactive Knowledgebase"}
+        </p>
+        <div className="mb-14 mt-8 grid gap-8 lg:mb-20 lg:grid-cols-12 lg:gap-12">
+          <h2 className="display-md text-ink dark:text-white lg:col-span-7">
+<MaskReveal>
+            {headerContent.title}{" "}
+            {headerContent.titleHighlight && (
+              <span className="text-brand-600 dark:text-accent-500">{headerContent.titleHighlight}</span>
+            )}
+          </MaskReveal>
+</h2>
+          <div className="flex flex-col gap-6 lg:col-span-4 lg:col-start-9 lg:self-end">
+            <p className="text-[16px] leading-relaxed text-ink/65 dark:text-white/65">
               {headerContent.subtitle || "Scroll down to watch our stacked FAQ cards settle in place as you explore answers."}
             </p>
+            <Link href="/faqs" className="btn-pill btn-pill-ghost-dark self-start">
+              View all FAQs
+            </Link>
           </div>
-
-          <Link
-            href="/faqs"
-            className="inline-flex items-center gap-2 rounded-full border border-violet-200 dark:border-slate-800 bg-white dark:bg-slate-800 px-5 py-2.5 text-fluid-sm font-bold text-violet-600 dark:text-violet-300 transition-all hover:bg-violet-600 hover:text-white hover:shadow-lg hover:shadow-violet-600/25 shrink-0 group"
-          >
-            <span>View All FAQs</span>
-            <ArrowRight className="h-4 w-4 text-violet-600 dark:text-violet-300 group-hover:text-white" />
-          </Link>
         </div>
 
         {/* 2-Column Layout: Stacking Cards on Left + Sticky Guidance Box on Right */}
@@ -215,10 +210,10 @@ export default function FaqSection({
                 >
                   <div
                     ref={(el) => { cardRefs.current[i] = el; }}
-                    className={`relative rounded-sm border transition-[border-color,box-shadow,background-color] duration-200 ${
+                    className={`relative rounded-xl border transition-[border-color,box-shadow,background-color] duration-300 ${
                       isOpen
-                        ? "border-violet-500 dark:border-violet-400 bg-white dark:bg-[#131c31] shadow-sm"
-                        : "border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] hover:border-slate-300 dark:hover:border-white/[0.16]"
+                        ? "border-brand-600 bg-white shadow-[0_20px_50px_-25px_rgba(34,57,169,0.35)] dark:border-accent-500 dark:bg-night-800"
+                        : "border-ink/10 bg-white hover:border-ink/25 dark:border-white/10 dark:bg-night-800 dark:hover:border-white/25"
                     }`}
                     style={{
                       transform: `translateY(${liftY}px) scale(${scale})`,
@@ -228,7 +223,7 @@ export default function FaqSection({
                     {dim > 0 && (
                       <div
                         aria-hidden
-                        className="absolute inset-0 rounded-sm bg-slate-900 pointer-events-none transition-opacity duration-300"
+                        className="absolute inset-0 rounded-xl bg-night pointer-events-none transition-opacity duration-300"
                         style={{ opacity: dim }}
                       />
                     )}
@@ -243,19 +238,24 @@ export default function FaqSection({
                           setOpenIndex(i);
                         }
                       }}
-                      className={`w-full flex items-center justify-between p-5 ${isOpen ? "pb-2.5" : ""} text-left font-sans text-[16px] font-semibold text-ink dark:text-white hover:text-violet-600 dark:hover:text-violet-300 transition-colors cursor-pointer`}
+                      className={`group/q w-full flex items-center justify-between gap-4 p-5 sm:p-6 ${isOpen ? "pb-3 sm:pb-3" : ""} text-left text-[16px] sm:text-[17px] font-medium tracking-tight text-ink dark:text-white transition-colors cursor-pointer`}
                     >
-                      <div className="flex items-center gap-3 pr-2">
-                        <span className="rounded-xs bg-violet-100 dark:bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-violet-700 dark:text-violet-300 shrink-0 border border-violet-200 dark:border-white/[0.08]">
+                      <div className="min-w-0 pr-2">
+                        <span className="block text-[10px] font-medium uppercase tracking-[0.16em] text-ink/40 dark:text-white/40">
                           {faq.category}
                         </span>
-                        <span className="text-ink dark:text-white">{faq.question}</span>
+                        <span className="mt-1.5 block text-ink transition-colors group-hover/q:text-brand-600 dark:text-white dark:group-hover/q:text-accent-400">{faq.question}</span>
                       </div>
-                      <ChevronDown
-                        className={`h-5 w-5 text-violet-600 dark:text-violet-300 shrink-0 transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : ""
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                          isOpen
+                            ? "rotate-45 border-brand-600 bg-brand-600 text-white dark:border-accent-500 dark:bg-accent-500 dark:text-night"
+                            : "border-ink/15 text-ink dark:border-white/20 dark:text-white"
                         }`}
-                      />
+                        aria-hidden="true"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </span>
                     </button>
 
                     <div
@@ -264,7 +264,7 @@ export default function FaqSection({
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-5 pb-5 pt-0 text-[14px] text-ink/75 dark:text-slate-300 leading-relaxed">
+                        <div className="px-5 pb-6 pt-0 text-[15px] leading-relaxed text-ink/65 dark:text-white/65 sm:px-6">
                           {faq.answer}
                         </div>
                       </div>
@@ -280,34 +280,29 @@ export default function FaqSection({
 
           {/* Right Column: Sticky Guidance Box (8px radius, 24px padding) */}
           <aside className="sticky top-28 self-start">
-            <div className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-sm space-y-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-violet-600 text-white shadow-sm">
-                <MessageSquare className="h-5 w-5" />
-              </div>
+            <div className="surface-night grain relative overflow-hidden rounded-2xl p-7">
+              <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-600/40 blur-3xl" />
+              <span className="bracket-label relative text-white/75">Talk to an architect</span>
+              <h3 className="relative mt-6 font-display text-[24px] font-medium leading-tight tracking-tight text-white">
+                Need personal guidance?
+              </h3>
+              <p className="relative mt-3 text-[14px] leading-relaxed text-white/60">
+                Our principal engineering architects are ready to evaluate your software architecture and project scope.
+              </p>
 
-              <div>
-                <h3 className="text-[18px] font-semibold text-ink dark:text-white">Need personal guidance?</h3>
-                <p className="mt-1 text-[14px] text-ink/70 dark:text-slate-300 leading-relaxed">
-                  Our principal engineering architects are ready to evaluate your software architecture and project scope.
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 dark:border-white/[0.08] space-y-2 text-[13px]">
-                <a href={telHref} className="flex items-center gap-2 font-semibold text-ink dark:text-white hover:text-violet-600 dark:hover:text-violet-300 transition-colors">
-                  <Phone className="h-3.5 w-3.5 text-violet-600" />
+              <div className="relative mt-6 space-y-1.5 border-t border-white/10 pt-5">
+                <a href={telHref} className="flex items-center gap-2 text-[15px] font-medium text-white transition-colors hover:text-accent-400">
+                  <Phone className="h-4 w-4 text-accent-400" aria-hidden="true" />
                   <span>{phone}</span>
                 </a>
-                <p className="text-[12px] text-ink/50 dark:text-slate-400">
-                  {phoneSubtext}
-                </p>
+                <p className="text-[12px] text-white/45">{phoneSubtext}</p>
               </div>
 
-              <button
-                onClick={() => setQuickEnquiryOpen(true)}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-violet-600 h-11 px-4 text-[14px] font-semibold text-white shadow-sm hover:bg-violet-700 transition-colors cursor-pointer"
-              >
-                <span>Submit Quick Enquiry</span>
-                <ArrowRight className="h-4 w-4" />
+              <button type="button" onClick={() => setQuickEnquiryOpen(true)} className="btn-pill btn-pill-light relative mt-7 w-full justify-between">
+                Submit quick enquiry
+                <span className="btn-pill-icon">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
               </button>
             </div>
           </aside>

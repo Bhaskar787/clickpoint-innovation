@@ -52,7 +52,7 @@ export default function BlogSection({ initialHeader, initialBlogs }: BlogSection
   const featuredBlogs = initialBlogs && initialBlogs.length > 0 ? blogs : blogs.slice(0, 3);
 
   return (
-    <section id="blog" className="relative py-20 lg:py-28 bg-white dark:bg-[#0b0f19] border-t border-slate-200/60 dark:border-slate-800/40 transition-colors duration-300">
+    <section id="blog" className="relative py-20 lg:py-28 bg-white dark:bg-[#080B16] border-t border-slate-200/60 dark:border-slate-800/40 transition-colors duration-300">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -64,7 +64,7 @@ export default function BlogSection({ initialHeader, initialBlogs }: BlogSection
             </div>
             <h2 className="section-title text-ink dark:text-white">
               {blogHeader.title}{" "}
-              <span className="text-violet-600 dark:text-[#f58220]">
+              <span className="text-violet-600 dark:text-[#FF9B00]">
                 {blogHeader.titleHighlight}
               </span>
             </h2>
@@ -113,7 +113,7 @@ export default function BlogSection({ initialHeader, initialBlogs }: BlogSection
                 transition={{ delay: idx * 0.05, duration: 0.35, ease: "easeOut" }}
                 className="h-full"
               >
-                <div className="h-full group flex flex-col justify-between overflow-hidden rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] shadow-sm transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:-translate-y-0.5">
+                <div className="h-full group flex flex-col justify-between overflow-hidden rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] shadow-sm transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:-translate-y-0.5">
                   <div>
                     {/* Flush Image Container (Aspect 16/9) */}
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">

@@ -436,7 +436,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[250px] py-12 sm:py-20">
-        <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+        <Loader2 className="h-6 w-6 animate-spin text-brand-600" />
       </div>
     );
   }
@@ -459,14 +459,14 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
         {/* Right Column: Active Section Editor Workspace */}
         <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
           {/* Active Section Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-black text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
+                <span className="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
                   #{currentSectionMeta.number}
                 </span>
                 <SectionIcon className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" />
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate">
                   {currentSectionMeta.title}
                 </h3>
               </div>
@@ -524,7 +524,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
               value={headerContent.badge}
               onChange={(e) => setHeaderContent({ ...headerContent, badge: e.target.value })}
               placeholder="e.g. Interactive Knowledgebase"
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
             />
           </div>
 
@@ -537,7 +537,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
               value={headerContent.title}
               onChange={(e) => setHeaderContent({ ...headerContent, title: e.target.value })}
               placeholder="e.g. Frequently Asked"
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
             />
           </div>
 
@@ -550,7 +550,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
               value={headerContent.titleHighlight}
               onChange={(e) => setHeaderContent({ ...headerContent, titleHighlight: e.target.value })}
               placeholder="e.g. Questions"
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-amber-500 font-extrabold"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-amber-500 font-semibold"
             />
           </div>
 
@@ -563,7 +563,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
               value={headerContent.subtitle}
               onChange={(e) => setHeaderContent({ ...headerContent, subtitle: e.target.value })}
               placeholder="e.g. Everything you need to know about our engineering pods..."
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] p-3 text-xs text-slate-900 dark:text-white font-medium"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] p-3 text-xs text-slate-900 dark:text-white font-medium"
             />
           </div>
         </div>
@@ -575,7 +575,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
         <div className="space-y-4">
           <div>
             <h2 className="text-base sm:text-lg font-bold flex items-center gap-2">
-              <FolderPlus className="h-5 w-5 text-blue-600 shrink-0" />
+              <FolderPlus className="h-5 w-5 text-brand-600 shrink-0" />
               FAQ Categories ({categories.length})
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -584,8 +584,8 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
           </div>
 
           {/* Create new category */}
-          <div className="p-3.5 sm:p-4 rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-950/20 space-y-3">
-            <h4 className="text-xs font-bold text-blue-800 dark:text-blue-300 flex items-center gap-1.5">
+          <div className="p-3.5 sm:p-4 rounded-xl border border-brand-200 dark:border-brand-800/50 bg-brand-50 dark:bg-brand-950/20 space-y-3">
+            <h4 className="text-xs font-bold text-brand-800 dark:text-brand-300 flex items-center gap-1.5">
               <FolderPlus className="h-4 w-4 shrink-0" /> Create New Category
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -597,7 +597,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                   onChange={(e) => setNewCategoryName(e.target.value)}
                   placeholder="e.g. Engineering & Stack"
                   onKeyDown={(e) => { if (e.key === "Enter") handleCreateCategory(); }}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                 />
               </div>
               <div>
@@ -607,14 +607,14 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                   value={newCategoryDesc}
                   onChange={(e) => setNewCategoryDesc(e.target.value)}
                   placeholder="Internal note, not shown publicly..."
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                 />
               </div>
             </div>
             <button
               onClick={handleCreateCategory}
               disabled={isSavingCategory}
-              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-600/20 transition-all disabled:opacity-50"
+              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs shadow-md shadow-brand-600/20 transition-all disabled:opacity-50"
             >
               {isSavingCategory ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
               Create Category
@@ -644,21 +644,21 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                         type="text"
                         value={editingCategory.name}
                         onChange={(e) => setEditingCategory({ ...editingCategory, name: e.target.value })}
-                        className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
+                        className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                       />
                       <input
                         type="text"
                         value={editingCategory.description || ""}
                         onChange={(e) => setEditingCategory({ ...editingCategory, description: e.target.value })}
                         placeholder="Description..."
-                        className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
+                        className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                       />
                     </div>
                   ) : (
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs font-bold text-slate-900 dark:text-white truncate">{cat.name}</span>
-                        <span className="rounded-full bg-blue-100 dark:bg-blue-900/40 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300 shrink-0">
+                        <span className="rounded-full bg-brand-100 dark:bg-brand-900/40 px-2 py-0.5 text-[10px] font-bold text-brand-700 dark:text-brand-300 shrink-0">
                           {cat._count?.faqs ?? 0} FAQs
                         </span>
                       </div>
@@ -674,7 +674,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                         <button
                           onClick={handleUpdateCategory}
                           disabled={isSavingCategory}
-                          className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-50"
+                          className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 disabled:opacity-50"
                         >
                           {isSavingCategory ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
                           Save
@@ -717,7 +717,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
             <div>
               <h2 className="text-base sm:text-lg font-bold flex items-center gap-2">
-                <HelpCircle className="h-5 w-5 text-blue-600 shrink-0" />
+                <HelpCircle className="h-5 w-5 text-brand-600 shrink-0" />
                 FAQs Manager ({faqs.length})
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -728,7 +728,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
               onClick={openCreateForm}
               disabled={categories.length === 0}
               title={categories.length === 0 ? "Create a category first" : undefined}
-              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/20 shrink-0"
+              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 shrink-0"
             >
               <Plus className="h-3.5 w-3.5" />
               Add FAQ
@@ -744,13 +744,13 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search question or answer..."
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0b0f19] py-2 pl-9 pr-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#070A14] py-2 pl-9 pr-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
               />
             </div>
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full sm:w-48 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+              className="w-full sm:w-48 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
             >
               {categoryFilterOptions.map((c) => (
                 <option key={c} value={c}>
@@ -761,7 +761,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
           </div>
 
           {/* Tabular FAQ List */}
-          <div className="overflow-x-auto rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1524] shadow-xs">
+          <div className="overflow-x-auto rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1020] shadow-xs">
             {filteredFaqs.length === 0 ? (
               <div className="text-center py-12 p-4">
                 <HelpCircle className="h-8 w-8 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
@@ -793,7 +793,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                               type="button"
                               onClick={() => handleMove(faq, "up")}
                               disabled={i === 0}
-                              className="p-0.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-20 disabled:hover:text-slate-400 transition-colors"
+                              className="p-0.5 text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 disabled:opacity-20 disabled:hover:text-slate-400 transition-colors"
                               title="Move Up"
                             >
                               <ArrowUp className="h-3 w-3" />
@@ -803,7 +803,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                               type="button"
                               onClick={() => handleMove(faq, "down")}
                               disabled={i === filteredFaqs.length - 1}
-                              className="p-0.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-20 disabled:hover:text-slate-400 transition-colors"
+                              className="p-0.5 text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 disabled:opacity-20 disabled:hover:text-slate-400 transition-colors"
                               title="Move Down"
                             >
                               <ArrowDown className="h-3 w-3" />
@@ -813,7 +813,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
 
                         {/* Category Badge */}
                         <td className="py-3 px-4 align-top">
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-900/50 whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1.5 rounded-md bg-brand-50 dark:bg-brand-950/40 px-2.5 py-1 text-[11px] font-semibold text-brand-700 dark:text-brand-300 border border-brand-100 dark:border-brand-900/50 whitespace-nowrap">
                             <Tag className="h-3 w-3 shrink-0" />
                             {faq.category}
                           </span>
@@ -838,7 +838,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                           <div className="flex items-center justify-end gap-1">
                             <button
                               onClick={() => openEditForm(faq)}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors"
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-slate-800 transition-colors"
                               title="Edit FAQ"
                             >
                               <Pencil className="h-3.5 w-3.5" />
@@ -862,10 +862,10 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
           {/* Add / Edit Modal */}
           {isFormOpen && typeof window !== "undefined" && createPortal(
             <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/70 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-150">
-              <div className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-xl sm:rounded-2xl bg-white dark:bg-[#0f1524] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+              <div className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-xl sm:rounded-2xl bg-white dark:bg-[#0B1020] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
                 <div className="flex items-center justify-between p-3.5 sm:p-4 px-4 sm:px-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
                   <h3 className="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-                    <HelpCircle className="h-4 w-4 text-blue-600 shrink-0" />
+                    <HelpCircle className="h-4 w-4 text-brand-600 shrink-0" />
                     {editingId ? "Edit FAQ" : "Add New FAQ"}
                   </h3>
                   <button
@@ -889,7 +889,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                       <select
                         value={form.categoryId}
                         onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
                         required
                       >
                         <option value="">— Select category —</option>
@@ -911,7 +911,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                       value={form.question}
                       onChange={(e) => setForm({ ...form, question: e.target.value })}
                       placeholder="How fast can you..."
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
                       required
                     />
                   </div>
@@ -925,7 +925,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                       onChange={(e) => setForm({ ...form, answer: e.target.value })}
                       rows={4}
                       placeholder="We can..."
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white resize-none focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white resize-none focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
                       required
                     />
                   </div>
@@ -941,7 +941,7 @@ export default function FaqEditor({ sectionId, onCloseSection }: FaqEditorProps)
                     <button
                       type="submit"
                       disabled={isSaving}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/20"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20"
                     >
                       {isSaving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                       {editingId ? "Update FAQ" : "Create FAQ"}

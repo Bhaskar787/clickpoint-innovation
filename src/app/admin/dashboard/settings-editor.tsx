@@ -286,7 +286,7 @@ export default function SettingsEditor() {
   const renderSoundIcon = (iconName: string) => {
     switch (iconName) {
       case "bell":
-        return <BellRing className="h-4 w-4 text-blue-500" />;
+        return <BellRing className="h-4 w-4 text-brand-500" />;
       case "concierge":
         return <ConciergeBell className="h-4 w-4 text-amber-500" />;
       case "music":
@@ -302,42 +302,34 @@ export default function SettingsEditor() {
       case "radio":
         return <Radio className="h-4 w-4 text-rose-500" />;
       default:
-        return <BellRing className="h-4 w-4 text-blue-500" />;
+        return <BellRing className="h-4 w-4 text-brand-500" />;
     }
   };
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
       {/* Settings Header Banner */}
-      <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="surface-night grain relative isolate overflow-hidden rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-brand-600/40 blur-[90px]" />
         <div className="relative">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200/50 dark:border-blue-800/40">
-              System Configuration
-            </span>
-            <span className="text-xs text-slate-400 font-semibold">Branding, Media & Audio Engine</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="bracket-label text-white/75">System configuration</span>
+            <span className="text-[12px] text-white/45">Branding, media &amp; audio</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1 flex items-center gap-2">
-            <Sliders className="h-6 w-6 text-blue-500" />
-            <span>Admin System Settings</span>
+          <h1 className="mt-4 flex items-center gap-3 font-display text-[28px] sm:text-[36px] font-medium leading-tight tracking-[-0.035em] text-white">
+            <Sliders className="h-7 w-7 text-accent-400" aria-hidden="true" />
+            <span>Admin system settings</span>
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 max-w-2xl">
-            Configure dynamic browser favicon, sidebar brand logos, email company logo, notification audio alerts, and platform security.
+          <p className="mt-2 text-[14px] text-white/60 max-w-2xl">
+            Configure the browser favicon, sidebar brand logos, email company logo, notification audio alerts, and platform security.
           </p>
         </div>
 
-        <button
-          onClick={handleSaveSettings}
-          disabled={isSaving}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all shrink-0 cursor-pointer disabled:opacity-50"
-        >
-          {isSaving ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Save className="h-4 w-4" />
-          )}
-          <span>Save Changes</span>
+        <button onClick={handleSaveSettings} disabled={isSaving} className="btn-pill btn-pill-light shrink-0 disabled:opacity-50">
+          Save changes
+          <span className="btn-pill-icon">
+            {isSaving ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Save className="h-4 w-4" aria-hidden="true" />}
+          </span>
         </button>
       </div>
 
@@ -347,7 +339,7 @@ export default function SettingsEditor() {
           onClick={() => setActiveSettingsTab("BRANDING")}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
             activeSettingsTab === "BRANDING"
-              ? "bg-blue-600 text-white shadow-sm"
+              ? "bg-brand-600 text-white shadow-sm"
               : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           }`}
         >
@@ -358,7 +350,7 @@ export default function SettingsEditor() {
           onClick={() => setActiveSettingsTab("NOTIFICATIONS")}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
             activeSettingsTab === "NOTIFICATIONS"
-              ? "bg-blue-600 text-white shadow-sm"
+              ? "bg-brand-600 text-white shadow-sm"
               : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           }`}
         >
@@ -369,7 +361,7 @@ export default function SettingsEditor() {
           onClick={() => setActiveSettingsTab("GENERAL")}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
             activeSettingsTab === "GENERAL"
-              ? "bg-blue-600 text-white shadow-sm"
+              ? "bg-brand-600 text-white shadow-sm"
               : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           }`}
         >
@@ -380,7 +372,7 @@ export default function SettingsEditor() {
           onClick={() => setActiveSettingsTab("SECURITY")}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
             activeSettingsTab === "SECURITY"
-              ? "bg-blue-600 text-white shadow-sm"
+              ? "bg-brand-600 text-white shadow-sm"
               : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           }`}
         >
@@ -391,7 +383,7 @@ export default function SettingsEditor() {
           onClick={() => setActiveSettingsTab("INTEGRATIONS")}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
             activeSettingsTab === "INTEGRATIONS"
-              ? "bg-blue-600 text-white shadow-sm"
+              ? "bg-brand-600 text-white shadow-sm"
               : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           }`}
         >
@@ -404,9 +396,9 @@ export default function SettingsEditor() {
       {activeSettingsTab === "BRANDING" && (
         <div className="space-y-6">
           {/* Storage & Dynamic Architecture Info Card */}
-          <div className="rounded-2xl border border-blue-200/80 dark:border-blue-900/50 bg-gradient-to-r from-blue-50/50 via-indigo-50/30 to-purple-50/50 dark:from-blue-950/20 dark:via-indigo-950/20 dark:to-purple-950/20 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="rounded-2xl border border-brand-200/80 dark:border-brand-900/50 bg-gradient-to-r from-brand-50/50 via-indigo-50/30 to-purple-50/50 dark:from-brand-950/20 dark:via-indigo-950/20 dark:to-purple-950/20 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="h-10 w-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <div className="h-10 w-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                 <HardDrive className="h-5 w-5" />
               </div>
               <div>
@@ -414,7 +406,7 @@ export default function SettingsEditor() {
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                     Cloud & CDN Media Storage Architecture
                   </h3>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                     Production Ready
                   </span>
                 </div>
@@ -427,14 +419,14 @@ export default function SettingsEditor() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* 1. BROWSER DYNAMIC FAVICON */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-xs space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 sm:p-6 shadow-xs space-y-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+                  <div className="h-8 w-8 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
                     1
                   </div>
                   <div>
-                    <h4 className="text-sm font-black text-slate-900 dark:text-white">
+                    <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
                       Browser Favicon
                     </h4>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -442,17 +434,17 @@ export default function SettingsEditor() {
                     </p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200/50 dark:border-blue-800/40">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-brand-50 dark:bg-brand-950/80 text-brand-600 dark:text-brand-400 border border-brand-200/50 dark:border-brand-800/40">
                   Global Head
                 </span>
               </div>
 
               {/* Realistic Browser Tab Mockup */}
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0b0f19] p-3 space-y-2">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#070A14] p-3 space-y-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block px-1">
                   Live Browser Tab Preview
                 </span>
-                <div className="flex items-center gap-2 bg-white dark:bg-[#161d2d] px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 max-w-xs shadow-xs">
+                <div className="flex items-center gap-2 bg-white dark:bg-[#151B30] px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 max-w-xs shadow-xs">
                   <img
                     src={faviconUrl || "/images/fav3.png"}
                     alt="Favicon preview"
@@ -479,12 +471,12 @@ export default function SettingsEditor() {
                     value={faviconUrl}
                     onChange={(e) => setFaviconUrl(e.target.value)}
                     placeholder="https://res.cloudinary.com/... or /images/fav3.png"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs cursor-pointer transition-all">
+                  <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-xs cursor-pointer transition-all">
                     {uploadingFavicon ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     ) : (
@@ -516,14 +508,14 @@ export default function SettingsEditor() {
             </div>
 
             {/* 2. ADMIN SIDEBAR COLLAPSED LOGO */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-xs space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 sm:p-6 shadow-xs space-y-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="h-8 w-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
                     2
                   </div>
                   <div>
-                    <h4 className="text-sm font-black text-slate-900 dark:text-white">
+                    <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
                       Admin Sidebar Collapsed Logo
                     </h4>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -531,18 +523,18 @@ export default function SettingsEditor() {
                     </p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-800/40">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-800/40">
                   Sidebar Icon
                 </span>
               </div>
 
               {/* Realistic Collapsed Sidebar Mockup */}
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0b0f19] p-3 space-y-2">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#070A14] p-3 space-y-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block px-1">
                   Live Collapsed Sidebar Mockup
                 </span>
                 <div className="flex items-center gap-3">
-                  <div className="w-14 h-24 bg-white dark:bg-[#131927] rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-between py-2.5 shadow-xs">
+                  <div className="w-14 h-24 bg-white dark:bg-[#0E1426] rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-between py-2.5 shadow-xs">
                     <img
                       src={collapsedLogoUrl || "/images/fav3.png"}
                       alt="Collapsed logo preview"
@@ -552,7 +544,7 @@ export default function SettingsEditor() {
                       }}
                     />
                     <div className="space-y-1 w-full px-2.5 flex flex-col items-center">
-                      <div className="h-1.5 w-5 bg-blue-500 rounded-full" />
+                      <div className="h-1.5 w-5 bg-brand-500 rounded-full" />
                       <div className="h-1.5 w-5 bg-slate-200 dark:bg-slate-700 rounded-full" />
                       <div className="h-1.5 w-5 bg-slate-200 dark:bg-slate-700 rounded-full" />
                     </div>
@@ -579,7 +571,7 @@ export default function SettingsEditor() {
                     value={collapsedLogoUrl}
                     onChange={(e) => setCollapsedLogoUrl(e.target.value)}
                     placeholder="/images/fav3.png or local upload URL"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
 
@@ -616,14 +608,14 @@ export default function SettingsEditor() {
             </div>
 
             {/* 3. COMPANY EMAIL HEADER LOGO */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-xs space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 sm:p-6 shadow-xs space-y-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="h-8 w-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
                     3
                   </div>
                   <div>
-                    <h4 className="text-sm font-black text-slate-900 dark:text-white">
+                    <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
                       Company Email Brand Logo
                     </h4>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -631,17 +623,17 @@ export default function SettingsEditor() {
                     </p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-800/40">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-800/40">
                   Email Dispatch
                 </span>
               </div>
 
               {/* Realistic Email Header Mockup */}
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0b0f19] p-3 space-y-2">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#070A14] p-3 space-y-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block px-1">
                   Live Outbound Email Header Preview
                 </span>
-                <div className="bg-white dark:bg-[#131c31] rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3 shadow-xs">
+                <div className="bg-white dark:bg-[#0E1426] rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3 shadow-xs">
                   <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                     <img
                       src={emailLogoUrl || "/images/clickpointfinal.png"}
@@ -651,7 +643,7 @@ export default function SettingsEditor() {
                         (e.currentTarget as HTMLImageElement).src = "/images/clickpointfinal.png";
                       }}
                     />
-                    <span className="text-[9px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                    <span className="text-[9px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
                       Official Notification
                     </span>
                   </div>
@@ -672,7 +664,7 @@ export default function SettingsEditor() {
                     value={emailLogoUrl}
                     onChange={(e) => setEmailLogoUrl(e.target.value)}
                     placeholder="https://... or /uploads/branding/..."
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
 
@@ -723,14 +715,14 @@ export default function SettingsEditor() {
             </div>
 
             {/* 4. EXPANDED BRAND LOGO OVERVIEW */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-xs space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 sm:p-6 shadow-xs space-y-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="h-8 w-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
                     4
                   </div>
                   <div>
-                    <h4 className="text-sm font-black text-slate-900 dark:text-white">
+                    <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
                       Expanded Admin Sidebar & Navbar Brand Logo
                     </h4>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -738,13 +730,13 @@ export default function SettingsEditor() {
                     </p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-50 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 border border-amber-200/50 dark:border-amber-800/40">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-amber-50 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 border border-amber-200/50 dark:border-amber-800/40">
                   Active Navbar Sync
                 </span>
               </div>
 
               {/* Preview */}
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0b0f19] p-4 flex items-center justify-center min-h-[100px]">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#070A14] p-4 flex items-center justify-center min-h-[100px]">
                 {navbarLogoUrl ? (
                   <img
                     src={navbarLogoUrl}
@@ -763,7 +755,7 @@ export default function SettingsEditor() {
                 <div className="pt-2">
                   <a
                     href="/admin/dashboard?tab=landing-management"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline"
                   >
                     <span>Go to Navbar Section Editor</span>
                     <ExternalLink className="h-3 w-3" />
@@ -779,7 +771,7 @@ export default function SettingsEditor() {
       {activeSettingsTab === "NOTIFICATIONS" && (
         <div className="space-y-6">
           {/* Master Sound Alert Switch Card */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-xs">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 sm:p-6 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-4">
                 <div className={`h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 ${
@@ -820,12 +812,12 @@ export default function SettingsEditor() {
           </div>
 
           {/* MOBILE PHONE STYLE TABULAR RINGTONE SELECTION LIST */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] shadow-xs overflow-hidden">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] shadow-xs overflow-hidden">
             {/* Table Header */}
             <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-900/30">
               <div>
-                <h4 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
-                  <BellRing className="h-4 w-4 text-blue-500" />
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                  <BellRing className="h-4 w-4 text-brand-500" />
                   <span>Notification Sound Ringtone List</span>
                 </h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -833,7 +825,7 @@ export default function SettingsEditor() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-bold shrink-0 self-start sm:self-auto">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 text-xs font-bold shrink-0 self-start sm:self-auto">
                 {renderSoundIcon(activeSoundObj.iconName)}
                 <span>Selected: {activeSoundObj.name}</span>
               </div>
@@ -849,7 +841,7 @@ export default function SettingsEditor() {
                     onClick={() => handleSelectSound(sound.id, sound.name)}
                     className={`p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-blue-50/40 dark:bg-blue-950/20"
+                        ? "bg-brand-50/40 dark:bg-brand-950/20"
                         : "hover:bg-slate-50/60 dark:hover:bg-slate-900/40"
                     }`}
                   >
@@ -858,7 +850,7 @@ export default function SettingsEditor() {
                       {/* Radio Circle */}
                       <div className={`h-5 w-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
                         isSelected
-                          ? "border-blue-600 bg-blue-600 text-white"
+                          ? "border-brand-600 bg-brand-600 text-white"
                           : "border-slate-300 dark:border-slate-700 bg-transparent"
                       }`}>
                         {isSelected && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -867,7 +859,7 @@ export default function SettingsEditor() {
                       {/* Icon Box */}
                       <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${
                         isSelected
-                          ? "bg-blue-500/15 dark:bg-blue-500/20 border border-blue-500/30"
+                          ? "bg-brand-500/15 dark:bg-brand-500/20 border border-brand-500/30"
                           : "bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60"
                       }`}>
                         {renderSoundIcon(sound.iconName)}
@@ -876,12 +868,12 @@ export default function SettingsEditor() {
                       {/* Title & Description */}
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <h5 className={`text-xs font-black truncate ${
-                            isSelected ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white"
+                          <h5 className={`text-xs font-semibold truncate ${
+                            isSelected ? "text-brand-600 dark:text-brand-400" : "text-slate-900 dark:text-white"
                           }`}>
                             {sound.name}
                           </h5>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
                             {sound.badge}
                           </span>
                         </div>
@@ -902,7 +894,7 @@ export default function SettingsEditor() {
                         disabled={!soundEnabled}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-[11px] transition-colors cursor-pointer disabled:opacity-40"
                       >
-                        <Play className="h-3 w-3 fill-current text-blue-500" />
+                        <Play className="h-3 w-3 fill-current text-brand-500" />
                         <span>Play Sample</span>
                       </button>
 
@@ -912,9 +904,9 @@ export default function SettingsEditor() {
                           e.stopPropagation();
                           handleSelectSound(sound.id, sound.name);
                         }}
-                        className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-blue-600 text-white shadow-xs"
+                            ? "bg-brand-600 text-white shadow-xs"
                             : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                         }`}
                       >
@@ -930,9 +922,9 @@ export default function SettingsEditor() {
           {/* Toast Behavior & Email Alert Preferences */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Toast Display Settings */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 shadow-xs space-y-4">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 shadow-xs space-y-4">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Sliders className="h-4 w-4 text-blue-500" />
+                <Sliders className="h-4 w-4 text-brand-500" />
                 <span>Toast Display Behavior</span>
               </h3>
 
@@ -944,7 +936,7 @@ export default function SettingsEditor() {
                   <select
                     value={toastDuration}
                     onChange={(e) => setToastDuration(parseInt(e.target.value, 10))}
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   >
                     <option value={5000}>5 Seconds (Fast)</option>
                     <option value={8000}>8 Seconds (Recommended)</option>
@@ -966,16 +958,16 @@ export default function SettingsEditor() {
                     type="checkbox"
                     checked={desktopPushEnabled}
                     onChange={(e) => setDesktopPushEnabled(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
                   />
                 </div>
               </div>
             </div>
 
             {/* Email Alerts Settings */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 shadow-xs space-y-4">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 shadow-xs space-y-4">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Mail className="h-4 w-4 text-blue-500" />
+                <Mail className="h-4 w-4 text-brand-500" />
                 <span>Instant Email Alerts</span>
               </h3>
 
@@ -993,7 +985,7 @@ export default function SettingsEditor() {
                     type="checkbox"
                     checked={emailDigestEnabled}
                     onChange={(e) => setEmailDigestEnabled(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
                   />
                 </div>
 
@@ -1010,9 +1002,9 @@ export default function SettingsEditor() {
 
       {/* TAB 2: GENERAL PLATFORM */}
       {activeSettingsTab === "GENERAL" && (
-        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 shadow-xs space-y-6">
+        <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 shadow-xs space-y-6">
           <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Globe className="h-5 w-5 text-blue-500" />
+            <Globe className="h-5 w-5 text-brand-500" />
             <span>Platform General Properties</span>
           </h3>
 
@@ -1025,7 +1017,7 @@ export default function SettingsEditor() {
                 type="text"
                 value={siteName}
                 onChange={(e) => setSiteName(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20"
               />
             </div>
 
@@ -1037,7 +1029,7 @@ export default function SettingsEditor() {
                 type="email"
                 value={supportEmail}
                 onChange={(e) => setSupportEmail(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20"
               />
             </div>
 
@@ -1049,7 +1041,7 @@ export default function SettingsEditor() {
                 type="text"
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20"
               />
             </div>
 
@@ -1061,7 +1053,7 @@ export default function SettingsEditor() {
                 type="text"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20"
               />
             </div>
           </div>
@@ -1094,9 +1086,9 @@ export default function SettingsEditor() {
 
       {/* TAB 3: SECURITY */}
       {activeSettingsTab === "SECURITY" && (
-        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 shadow-xs space-y-6">
+        <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 shadow-xs space-y-6">
           <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Shield className="h-5 w-5 text-blue-500" />
+            <Shield className="h-5 w-5 text-brand-500" />
             <span>Security Policies & Access Controls</span>
           </h3>
 
@@ -1114,7 +1106,7 @@ export default function SettingsEditor() {
                 type="checkbox"
                 checked={enforce2FA}
                 onChange={(e) => setEnforce2FA(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer"
               />
             </div>
 
@@ -1130,7 +1122,7 @@ export default function SettingsEditor() {
               <select
                 value={sessionTimeoutMinutes}
                 onChange={(e) => setSessionTimeoutMinutes(parseInt(e.target.value, 10))}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 font-semibold"
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 font-semibold"
               >
                 <option value={15}>15 Minutes</option>
                 <option value={30}>30 Minutes</option>
@@ -1144,16 +1136,16 @@ export default function SettingsEditor() {
 
       {/* TAB 4: API & INTEGRATIONS */}
       {activeSettingsTab === "INTEGRATIONS" && (
-        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 shadow-xs space-y-6">
+        <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 shadow-xs space-y-6">
           <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Server className="h-5 w-5 text-blue-500" />
+            <Server className="h-5 w-5 text-brand-500" />
             <span>Connected Services & Microservices Status</span>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Database className="h-5 w-5 text-blue-500" />
+                <Database className="h-5 w-5 text-brand-500" />
                 <div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">
                     PostgreSQL Database (Prisma ORM)

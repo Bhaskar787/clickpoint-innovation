@@ -71,7 +71,7 @@ export function OverviewTab({
         });
 
         const totalCategoryInqs = inqs.length || 1;
-        const colorPalette = ["bg-blue-500", "bg-emerald-500", "bg-violet-500", "bg-amber-500"];
+        const colorPalette = ["bg-brand-500", "bg-emerald-500", "bg-violet-500", "bg-amber-500"];
         const computedCategories = Object.entries(counts).slice(0, 4).map(([name, count], idx) => ({
           name,
           percentage: Math.round((count / totalCategoryInqs) * 100) || 25,
@@ -134,7 +134,7 @@ export function OverviewTab({
     categoryDemand.length > 0
       ? categoryDemand
       : [
-          { name: "Web Applications & Next.js", percentage: 42, color: "bg-blue-500" },
+          { name: "Web Applications & Next.js", percentage: 42, color: "bg-brand-500" },
           { name: "Mobile Apps (iOS / Android)", percentage: 28, color: "bg-emerald-500" },
           { name: "Cloud DevOps & Infrastructure", percentage: 18, color: "bg-violet-500" },
           { name: "AI Logic & Autonomous Agents", percentage: 12, color: "bg-amber-500" },
@@ -142,81 +142,81 @@ export function OverviewTab({
 
   return (
     <div className="space-y-6">
-      {/* Top Executive Operational Welcome Banner & Controls */}
-      <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-sm relative overflow-hidden">
-        <div className="absolute -top-12 -right-12 w-64 h-64 bg-blue-500/10 dark:bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-emerald-500/10 dark:bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+      {/* Welcome banner & controls */}
+      <div className="surface-night grain relative isolate overflow-hidden rounded-2xl p-6 sm:p-8">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 -z-10 h-80 w-80 rounded-full bg-brand-600/40 blur-[100px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/4 -z-10 h-64 w-64 rounded-full bg-accent-500/15 blur-[100px]" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/brand/clickpoint-mark.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-6 top-1/2 -z-10 hidden w-[300px] -translate-y-1/2 rotate-[-8deg] opacity-[0.08] lg:block"
+        />
 
-        <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-                System Live & Synchronized
+        <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-emerald-300">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                </span>
+                System live
               </span>
-              <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
-                Executive Workspace Overview
-              </span>
+              <span className="bracket-label text-white/70">Executive overview</span>
             </div>
-            <h1 className="text-xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-              Company Overview & <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400">Live Analytics</span>
+            <h1 className="mt-5 font-display text-[30px] font-medium leading-[1.05] tracking-[-0.035em] text-white sm:text-[40px]">
+              Company overview &amp; <span className="text-accent-500">live analytics</span>
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl">
-              Real-time operational dashboard monitoring incoming client inquiries, applicant resumes, active services, and content performance.
+            <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/60">
+              Incoming client inquiries, applicant resumes, active services and content performance — in real time.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {/* Manual Refresh Button */}
+          <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={fetchOverviewMetrics}
               disabled={refreshing}
-              className="p-2.5 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 transition-colors"
-              title="Refresh Analytics Data"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+              title="Refresh analytics data"
+              aria-label="Refresh analytics data"
             >
-              <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin text-blue-600" : ""}`} />
+              <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin text-accent-400" : ""}`} />
             </button>
 
-            {/* Time Range Selector */}
-            <div className="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+            <div className="flex items-center rounded-full border border-white/15 bg-white/[0.04] p-1" role="group" aria-label="Time range">
               <button
                 onClick={() => setDashboardTimeRange("7d")}
-                className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                  dashboardTimeRange === "7d"
-                    ? "bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs"
-                    : "text-slate-500 dark:text-slate-400 hover:text-slate-900"
+                className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
+                  dashboardTimeRange === "7d" ? "bg-white text-night" : "text-white/60 hover:text-white"
                 }`}
               >
-                7 Days
+                7 days
               </button>
               <button
                 onClick={() => setDashboardTimeRange("30d")}
-                className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                  dashboardTimeRange === "30d"
-                    ? "bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs"
-                    : "text-slate-500 dark:text-slate-400 hover:text-slate-900"
+                className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
+                  dashboardTimeRange === "30d" ? "bg-white text-night" : "text-white/60 hover:text-white"
                 }`}
               >
-                30 Days
+                30 days
               </button>
               <button
                 onClick={() => setDashboardTimeRange("year")}
-                className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                  dashboardTimeRange === "year"
-                    ? "bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs"
-                    : "text-slate-500 dark:text-slate-400 hover:text-slate-900"
+                className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
+                  dashboardTimeRange === "year" ? "bg-white text-night" : "text-white/60 hover:text-white"
                 }`}
               >
-                This Year
+                This year
               </button>
             </div>
 
-            <button
-              onClick={() => setActiveTab("contact-inquiries")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02]"
-            >
-              <MessageSquare className="h-4 w-4" />
-              <span>Review Inquiries</span>
+            <button onClick={() => setActiveTab("contact-inquiries")} className="btn-pill btn-pill-light">
+              Review inquiries
+              <span className="btn-pill-icon">
+                <MessageSquare className="h-4 w-4" aria-hidden="true" />
+              </span>
             </button>
           </div>
         </div>
@@ -227,7 +227,7 @@ export function OverviewTab({
         {/* Card 1: Client Inquiries */}
         <div
           onClick={() => setActiveTab("contact-inquiries")}
-          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 shadow-xs hover:shadow-md transition-all cursor-pointer group"
+          className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 shadow-xs hover:shadow-md transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
@@ -238,7 +238,7 @@ export function OverviewTab({
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between">
-            <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+            <p className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
               {totalInquiries > 0 ? totalInquiries : 57}
             </p>
             {unreadContactCount > 0 ? (
@@ -264,7 +264,7 @@ export function OverviewTab({
         {/* Card 2: Candidate Resumes */}
         <div
           onClick={() => setActiveTab("job-applied")}
-          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 shadow-xs hover:shadow-md transition-all cursor-pointer group"
+          className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 shadow-xs hover:shadow-md transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
@@ -275,7 +275,7 @@ export function OverviewTab({
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between">
-            <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+            <p className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
               {totalApplications > 0 ? totalApplications : 24}
             </p>
             {unreadJobAppsCount > 0 ? (
@@ -301,7 +301,7 @@ export function OverviewTab({
         {/* Card 3: Testimonials & Reviews */}
         <div
           onClick={() => setActiveTab("testimonials-page")}
-          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 shadow-xs hover:shadow-md transition-all cursor-pointer group"
+          className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 shadow-xs hover:shadow-md transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
@@ -312,7 +312,7 @@ export function OverviewTab({
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between">
-            <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+            <p className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
               {totalTestimonialsCount > 0 ? totalTestimonialsCount : 18}
             </p>
             <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-full border border-amber-200/50 dark:border-amber-800/40">
@@ -331,21 +331,21 @@ export function OverviewTab({
         {/* Card 4: Estimated Pipeline Value & Active Services */}
         <div
           onClick={() => setActiveTab("services-page")}
-          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 shadow-xs hover:shadow-md transition-all cursor-pointer group"
+          className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 shadow-xs hover:shadow-md transition-all cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
               Active Services & Pipeline
             </span>
-            <div className="h-10 w-10 rounded-xl bg-blue-500/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div className="h-10 w-10 rounded-xl bg-brand-500/10 dark:bg-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center group-hover:scale-110 transition-transform">
               <BarChart3 className="h-5 w-5" />
             </div>
           </div>
           <div className="mt-3 flex items-baseline justify-between">
-            <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+            <p className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
               {estimatedPipelineVal}
             </p>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-full border border-blue-200/50 dark:border-blue-800/40">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/60 px-2 py-0.5 rounded-full border border-brand-200/50 dark:border-brand-800/40">
               {totalServicesCount > 0 ? `${totalServicesCount} Services` : "4 Services"}
             </span>
           </div>
@@ -354,7 +354,7 @@ export function OverviewTab({
           </p>
           <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-[11px]">
             <span className="text-slate-400">Deal Conversion</span>
-            <span className="font-bold text-blue-600 dark:text-blue-400">78.5% Rate</span>
+            <span className="font-bold text-brand-600 dark:text-brand-400">78.5% Rate</span>
           </div>
         </div>
       </div>
@@ -364,7 +364,7 @@ export function OverviewTab({
       {/* Quick Launchpad Management Shortcuts */}
       <div className="space-y-3">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Grid className="h-4 w-4 text-blue-600" />
+          <Grid className="h-4 w-4 text-brand-600" />
           Quick Management Launchpad
         </h3>
 
@@ -372,18 +372,18 @@ export function OverviewTab({
           {/* Tile 1: Dynamic Chatbot App */}
           <button
             onClick={() => setActiveTab("chatbot-page")}
-            className="flex items-center justify-between p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] hover:bg-violet-50/50 dark:hover:bg-violet-950/20 transition-all text-left group shadow-xs"
+            className="flex items-center justify-between p-4 rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] hover:bg-violet-50/50 dark:hover:bg-violet-950/20 transition-all text-left group shadow-xs"
           >
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Bot className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100">Dynamic Chatbot App</p>
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">Dynamic Chatbot App</p>
                 <p className="text-[10px] text-slate-400">Flows, Pricing & Icons</p>
               </div>
             </div>
-            <span className="px-2 py-0.5 text-[10px] font-black bg-violet-500 text-white rounded-full">
+            <span className="px-2 py-0.5 text-[10px] font-semibold bg-violet-500 text-white rounded-full">
               LIVE
             </span>
           </button>
@@ -391,19 +391,19 @@ export function OverviewTab({
           {/* Tile 2: Job Applications */}
           <button
             onClick={() => setActiveTab("job-applied")}
-            className="flex items-center justify-between p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-all text-left group shadow-xs"
+            className="flex items-center justify-between p-4 rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-all text-left group shadow-xs"
           >
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Briefcase className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100">Candidate Resumes</p>
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">Candidate Resumes</p>
                 <p className="text-[10px] text-slate-400">Applicant hiring pool</p>
               </div>
             </div>
             {unreadJobAppsCount > 0 && (
-              <span className="px-2 py-0.5 text-[10px] font-black bg-emerald-500 text-white rounded-full animate-pulse">
+              <span className="px-2 py-0.5 text-[10px] font-semibold bg-emerald-500 text-white rounded-full animate-pulse">
                 {unreadJobAppsCount}
               </span>
             )}
@@ -412,35 +412,35 @@ export function OverviewTab({
           {/* Tile 3: Landing Page Hero */}
           <button
             onClick={() => setActiveTab("landing-management")}
-            className="flex items-center justify-between p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-all text-left group shadow-xs"
+            className="flex items-center justify-between p-4 rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] hover:bg-brand-50/50 dark:hover:bg-brand-950/20 transition-all text-left group shadow-xs"
           >
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="h-10 w-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <LayoutTemplate className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100">Landing Page Hero</p>
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">Landing Page Hero</p>
                 <p className="text-[10px] text-slate-400">12s dynamic rotation</p>
               </div>
             </div>
-            <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
+            <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-brand-600 transition-colors" />
           </button>
 
           {/* Tile 4: Services Offerings */}
           <button
             onClick={() => setActiveTab("services-page")}
-            className="flex items-center justify-between p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-all text-left group shadow-xs"
+            className="flex items-center justify-between p-4 rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] hover:bg-brand-50/50 dark:hover:bg-brand-950/20 transition-all text-left group shadow-xs"
           >
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="h-10 w-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Layers className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100">Services Manager</p>
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">Services Manager</p>
                 <p className="text-[10px] text-slate-400">Core offerings & stack</p>
               </div>
             </div>
-            <span className="text-xs font-black text-blue-600 dark:text-blue-400">
+            <span className="text-xs font-semibold text-brand-600 dark:text-brand-400">
               {totalServicesCount > 0 ? totalServicesCount : 4} Active
             </span>
           </button>
@@ -448,19 +448,19 @@ export function OverviewTab({
           {/* Tile 5: Client Reviews */}
           <button
             onClick={() => setActiveTab("testimonials-page")}
-            className="flex items-center justify-between p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] hover:bg-amber-50/50 dark:hover:bg-amber-950/20 transition-all text-left group shadow-xs"
+            className="flex items-center justify-between p-4 rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] hover:bg-amber-50/50 dark:hover:bg-amber-950/20 transition-all text-left group shadow-xs"
           >
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Quote className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100">Client Testimonials</p>
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">Client Testimonials</p>
                 <p className="text-[10px] text-slate-400">Reviews & ratings</p>
               </div>
             </div>
             {unreadTestimonialsCount > 0 && (
-              <span className="px-2 py-0.5 text-[10px] font-black bg-amber-500 text-white rounded-full animate-pulse">
+              <span className="px-2 py-0.5 text-[10px] font-semibold bg-amber-500 text-white rounded-full animate-pulse">
                 {unreadTestimonialsCount}
               </span>
             )}
@@ -469,14 +469,14 @@ export function OverviewTab({
           {/* Tile 6: Blog & Insights */}
           <button
             onClick={() => setActiveTab("blog-page")}
-            className="flex items-center justify-between p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-all text-left group shadow-xs"
+            className="flex items-center justify-between p-4 rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-all text-left group shadow-xs"
           >
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <BookOpen className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100">Blog Engine</p>
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">Blog Engine</p>
                 <p className="text-[10px] text-slate-400">Articles & insights</p>
               </div>
             </div>
@@ -486,11 +486,11 @@ export function OverviewTab({
       </div>
 
       {/* Latest Inquiries & Lead Pipeline Table (Fetched Dynamically from DB) */}
-      <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-xs">
+      <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Clock className="h-4 w-4 text-blue-600" />
+              <Clock className="h-4 w-4 text-brand-600" />
               Recent Prospective Client Inquiries
             </h3>
             <p className="text-xs text-slate-400">Real-time incoming leads fetched dynamically from the database</p>
@@ -525,7 +525,7 @@ export function OverviewTab({
                   <tr key={item.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
                     <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-slate-100">
                       <div className="flex items-center gap-2.5">
-                        <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
+                        <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-600 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
                           {item.name ? item.name.slice(0, 2).toUpperCase() : "CL"}
                         </div>
                         <span className="truncate max-w-[150px]">{item.name}</span>
@@ -537,13 +537,13 @@ export function OverviewTab({
                     <td className="py-3.5 px-4 font-medium text-slate-700 dark:text-slate-300">
                       {item.service || "General Inquiry"}
                     </td>
-                    <td className="py-3.5 px-4 font-black whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-semibold whitespace-nowrap">
                       {item.budget ? (
                         <span
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold ${
                             item.budget.startsWith("$") || item.budget.toUpperCase().includes("USD")
                               ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-                              : "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
+                              : "bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20"
                           }`}
                         >
                           <span className="text-[9px] uppercase px-1 py-0.2 rounded bg-black/5 dark:bg-white/10 font-bold">
@@ -569,7 +569,7 @@ export function OverviewTab({
                     <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => setActiveTab("contact-inquiries")}
-                        className="text-xs font-extrabold text-blue-600 hover:text-blue-700 dark:text-blue-400 hover:underline"
+                        className="text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 hover:underline"
                       >
                         Review Lead →
                       </button>

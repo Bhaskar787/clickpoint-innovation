@@ -4,12 +4,13 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Star, ArrowRight, Quote, CheckCircle2, MessageSquarePlus } from "lucide-react";
+import { Star, CheckCircle2, MessageSquarePlus } from "lucide-react";
 import FeedbackModal from "@/components/testimonials/feedback-modal";
 import { TestimonialItem } from "@/types";
 
 import { DEFAULT_LANDING_DATA, DEFAULT_TESTIMONIALS_HEADER } from "@/data/default-landing-data";
 
+import { MaskReveal } from "@/components/common/mask-reveal";
 function getInitials(name: string): string {
   if (!name.trim()) return "U";
   const parts = name.trim().split(/\s+/);
@@ -70,120 +71,99 @@ export default function TestimonialsSection({ initialHeader, initialTestimonials
   const displayItems = testimonials.slice(0, 3);
 
   return (
-    <section id="testimonials" className="relative py-20 lg:py-28 bg-cloud-100/70 dark:bg-[#0f172a]/50 border-t border-slate-200/60 dark:border-slate-800/40 transition-colors duration-300">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* LEFT-ALIGNED SECTION HEADER & CTA BUTTONS */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <div className="max-w-2xl space-y-3 text-left">
-            <span className="text-[11px] font-extrabold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+    <section id="testimonials" className="surface-night grain relative isolate overflow-hidden py-24 lg:py-36">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/4 -z-10 h-[520px] w-[520px] rounded-full bg-brand-600/20 blur-[140px]" />
+      <div className="container">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-white/60">
+              <span className="h-1.5 w-1.5 bg-accent-500" aria-hidden="true" />
               {headerContent.badge || "Client Proof & Verified Reviews"}
-            </span>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+            </p>
+            <h2 className="display-md mt-6 text-white">
+<MaskReveal>
               {headerContent.title}{" "}
-              {headerContent.titleHighlight && (
-                <span className="text-violet-600 dark:text-orange-500">
-                  {headerContent.titleHighlight}
-                </span>
-              )}
-            </h2>
-
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl font-medium pt-1">
+              {headerContent.titleHighlight && <span className="text-accent-500">{headerContent.titleHighlight}</span>}
+            </MaskReveal>
+</h2>
+          </div>
+          <div className="flex flex-col gap-6 lg:col-span-4 lg:col-start-9">
+            <p className="text-[16px] leading-relaxed text-white/65">
               {headerContent.subtitle || "See how our AI & software engineering pods drive measurable ROI for startups and enterprise platforms."}
             </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-sm bg-violet-600 hover:bg-violet-700 active:bg-violet-800 text-white px-5 py-2.5 text-xs font-semibold shadow-xs transition-all cursor-pointer"
-            >
-              <MessageSquarePlus className="h-4 w-4" />
-              <span>{headerContent.reviewModalButtonText || "Give Review / Feedback"}</span>
-            </button>
-
-            <Link
-              href="/testimonials"
-              className="inline-flex items-center gap-2 rounded-sm border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] px-5 py-2.5 text-xs font-semibold text-violet-600 dark:text-violet-300 hover:border-violet-600 transition-all shadow-xs"
-            >
-              <span>{headerContent.ctaButtonText || "Explore All Testimonials"}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <button type="button" onClick={() => setIsModalOpen(true)} className="btn-pill btn-pill-light">
+                {headerContent.reviewModalButtonText || "Give Review / Feedback"}
+                <span className="btn-pill-icon">
+                  <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </button>
+              <Link href="/testimonials" className="btn-pill btn-pill-ghost">
+                {headerContent.ctaButtonText || "All testimonials"}
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Dynamic Rating Stats & Trust Metrics Bar */}
+        {/* Trust metrics on hairline rules */}
         {metrics.length > 0 && (
-          <div className="mb-14 grid grid-cols-1 sm:grid-cols-3 gap-4 border border-slate-200/80 dark:border-white/[0.08] py-6 bg-white/40 dark:bg-slate-900/40 rounded-md backdrop-blur-xs shadow-xs">
+          <dl className="mt-16 grid grid-cols-1 gap-8 border-t border-white/10 pt-8 sm:grid-cols-3 lg:mt-20">
             {metrics.map((m, idx) => (
-              <div key={idx} className="text-center px-4">
-                <p className="stat-number text-violet-600 dark:text-violet-400">
-                  {m.value}
-                </p>
-                <p className="mt-1 text-fluid-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                  {m.label}
-                </p>
+              <div key={idx}>
+                <dt className="sr-only">{m.label}</dt>
+                <dd className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-medium leading-none tracking-[-0.04em] text-white">{m.value}</dd>
+                <dd className="mt-2 text-[13px] text-white/55">{m.label}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         )}
 
-        {/* Testimonials 3-Column Grid */}
-        <div className="grid gap-6 md:grid-cols-3">
+        {/* Quotes */}
+        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3 lg:mt-20">
           {displayItems.map((item, idx) => (
-            <motion.div
+            <motion.figure
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.05, duration: 0.35, ease: "easeOut" }}
-              className="h-full"
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: idx * 0.12, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="group flex h-full flex-col justify-between gap-10 bg-night p-7 transition-colors duration-500 hover:bg-night-800 lg:p-9"
             >
-              <div className="h-full group flex flex-col justify-between rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-sm transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:-translate-y-0.5">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-1 text-amber-500">
-                      {Array.from({ length: item.rating || 5 }).map((_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                      ))}
-                    </div>
-                    <span className="rounded-xs bg-violet-50 dark:bg-white/[0.04] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-violet-600 dark:text-violet-300 border border-violet-100 dark:border-white/[0.08]">
-                      Verified Review
-                    </span>
-                  </div>
+              <div>
+                <div className="flex items-center justify-between">
+                  <span aria-hidden="true" className="font-display text-[72px] leading-[0.6] text-accent-500 transition-transform duration-500 group-hover:-translate-y-1">
+                    &ldquo;
+                  </span>
+                  <span className="flex items-center gap-0.5" aria-label={`${item.rating || 5} out of 5 stars`}>
+                    {Array.from({ length: item.rating || 5 }).map((_, i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-accent-500 text-accent-500" aria-hidden="true" />
+                    ))}
+                  </span>
+                </div>
+                <blockquote className="mt-6 text-[17px] leading-relaxed text-white/85 lg:text-[18px]">{item.content}</blockquote>
+              </div>
 
-                  <Quote className="h-6 w-6 text-violet-300 dark:text-slate-600 mb-3" />
-
-                  <p className="text-[16px] text-ink/80 dark:text-slate-300 font-normal leading-relaxed">
-                    "{item.content}"
+              <figcaption className="flex items-center gap-3 border-t border-white/10 pt-6">
+                <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-600 text-[13px] font-medium text-white">
+                  {item.avatarUrl ? (
+                    <Image src={item.avatarUrl} alt={item.clientName} fill className="object-cover" />
+                  ) : (
+                    <span>{getInitials(item.clientName)}</span>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1.5 text-[15px] font-medium text-white">
+                    {item.clientName}
+                    <CheckCircle2 className="h-3.5 w-3.5 text-accent-400" aria-label="Verified client" />
+                  </p>
+                  <p className="truncate text-[13px] text-white/50">
+                    {item.clientRole}, {item.company}
                   </p>
                 </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/[0.08] flex items-center gap-3">
-                  <div className="relative shrink-0 h-10 w-10 rounded-full overflow-hidden bg-slate-800 text-white font-semibold text-xs flex items-center justify-center">
-                    {item.avatarUrl ? (
-                      <Image src={item.avatarUrl} alt={item.clientName} fill className="object-cover" />
-                    ) : (
-                      <span>{getInitials(item.clientName)}</span>
-                    )}
-                  </div>
-
-                  <div>
-                    <h4 className="text-[15px] font-semibold text-ink dark:text-white flex items-center gap-1">
-                      {item.clientName}
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                    </h4>
-                    <p className="text-[14px] text-slate-500 dark:text-slate-400 font-normal">
-                      {item.clientRole}, {item.company}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+              </figcaption>
+            </motion.figure>
           ))}
         </div>
-
       </div>
 
       {/* Give Feedback Modal */}
@@ -195,4 +175,3 @@ export default function TestimonialsSection({ initialHeader, initialTestimonials
     </section>
   );
 }
-

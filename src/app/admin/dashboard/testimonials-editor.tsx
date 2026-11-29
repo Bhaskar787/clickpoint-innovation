@@ -375,18 +375,18 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
         {/* Right Column: Active Section Editor Workspace */}
         <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
           {/* Active Section Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-black text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
+                <span className="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
                   #{currentSectionMeta.number}
                 </span>
                 <SectionIcon className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" />
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate">
                   {currentSectionMeta.title}
                 </h3>
                 {activeSectionId === "testi-reviews" && unreadCount > 0 && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-extrabold bg-amber-500/10 text-amber-600 border border-amber-500/20">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-500/10 text-amber-600 border border-amber-500/20">
                     <BellRing className="h-3 w-3" />
                     {unreadCount} Unread Review(s)
                   </span>
@@ -425,10 +425,10 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
 
           {/* SECTION 1: HERO & METRICS CONFIGURATOR */}
           {activeSectionId === "testi-hero" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-6">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-6">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] sm:text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-[10px] sm:text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                 #01
               </span>
               <h3 className="text-xs sm:text-sm font-bold">
@@ -447,7 +447,7 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                 type="text"
                 value={formData.hero?.badge || ""}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, badge: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -460,7 +460,7 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                 type="text"
                 value={formData.hero?.title || ""}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, title: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -472,7 +472,7 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                 rows={2}
                 value={formData.hero?.subtitle || ""}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, subtitle: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
@@ -489,7 +489,7 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                     hero: { ...formData.hero, reviewModalButtonText: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
           </div>
@@ -499,7 +499,7 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <BarChart3 className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" />
-                <h4 className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
+                <h4 className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
                   Rating Stats & Trust Metrics Bar
                 </h4>
               </div>
@@ -518,7 +518,7 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
               {(Array.isArray(formData.metrics) ? formData.metrics : []).map((m: any, idx: number) => (
                 <div
                   key={idx}
-                  className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19] space-y-2.5 relative group"
+                  className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14] space-y-2.5 relative group"
                 >
                   <button
                     type="button"
@@ -537,7 +537,7 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                       type="text"
                       value={m.value}
                       onChange={(e) => handleMetricChange(idx, "value", e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-1.5 text-xs font-extrabold text-violet-600 dark:text-violet-300"
+                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-1.5 text-xs font-semibold text-violet-600 dark:text-violet-300"
                     />
                   </div>
 
@@ -549,7 +549,7 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                       type="text"
                       value={m.label}
                       onChange={(e) => handleMetricChange(idx, "label", e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white"
+                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white"
                     />
                   </div>
                 </div>
@@ -561,11 +561,11 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
 
       {/* SECTION 2: TABULAR TESTIMONIALS MODERATION PANEL */}
       {activeSectionId === "testi-reviews" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
           {/* Section Header Controls */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] sm:text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-[10px] sm:text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                 #02
               </span>
               <h3 className="text-xs sm:text-sm font-bold">
@@ -652,10 +652,10 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <div className="overflow-x-auto rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10">
               <table className="w-full text-left border-collapse min-w-[640px]">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-[#0b0f19] border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <tr className="bg-slate-50 dark:bg-[#070A14] border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <th className="py-3 px-4">Client Details</th>
                     <th className="py-3 px-4">Company & Role</th>
                     <th className="py-3 px-4">Rating</th>
@@ -679,14 +679,14 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                           !item.isRead
                             ? "bg-amber-50/40 dark:bg-amber-950/20 hover:bg-amber-50/70 dark:hover:bg-amber-950/40 font-semibold"
                             : item.isApproved
-                            ? "bg-white dark:bg-[#131927] hover:bg-slate-50/80 dark:hover:bg-slate-800/50"
+                            ? "bg-white dark:bg-[#0E1426] hover:bg-slate-50/80 dark:hover:bg-slate-800/50"
                             : "bg-slate-50/50 dark:bg-slate-900/40 hover:bg-slate-100 dark:hover:bg-slate-800/60"
                         }`}
                       >
                         {/* Avatar & Name */}
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="relative h-9 w-9 shrink-0 rounded-xl overflow-hidden bg-gradient-to-tr from-violet-600 to-indigo-800 text-white font-extrabold text-xs flex items-center justify-center ring-2 ring-slate-100 dark:ring-slate-800 shadow-xs">
+                            <div className="relative h-9 w-9 shrink-0 rounded-xl overflow-hidden bg-gradient-to-tr from-violet-600 to-indigo-800 text-white font-semibold text-xs flex items-center justify-center ring-2 ring-slate-100 dark:ring-slate-800 shadow-xs">
                               {item.avatarUrl ? (
                                 <Image src={item.avatarUrl} alt={item.clientName} fill className="object-cover" />
                               ) : (
@@ -695,11 +695,11 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                             </div>
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <span className="font-extrabold truncate max-w-[120px] sm:max-w-none">
+                                <span className="font-semibold truncate max-w-[120px] sm:max-w-none">
                                   {item.clientName}
                                 </span>
                                 {!item.isRead && (
-                                  <span className="shrink-0 px-1.5 py-0.2 text-[9px] font-extrabold uppercase bg-amber-500 text-white rounded">
+                                  <span className="shrink-0 px-1.5 py-0.2 text-[9px] font-semibold uppercase bg-amber-500 text-white rounded">
                                     New
                                   </span>
                                 )}
@@ -731,7 +731,7 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                                 <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                               ))}
                             </div>
-                            <span className="text-[11px] font-extrabold text-slate-700 dark:text-slate-300 ml-1">
+                            <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 ml-1">
                               {item.rating}.0
                             </span>
                           </div>
@@ -751,12 +751,12 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                         {/* Status */}
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           {item.isApproved ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
                               <CheckCircle2 className="h-3 w-3" />
                               Live
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/10 text-amber-600 border border-amber-500/20 animate-pulse">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-600 border border-amber-500/20 animate-pulse">
                               Pending
                             </span>
                           )}
@@ -866,10 +866,10 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
         typeof window !== "undefined" &&
         createPortal(
           <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200">
-            <div className="w-full max-w-xl max-h-[90vh] flex flex-col bg-white dark:bg-[#131927] border border-slate-200 dark:border-slate-800 rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto">
+            <div className="w-full max-w-xl max-h-[90vh] flex flex-col bg-white dark:bg-[#0E1426] border border-slate-200 dark:border-slate-800 rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto">
               <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-800 pb-3 shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-2xl overflow-hidden bg-gradient-to-tr from-violet-600 to-indigo-800 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-xs">
+                  <div className="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-2xl overflow-hidden bg-gradient-to-tr from-violet-600 to-indigo-800 text-white font-semibold text-xs sm:text-sm flex items-center justify-center shadow-xs">
                     {selectedTestimonial.avatarUrl ? (
                       <Image
                         src={selectedTestimonial.avatarUrl}
@@ -882,7 +882,7 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                     )}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-sm sm:text-base font-extrabold truncate">
+                    <h3 className="text-sm sm:text-base font-semibold truncate">
                       {selectedTestimonial.clientName}
                     </h3>
                     <p className="text-xs text-violet-600 dark:text-violet-400 font-semibold truncate">
@@ -903,14 +903,14 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-[#0b0f19] p-3 rounded-xl border border-slate-100 dark:border-slate-800/60">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-[#070A14] p-3 rounded-xl border border-slate-100 dark:border-slate-800/60">
                 <div>
                   <span className="text-slate-400 text-[10px] uppercase font-bold block">Rating</span>
                   <div className="flex items-center gap-1 text-amber-400 font-bold mt-0.5">
                     {Array.from({ length: selectedTestimonial.rating || 5 }).map((_, i) => (
                       <Star key={i} className="h-3.5 w-3.5 fill-amber-400" />
                     ))}
-                    <span className="text-slate-700 dark:text-slate-300 font-extrabold ml-1">
+                    <span className="text-slate-700 dark:text-slate-300 font-semibold ml-1">
                       {selectedTestimonial.rating}.0
                     </span>
                   </div>
@@ -919,9 +919,9 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                   <span className="text-slate-400 text-[10px] uppercase font-bold block">Live Status</span>
                   <span className="font-bold text-slate-800 dark:text-slate-200 mt-0.5 block">
                     {selectedTestimonial.isApproved ? (
-                      <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">Published Live</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Published Live</span>
                     ) : (
-                      <span className="text-amber-600 dark:text-amber-400 font-extrabold">Pending Approval</span>
+                      <span className="text-amber-600 dark:text-amber-400 font-semibold">Pending Approval</span>
                     )}
                   </span>
                 </div>
@@ -945,7 +945,7 @@ export default function TestimonialsEditor({ sectionId, onCloseSection, selected
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
                   Client Review Feedback:
                 </span>
-                <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200/80 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 leading-relaxed italic max-h-48 sm:max-h-60 overflow-y-auto font-medium">
+                <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-[#070A14] border border-ink/10 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 leading-relaxed italic max-h-48 sm:max-h-60 overflow-y-auto font-medium">
                   "{selectedTestimonial.content}"
                 </div>
               </div>

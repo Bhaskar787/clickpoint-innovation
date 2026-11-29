@@ -40,10 +40,10 @@ export interface WhiteboardToolbarProps {
 }
 
 const COLOR_PALETTE = [
-  { name: "Deep Ink", value: "#0f172a" },
-  { name: "Brand Violet", value: "#7c3aed" },
-  { name: "Warm Amber", value: "#f58220" },
-  { name: "Electric Blue", value: "#1b4397" },
+  { name: "Deep Ink", value: "#0B1020" },
+  { name: "Brand Violet", value: "#2239A9" },
+  { name: "Warm Amber", value: "#FF9B00" },
+  { name: "Electric Blue", value: "#2239A9" },
   { name: "Emerald", value: "#10b981" },
   { name: "Rose", value: "#f43f5e" },
 ];

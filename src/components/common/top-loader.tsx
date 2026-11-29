@@ -176,7 +176,7 @@ function TopLoaderContent() {
       {/* 3px Top Progress Bar with Brand Blue/Indigo Gradient */}
       <div className="relative h-[3px] w-full bg-transparent overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400 transition-all ease-out"
+          className="h-full bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500 transition-all ease-out"
           style={{
             width: `${progress}%`,
             transitionDuration: progress === 100 ? "180ms" : "220ms",

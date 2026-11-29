@@ -218,8 +218,8 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] gap-3 bg-white dark:bg-[#131927] rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-8">
-        <Loader2 className="h-6 w-6 sm:h-8 sm:w-8 text-blue-600 animate-spin" />
+      <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] gap-3 bg-white dark:bg-[#0E1426] rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-8">
+        <Loader2 className="h-6 w-6 sm:h-8 sm:w-8 text-brand-600 animate-spin" />
         <p className="text-xs sm:text-sm font-semibold text-slate-500 text-center">Loading 404 Page data from database...</p>
       </div>
     );
@@ -243,14 +243,14 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
         {/* Right Column: Active Section Editor Workspace */}
         <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
           {/* Active Section Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-black text-blue-600 dark:text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-md border border-blue-500/20 shrink-0">
+                <span className="font-mono text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-500/10 px-2 py-0.5 rounded-md border border-brand-500/20 shrink-0">
                   #{currentSectionMeta.number}
                 </span>
-                <SectionIcon className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <SectionIcon className="h-4 w-4 text-brand-600 dark:text-brand-400 shrink-0" />
+                <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate">
                   {currentSectionMeta.title}
                 </h3>
               </div>
@@ -273,7 +273,7 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/20 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs shadow-md shadow-brand-500/20 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {isSaving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                 <span>Save Changes</span>
@@ -283,7 +283,7 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
                 <button
                   type="button"
                   onClick={handleAddAction}
-                  className="flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs cursor-pointer"
+                  className="flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 transition-colors shadow-xs cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add Link</span>
@@ -294,9 +294,9 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
 
           {/* SECTION 1: 404 HERO & BLUEPRINT GRID */}
           {activeSectionId === "404-hero" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
               #01
             </span>
             <h3 className="text-xs sm:text-sm font-bold">
@@ -307,7 +307,7 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Tag className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Tag className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Eyebrow Badge Tag
               </label>
               <input
@@ -316,13 +316,13 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
                 onChange={(e) =>
                   setFormData({ ...formData, hero: { ...formData.hero, eyebrowBadge: e.target.value } })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Hash className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Hash className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Error Code (e.g. 404)
               </label>
               <input
@@ -332,13 +332,13 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
                 onChange={(e) =>
                   setFormData({ ...formData, hero: { ...formData.hero, errorCode: e.target.value } })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
             <div className="md:col-span-2">
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Type className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Type className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Main Headline Title
               </label>
               <input
@@ -347,7 +347,7 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
                 onChange={(e) =>
                   setFormData({ ...formData, hero: { ...formData.hero, title: e.target.value } })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -361,7 +361,7 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
                 onChange={(e) =>
                   setFormData({ ...formData, hero: { ...formData.hero, subtitle: e.target.value } })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -370,10 +370,10 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
 
       {/* SECTION 2: QUICK ACTION NAVIGATION LINKS */}
       {activeSectionId === "404-links" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
                 #02
               </span>
               <h3 className="text-xs sm:text-sm font-bold">
@@ -384,7 +384,7 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
             <button
               type="button"
               onClick={handleAddAction}
-              className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs"
+              className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 transition-colors shadow-xs"
             >
               <Plus className="h-3.5 w-3.5" />
               Add Link
@@ -434,27 +434,27 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="flex items-center gap-1 text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                      <MousePointerClick className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                      <MousePointerClick className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                       Button Label
                     </label>
                     <input
                       type="text"
                       value={action.label}
                       onChange={(e) => handleUpdateAction(index, { label: e.target.value })}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                     />
                   </div>
 
                   <div>
                     <label className="flex items-center gap-1 text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                      <Link2 className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                      <Link2 className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                       Link URL (href)
                     </label>
                     <input
                       type="text"
                       value={action.href}
                       onChange={(e) => handleUpdateAction(index, { href: e.target.value })}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -465,7 +465,7 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
                     <select
                       value={action.icon}
                       onChange={(e) => handleUpdateAction(index, { icon: e.target.value })}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                     >
                       {ICON_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -477,7 +477,7 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
 
                   <div>
                     <label className="flex items-center gap-1 text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                      <Palette className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                      <Palette className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                       Button Style
                     </label>
                     <select
@@ -485,7 +485,7 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
                       onChange={(e) =>
                         handleUpdateAction(index, { style: e.target.value as NotFoundActionLink["style"] })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                     >
                       {STYLE_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -512,7 +512,7 @@ export default function NotFoundPageEditor({ sectionId, onCloseSection }: NotFou
           <button
             type="button"
             onClick={onCloseSection}
-            className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline"
           >
             ← Back to all section boxes
           </button>

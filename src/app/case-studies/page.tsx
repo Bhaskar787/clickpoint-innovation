@@ -1,27 +1,18 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  FileText,
-  ChevronRight,
   ExternalLink,
-  ArrowRight,
   TrendingUp,
   CheckCircle2,
   Star,
-  Zap,
-  Building2,
-  ShieldCheck,
-  Award,
-  Layers,
   Loader2,
 } from "lucide-react";
 import Navbar from "@/components/layout/navbar";
+import { PageHeader, PageHeaderStats } from "@/components/layout/page-header";
 import Footer from "@/components/layout/footer";
 import CtaSection from "@/components/sections/cta-section";
-import { Button } from "@/components/ui/button";
 import {
   DEFAULT_CASE_STUDIES_PAGE_DATA,
   DEFAULT_CASE_STUDY_CATEGORIES,
@@ -186,62 +177,34 @@ export default function CaseStudiesPage() {
     }));
   }
 
+  // Same rule as before: `title` followed by the amber `highlightTitle`. The CMS default title
+  // already ends with its highlight ("… & Product Launches" + "Product Launches"), which rendered
+  // the phrase twice; drop that trailing repeat so it only shows once (highlighted).
+  const heroLead: string = hero.title || "";
+  const heroHighlight: string = hero.highlightTitle || "";
+  const heroTitleLead =
+    heroHighlight && heroLead.trimEnd().endsWith(heroHighlight)
+      ? heroLead.trimEnd().slice(0, -heroHighlight.length).trimEnd()
+      : heroLead;
+
   return (
     <main className="relative overflow-x-hidden bg-background text-ink">
-      <Navbar />
+      <Navbar transparentOnTop />
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-36 pb-20 lg:pt-44 lg:pb-24 bg-cloud-100/70 dark:bg-[#0b0f19] border-b border-violet-100 dark:border-slate-800">
-        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px]" />
-          <div className="absolute -top-32 right-[-10%] h-[600px] w-[600px] rounded-full bg-gradient-to-br from-violet-400/30 via-indigo-300/20 to-transparent blur-[120px]" />
-          <div className="absolute top-1/3 left-[-10%] h-[450px] w-[450px] rounded-full bg-gradient-to-tr from-ember-300/25 to-transparent blur-[110px]" />
-        </div>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex items-center justify-start gap-2 text-xs font-semibold text-ink/60 dark:text-slate-400">
-            <Link href="/" className="hover:text-violet-600 dark:hover:text-violet-300 transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-ink/40 dark:text-slate-600" />
-            <span className="text-violet-600 dark:text-violet-300 font-bold">Case Studies</span>
-          </div>
-
-          <div className="mx-auto max-w-4xl text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-200 dark:border-slate-800 bg-violet-50 dark:bg-slate-800 px-4 py-1.5 text-xs font-bold text-violet-600 dark:text-violet-300 shadow-xs">
-              <FileText className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
-              <span>{hero.badge}</span>
-            </div>
-
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink dark:text-white sm:text-5xl lg:text-6xl sm:leading-[1.12]">
-              {hero.title}{" "}
-              {hero.highlightTitle && (
-                <span className="text-violet-600 dark:text-[#f58220]">
-                  {hero.highlightTitle}
-                </span>
-              )}
-            </h1>
-
-            <p className="mt-6 mx-auto max-w-2xl text-lg leading-relaxed text-ink/75 dark:text-slate-300 sm:text-xl">
-              {hero.subtitle}
-            </p>
-
-            {/* Impact Highlights Bar */}
-            {hero.stats && hero.stats.length > 0 && (
-              <div className="mt-12 grid grid-cols-2 gap-4 rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#131c31] p-6 sm:grid-cols-4 shadow-xs backdrop-blur-xl">
-                {hero.stats.map((st: any, idx: number) => (
-                  <div key={idx} className="p-2 text-center">
-                    <p className={`font-display text-3xl font-extrabold ${idx % 2 === 0 ? "text-violet-600 dark:text-violet-300" : "text-[#f58220]"}`}>
-                      {st.value}
-                    </p>
-                    <p className="mt-1 text-xs font-medium text-ink/65 dark:text-slate-300">{st.label}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+      {/* Hero — shared page header */}
+      <PageHeader
+        breadcrumb={[{ label: "Case Studies" }]}
+        badge={hero.badge}
+        title={heroTitleLead}
+        highlight={heroHighlight || undefined}
+        subtitle={hero.subtitle}
+      >
+        {hero.stats && hero.stats.length > 0 && (
+          <PageHeaderStats
+            items={hero.stats.map((st: any) => ({ value: st.value, label: st.label }))}
+          />
+        )}
+      </PageHeader>
 
       {/* Filter Tabs & Case Studies Grid */}
       <section className="py-20 lg:py-28">
@@ -258,7 +221,7 @@ export default function CaseStudiesPage() {
                   className={`rounded-xs px-4 py-2 text-xs font-semibold transition-all duration-200 border cursor-pointer ${
                     isActive
                       ? "bg-violet-600 text-white border-violet-600 shadow-xs"
-                      : "bg-white dark:bg-[#131c31] text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.16]"
+                      : "bg-white dark:bg-[#0E1426] text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.16]"
                   }`}
                 >
                   {catName === "ALL" ? "All Case Studies" : catName}
@@ -274,7 +237,7 @@ export default function CaseStudiesPage() {
               <p className="text-sm font-semibold text-slate-500">Loading Case Studies Portfolio...</p>
             </div>
           ) : filteredCaseStudies.length === 0 ? (
-            <div className="text-center py-16 p-8 rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31]">
+            <div className="text-center py-16 p-8 rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426]">
               <p className="text-base font-bold text-slate-700 dark:text-slate-300">
                 No case studies found in "{activeCategory}".
               </p>
@@ -297,7 +260,7 @@ export default function CaseStudiesPage() {
                     key={project.id}
                     className="h-full"
                   >
-                    <div className="h-full group relative flex flex-col justify-between overflow-hidden rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-xs transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:shadow-md hover:-translate-y-0.5">
+                    <div className="h-full group relative flex flex-col justify-between overflow-hidden rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-6 shadow-xs transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:shadow-md hover:-translate-y-0.5">
                     <div>
                       {/* Visual Image / Banner Header */}
                       {project.imageUrl ? (
@@ -317,13 +280,7 @@ export default function CaseStudiesPage() {
                           </div>
                         </div>
                       ) : (
-                        <div
-                          className={`relative h-48 w-full rounded-xs bg-gradient-to-br ${
-                            project.imageGradient || "from-violet-600 to-indigo-800"
-                          } p-5 text-white shadow-inner flex flex-col justify-between overflow-hidden group-hover:scale-[1.01] transition-transform duration-500 border border-slate-100/10`}
-                        >
-                          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#ffffff20,transparent)]" />
-                          
+                        <div className="surface-night relative h-48 w-full rounded-xs p-5 text-white flex flex-col justify-between overflow-hidden group-hover:scale-[1.01] transition-transform duration-500 border border-white/10">
                           <div className="flex items-center justify-between relative z-10">
                             <span className="rounded-xs bg-white/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md border border-white/30">
                               {project.client}
@@ -335,7 +292,7 @@ export default function CaseStudiesPage() {
 
                           {project.impact && (
                             <div className="relative z-10">
-                              <p className="text-[11px] font-semibold uppercase tracking-wider text-white/80">
+                              <p className="text-[11px] font-semibold uppercase tracking-wider text-accent-500">
                                 Impact Delivered
                               </p>
                               <h4 className="font-display text-2xl font-extrabold text-white">
@@ -418,7 +375,7 @@ export default function CaseStudiesPage() {
 
       {/* Featured Deep-Dive Benchmark Showcase Section */}
       {showcase && (
-        <section className="py-20 lg:py-28 bg-cloud-100/60 dark:bg-[#0f172a]/50 border-t border-violet-100 dark:border-slate-800">
+        <section className="py-20 lg:py-28 bg-cloud-100/60 dark:bg-[#0B1020]/50 border-t border-violet-100 dark:border-slate-800">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             
             <div className="mb-16 max-w-3xl">
@@ -439,7 +396,7 @@ export default function CaseStudiesPage() {
 
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
               {/* Left: Transformation Comparison Table */}
-              <div className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-xs">
+              <div className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-6 shadow-xs">
                 <h3 className="font-display text-xl font-bold text-ink dark:text-white mb-6 flex items-center gap-2">
                   <TrendingUp className="h-5 w-5 text-violet-600 dark:text-violet-300" />
                   {showcase.metricsTitle || "Measurable Benchmark Impact"}
@@ -506,7 +463,7 @@ export default function CaseStudiesPage() {
       <section className="py-20 lg:py-28">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center mb-16">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#f58220]">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#FF9B00]">
               {testimonialsHeader.badge || "Executive Endorsements"}
             </p>
             <h2 className="font-display text-3xl font-bold text-ink dark:text-white sm:text-4xl lg:text-5xl">
@@ -516,13 +473,6 @@ export default function CaseStudiesPage() {
 
           <div className="grid gap-8 md:grid-cols-3">
             {displayTestimonials.map((t: any, idx: number) => {
-              const gradients = [
-                "from-violet-600 to-indigo-700",
-                "from-amber-600 to-rose-700",
-                "from-emerald-600 to-teal-800",
-                "from-purple-600 to-indigo-800",
-              ];
-              const gradient = gradients[idx % gradients.length];
               const initials = (t.clientName || t.name || "Client")
                 .split(" ")
                 .map((n: string) => n[0])
@@ -531,7 +481,7 @@ export default function CaseStudiesPage() {
               return (
                 <div
                   key={t.id || idx}
-                  className="flex flex-col justify-between rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-xs transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:shadow-md hover:-translate-y-0.5"
+                  className="flex flex-col justify-between rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-6 shadow-xs transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:shadow-md hover:-translate-y-0.5"
                 >
                   <div>
                     <div className="flex items-center gap-1 mb-4 text-amber-500">
@@ -553,7 +503,7 @@ export default function CaseStudiesPage() {
                         className="h-10 w-10 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0"
                       />
                     ) : (
-                      <div className={`flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr ${gradient} text-white font-bold text-sm shadow-xs shrink-0`}>
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white font-bold text-sm shadow-xs shrink-0">
                         {initials}
                       </div>
                     )}

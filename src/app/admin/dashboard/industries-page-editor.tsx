@@ -138,7 +138,7 @@ function FileUploadControl({
           value={value || ""}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder || "https://res.cloudinary.com/... or upload file"}
-          className="w-full sm:flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-mono text-slate-900 dark:text-white"
+          className="w-full sm:flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs font-mono text-slate-900 dark:text-white"
         />
         <input
           type="file"
@@ -720,14 +720,14 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
         {/* Right Column: Active Section Editor Workspace */}
         <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
           {/* Active Section Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-black text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
+                <span className="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
                   #{currentSectionMeta.number}
                 </span>
                 <SectionIcon className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" />
-                <h2 className="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <h2 className="text-xs sm:text-sm md:text-base font-semibold text-slate-900 dark:text-white truncate">
                   {currentSectionMeta.title}
                 </h2>
               </div>
@@ -769,9 +769,9 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
 
           {/* SECTION 1: MAIN HERO BANNER */}
           {activeSectionId === "ind-hero" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
               #01
             </span>
             <h3 className="text-xs sm:text-sm font-bold">Industries Catalog Main Hero Banner</h3>
@@ -787,7 +787,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                 type="text"
                 value={formData.hero.badge}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, badge: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -800,7 +800,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                 type="text"
                 value={formData.hero.title}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, title: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -812,7 +812,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                 rows={2}
                 value={formData.hero.subtitle}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, subtitle: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -821,12 +821,12 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
 
       {/* SECTION 2: INDUSTRY SECTOR CARDS MANAGER - TABULAR FORM */}
       {activeSectionId === "ind-grid" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-5">
           {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] sm:text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                <span className="font-mono text-[10px] sm:text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                   #02
                 </span>
                 <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
@@ -881,7 +881,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
           </div>
 
           {/* Tabular Form of Industry Sectors */}
-          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19]">
+          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070A14]">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
@@ -1071,7 +1071,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
 
       {/* SECTION 3: INDIVIDUAL INDUSTRY DETAIL PAGE CONFIGURATOR */}
       {activeSectionId === "ind-details" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-5">
           {editingDetailIndustryId === null ? (
             /* =========================================================================
                TABULAR DIRECTORY OF ALL INDUSTRY DETAIL PAGES
@@ -1081,7 +1081,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] sm:text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                    <span className="font-mono text-[10px] sm:text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                       #03
                     </span>
                     <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
@@ -1136,7 +1136,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
               </div>
 
               {/* Tabular Table of Detail Pages */}
-              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19]">
+              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070A14]">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
@@ -1287,7 +1287,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                   <button
                     type="button"
                     onClick={handleBackToDetailDirectory}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#131927] border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-violet-500 hover:text-violet-600 dark:hover:text-violet-400 transition-all shadow-xs shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#0E1426] border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-violet-500 hover:text-violet-600 dark:hover:text-violet-400 transition-all shadow-xs shrink-0"
                   >
                     <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
                     <span className="hidden sm:inline">Back to All Industries Directory</span>
@@ -1296,7 +1296,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                   <div className="h-4 w-[1px] bg-slate-300 dark:bg-slate-700 hidden sm:block shrink-0" />
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="text-xs text-slate-500 hidden sm:inline shrink-0">Editing Detail Page:</span>
-                    <span className="text-xs font-extrabold text-violet-600 dark:text-violet-400 truncate max-w-[200px] md:max-w-[320px]">
+                    <span className="text-xs font-semibold text-violet-600 dark:text-violet-400 truncate max-w-[200px] md:max-w-[320px]">
                       {currentIndustry.title}
                     </span>
                   </div>
@@ -1310,7 +1310,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                       setSelectedIndustryId(e.target.value);
                       setEditingDetailIndustryId(e.target.value);
                     }}
-                    className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-violet-500"
+                    className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-violet-500"
                   >
                     {formData.industries?.map((ind: any) => (
                       <option key={ind.id} value={ind.id}>
@@ -1347,7 +1347,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                         if (idx !== -1) updated[idx].heroBadge = e.target.value;
                         setFormData({ ...formData, industries: updated });
                       }}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
+                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1394,7 +1394,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                     className={`px-3 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer text-left ${
                       !currentIndustry.cardLinkType || currentIndustry.cardLinkType === "detail"
                         ? "bg-violet-600 text-white border-violet-600 shadow-xs"
-                        : "bg-white dark:bg-[#0b0f19] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
+                        : "bg-white dark:bg-[#070A14] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
                     }`}
                   >
                     <div>Portfolio Detail Page</div>
@@ -1418,7 +1418,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                     className={`px-3 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer text-left ${
                       currentIndustry.cardLinkType === "project"
                         ? "bg-violet-600 text-white border-violet-600 shadow-xs"
-                        : "bg-white dark:bg-[#0b0f19] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
+                        : "bg-white dark:bg-[#070A14] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
                     }`}
                   >
                     <div>Featured Live Project</div>
@@ -1438,7 +1438,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                     className={`px-3 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer text-left ${
                       currentIndustry.cardLinkType === "custom"
                         ? "bg-violet-600 text-white border-violet-600 shadow-xs"
-                        : "bg-white dark:bg-[#0b0f19] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
+                        : "bg-white dark:bg-[#070A14] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
                     }`}
                   >
                     <div>Custom URL</div>
@@ -1462,7 +1462,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                             setFormData({ ...formData, industries: updated });
                           }
                         }}
-                        className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                        className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                       >
                         {currentIndustry.projects.map((proj: any, pIdx: number) => (
                           <option key={proj.id || pIdx} value={proj.id || proj.title}>
@@ -1493,7 +1493,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                           setFormData({ ...formData, industries: updated });
                         }
                       }}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1.5 text-xs font-mono text-slate-900 dark:text-white"
+                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1.5 text-xs font-mono text-slate-900 dark:text-white"
                     />
                   </div>
                 )}
@@ -1514,7 +1514,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                         setFormData({ ...formData, industries: updated });
                       }
                     }}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -1541,7 +1541,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                         if (idx !== -1) updated[idx].overviewTag = e.target.value;
                         setFormData({ ...formData, industries: updated });
                       }}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1559,7 +1559,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                         if (idx !== -1) updated[idx].overviewHeading = e.target.value;
                         setFormData({ ...formData, industries: updated });
                       }}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
+                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1577,7 +1577,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                         if (idx !== -1) updated[idx].fullOverview = e.target.value;
                         setFormData({ ...formData, industries: updated });
                       }}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
                 </div>
@@ -1615,7 +1615,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                     {currentIndustry.complianceBadges?.map((badge: string, bIdx: number) => (
-                      <div key={bIdx} className="flex items-center gap-2 bg-white dark:bg-[#0b0f19] p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                      <div key={bIdx} className="flex items-center gap-2 bg-white dark:bg-[#070A14] p-2 rounded-lg border border-slate-200 dark:border-slate-700">
                         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
                         <input
                           type="text"
@@ -1691,7 +1691,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                           <span className="font-bold text-slate-900 dark:text-white">
                             Portfolio Catalog Linked:
                           </span>
-                          <span className="font-extrabold text-violet-700 dark:text-violet-300">
+                          <span className="font-semibold text-violet-700 dark:text-violet-300">
                             {featuredCaseStudy.title}
                           </span>
                           {featuredCaseStudy.featured && (
@@ -1733,7 +1733,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                 ) : (
                   <div className="space-y-3">
                     {currentIndustry.projects.map((proj: any, pIdx: number) => (
-                      <div key={proj.id || pIdx} className="p-3 rounded-lg bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-700 space-y-2">
+                      <div key={proj.id || pIdx} className="p-3 rounded-lg bg-white dark:bg-[#070A14] border border-slate-200 dark:border-slate-700 space-y-2">
                         <div className="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-slate-100 dark:border-slate-800">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-[10px] font-bold uppercase text-violet-600 bg-violet-50 dark:bg-violet-950 px-2 py-0.5 rounded">
@@ -1979,7 +1979,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                           </div>
 
                         {/* Tech Stack Badges Management */}
-                        <div className="sm:col-span-3 space-y-2 pt-3 mt-1 border-t border-slate-200/80 dark:border-slate-800">
+                        <div className="sm:col-span-3 space-y-2 pt-3 mt-1 border-t border-ink/10 dark:border-white/10">
                           <div className="flex items-center justify-between">
                             <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
                               <Tag className="h-3 w-3 text-violet-500" />
@@ -1991,12 +1991,12 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                           </div>
 
                           {/* Existing Badges List */}
-                          <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-lg bg-slate-50 dark:bg-[#080b11] border border-slate-200 dark:border-slate-800 min-h-[36px]">
+                          <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-lg bg-slate-50 dark:bg-[#05070F] border border-slate-200 dark:border-slate-800 min-h-[36px]">
                             {proj.techStack && proj.techStack.length > 0 ? (
                               proj.techStack.map((tech: string, tIdx: number) => (
                                 <span
                                   key={tIdx}
-                                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-white dark:bg-[#131c31] text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 shadow-2xs"
+                                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-white dark:bg-[#0E1426] text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 shadow-2xs"
                                 >
                                   <span>{tech}</span>
                                   <button
@@ -2051,7 +2051,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                                   }
                                 }
                               }}
-                              className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                              className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                             />
                             <button
                               type="button"
@@ -2125,7 +2125,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {currentIndustry.keyMetrics?.map((metric: any, mIdx: number) => (
-                      <div key={mIdx} className="p-3 rounded-lg bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-700 space-y-2">
+                      <div key={mIdx} className="p-3 rounded-lg bg-white dark:bg-[#070A14] border border-slate-200 dark:border-slate-700 space-y-2">
                         <div className="flex items-center justify-between">
                           <span className="text-[9px] font-bold text-violet-600">Metric #{mIdx + 1}</span>
                           <button
@@ -2224,7 +2224,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                       const solDesc = typeof sol === "string" ? "" : sol.desc || "";
 
                       return (
-                        <div key={sIdx} className="p-3 rounded-lg bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-700 space-y-2">
+                        <div key={sIdx} className="p-3 rounded-lg bg-white dark:bg-[#070A14] border border-slate-200 dark:border-slate-700 space-y-2">
                           <div className="flex items-center justify-between">
                             <span className="text-[9px] font-bold text-violet-600">Solution #{sIdx + 1}</span>
                             <button
@@ -2322,7 +2322,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
   {/* POPUP MODAL: ADD / EDIT CATALOG INDUSTRY CARD */}
   {mounted && typeof window !== "undefined" && editingCatalogIndustry && createPortal(
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#131927] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#0E1426] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
           <div className="flex items-center gap-2.5">
@@ -2366,7 +2366,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                     industry: { ...editingCatalogIndustry.industry, title: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -2387,7 +2387,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                     },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-mono font-bold text-violet-600 dark:text-violet-400"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs font-mono font-bold text-violet-600 dark:text-violet-400"
               />
               <span className="text-[10px] text-slate-400 mt-0.5 block truncate">
                 Preview: /industries/{editingCatalogIndustry.industry.id || "slug"}
@@ -2409,7 +2409,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                   industry: { ...editingCatalogIndustry.industry, subtitle: e.target.value },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white"
             />
           </div>
 
@@ -2427,7 +2427,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                   industry: { ...editingCatalogIndustry.industry, desc: e.target.value },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white"
             />
           </div>
 
@@ -2481,7 +2481,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                   !editingCatalogIndustry.industry.cardLinkType ||
                   editingCatalogIndustry.industry.cardLinkType === "detail"
                     ? "bg-violet-600 text-white border-violet-600 shadow-xs"
-                    : "bg-white dark:bg-[#0b0f19] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
+                    : "bg-white dark:bg-[#070A14] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
                 }`}
               >
                 Portfolio Page
@@ -2504,7 +2504,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                   editingCatalogIndustry.industry.cardLinkType === "project"
                     ? "bg-violet-600 text-white border-violet-600 shadow-xs"
-                    : "bg-white dark:bg-[#0b0f19] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
+                    : "bg-white dark:bg-[#070A14] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
                 }`}
               >
                 Live Project
@@ -2523,7 +2523,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                   editingCatalogIndustry.industry.cardLinkType === "custom"
                     ? "bg-violet-600 text-white border-violet-600 shadow-xs"
-                    : "bg-white dark:bg-[#0b0f19] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
+                    : "bg-white dark:bg-[#070A14] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50"
                 }`}
               >
                 Custom URL
@@ -2548,7 +2548,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                         },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white"
                   >
                     {editingCatalogIndustry.industry.projects.map((proj: any, pIdx: number) => (
                       <option key={proj.id || pIdx} value={proj.id || proj.title}>
@@ -2583,7 +2583,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                       },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-mono text-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs font-mono text-slate-900 dark:text-white"
                 />
               </div>
             )}
@@ -2606,7 +2606,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                     },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -2616,7 +2616,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
             <span className="text-[10px] font-bold uppercase tracking-wider text-violet-600 block">
               Landing Page Card Live Preview
             </span>
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19] space-y-3 shadow-xs">
+            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070A14] space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100/80 dark:bg-slate-800 text-violet-600 dark:text-violet-300 border border-violet-100/50 dark:border-slate-700 shadow-xs">
                   <IndustryIcon
@@ -2752,7 +2752,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
   {/* MODAL: ADD / IMPORT PROJECT FROM CASE STUDIES */}
   {mounted && typeof window !== "undefined" && importProjectModalOpen && createPortal(
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-[#111726] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-[#10162A] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
           <div className="flex items-center gap-2.5">
@@ -2816,7 +2816,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                     placeholder="Filter case studies..."
                     value={projectPickerSearch}
                     onChange={(e) => setProjectPickerSearch(e.target.value)}
-                    className="w-full pl-7 pr-3 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-white"
+                    className="w-full pl-7 pr-3 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070A14] text-slate-900 dark:text-white"
                   />
                 </div>
               )}
@@ -2850,7 +2850,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
                     return (
                       <div
                         key={cs.id || cs.slug}
-                        className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19] hover:border-violet-400 dark:hover:border-violet-600/60 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
+                        className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070A14] hover:border-violet-400 dark:hover:border-violet-600/60 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
                       >
                         <div className="space-y-1.5 flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
@@ -2922,7 +2922,7 @@ export default function IndustriesPageEditor({ sectionId, onCloseSection }: Indu
      ========================================================================= */}
   {mounted && typeof window !== "undefined" && confirmDeleteSectorModal && createPortal(
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="relative w-full max-w-md rounded-2xl border border-red-200 dark:border-red-900/60 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-2xl space-y-4">
+      <div className="relative w-full max-w-md rounded-2xl border border-red-200 dark:border-red-900/60 bg-white dark:bg-[#0E1426] p-5 sm:p-6 shadow-2xl space-y-4">
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 shrink-0">
             <AlertTriangle className="h-6 w-6" />

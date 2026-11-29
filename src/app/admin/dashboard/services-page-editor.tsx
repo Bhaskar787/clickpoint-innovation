@@ -131,7 +131,7 @@ function FileUploadControl({
             placeholder={placeholder || "File path or URL..."}
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400"
+            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400"
           />
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
             {mediaType === "video" ? <Video className="h-3.5 w-3.5" /> : <ImageIcon className="h-3.5 w-3.5" />}
@@ -164,7 +164,7 @@ function FileUploadControl({
           type="button"
           disabled={isUploading}
           onClick={() => fileInputRef.current?.click()}
-          className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-blue-200 dark:border-blue-800/60 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 text-xs font-semibold hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors shrink-0 disabled:opacity-50"
+          className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-brand-200 dark:border-brand-800/60 bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400 text-xs font-semibold hover:bg-brand-100 dark:hover:bg-brand-900/60 transition-colors shrink-0 disabled:opacity-50"
         >
           {isUploading ? (
             <>
@@ -786,8 +786,8 @@ export default function ServicesPageEditor({
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] gap-3 bg-white dark:bg-[#131927] rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-8">
-        <Loader2 className="h-6 w-6 sm:h-8 sm:w-8 text-blue-600 animate-spin" />
+      <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] gap-3 bg-white dark:bg-[#0E1426] rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-8">
+        <Loader2 className="h-6 w-6 sm:h-8 sm:w-8 text-brand-600 animate-spin" />
         <p className="text-xs sm:text-sm font-semibold text-slate-500 text-center">Loading Services Page data from database...</p>
       </div>
     );
@@ -841,14 +841,14 @@ export default function ServicesPageEditor({
         {/* Right Column: Active Section Editor Workspace */}
         <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
           {/* Active Section Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-black text-blue-600 dark:text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-md border border-blue-500/20 shrink-0">
+                <span className="font-mono text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-500/10 px-2 py-0.5 rounded-md border border-brand-500/20 shrink-0">
                   #{currentSectionMeta.number}
                 </span>
-                <SectionIcon className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                <h2 className="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <SectionIcon className="h-4 w-4 text-brand-600 dark:text-brand-400 shrink-0" />
+                <h2 className="text-xs sm:text-sm md:text-base font-semibold text-slate-900 dark:text-white truncate">
                   {currentSectionMeta.title}
                 </h2>
               </div>
@@ -871,7 +871,7 @@ export default function ServicesPageEditor({
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/20 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs shadow-md shadow-brand-500/20 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 {isSaving ? (
                   <>
@@ -890,9 +890,9 @@ export default function ServicesPageEditor({
 
           {/* SECTION 1: MAIN SERVICES HERO BANNER & CATALOG HEADINGS */}
           {activeSectionId === "services-hero" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
               #01
             </span>
             <h3 className="text-xs sm:text-sm font-bold">Services Catalog Main Hero Banner & Headlines</h3>
@@ -901,27 +901,27 @@ export default function ServicesPageEditor({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Tag className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Tag className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Hero Tag Badge
               </label>
               <input
                 type="text"
                 value={formData.hero.badge}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, badge: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Type className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Type className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Hero Main Title
               </label>
               <input
                 type="text"
                 value={formData.hero.title}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, title: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -933,7 +933,7 @@ export default function ServicesPageEditor({
                 rows={2}
                 value={formData.hero.subtitle}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, subtitle: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -942,12 +942,12 @@ export default function ServicesPageEditor({
 
       {/* SECTION 2: CATALOG SERVICES LIST & UNIQUE ID MANAGER - TABULAR FORM */}
       {(activeSectionId === "services-list" || activeSectionId === "services-catalog") && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-5">
           {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+                <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
                   #02
                 </span>
                 <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
@@ -958,7 +958,7 @@ export default function ServicesPageEditor({
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 max-w-2xl">
-                Manage all catalog cards displayed on the <span className="font-mono text-blue-600 dark:text-blue-400">/services</span> page. Reorder items, edit card info in a modal, or jump straight to deep detail configuration.
+                Manage all catalog cards displayed on the <span className="font-mono text-brand-600 dark:text-brand-400">/services</span> page. Reorder items, edit card info in a modal, or jump straight to deep detail configuration.
               </p>
             </div>
 
@@ -966,7 +966,7 @@ export default function ServicesPageEditor({
               <button
                 type="button"
                 onClick={handleOpenAddService}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-all shadow-xs"
               >
                 <Plus className="h-4 w-4" />
                 <span>Add New Service</span>
@@ -983,7 +983,7 @@ export default function ServicesPageEditor({
                 placeholder="Search services by title, slug, subtitle..."
                 value={catalogSearchQuery}
                 onChange={(e) => setCatalogSearchQuery(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
               {catalogSearchQuery && (
                 <button
@@ -1002,7 +1002,7 @@ export default function ServicesPageEditor({
           </div>
 
           {/* Tabular Form of Catalog Services */}
-          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19]">
+          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070A14]">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
@@ -1028,7 +1028,7 @@ export default function ServicesPageEditor({
                       <tr
                         key={svc.id}
                         className={`hover:bg-slate-50/60 dark:hover:bg-slate-900/40 transition-colors ${
-                          selectedDetailId === svc.id ? "bg-blue-50/30 dark:bg-blue-950/20" : ""
+                          selectedDetailId === svc.id ? "bg-brand-50/30 dark:bg-brand-950/20" : ""
                         }`}
                       >
                         {/* Order Reorder */}
@@ -1042,7 +1042,7 @@ export default function ServicesPageEditor({
                                 type="button"
                                 disabled={realIndex === 0}
                                 onClick={() => handleMoveService(realIndex, "UP")}
-                                className="p-0.5 text-slate-400 hover:text-blue-600 disabled:opacity-20 disabled:hover:text-slate-400"
+                                className="p-0.5 text-slate-400 hover:text-brand-600 disabled:opacity-20 disabled:hover:text-slate-400"
                                 title="Move Up"
                               >
                                 <ChevronUp className="h-3 w-3" />
@@ -1051,7 +1051,7 @@ export default function ServicesPageEditor({
                                 type="button"
                                 disabled={realIndex === formData.services.length - 1}
                                 onClick={() => handleMoveService(realIndex, "DOWN")}
-                                className="p-0.5 text-slate-400 hover:text-blue-600 disabled:opacity-20 disabled:hover:text-slate-400"
+                                className="p-0.5 text-slate-400 hover:text-brand-600 disabled:opacity-20 disabled:hover:text-slate-400"
                                 title="Move Down"
                               >
                                 <ChevronDown className="h-3 w-3" />
@@ -1080,7 +1080,7 @@ export default function ServicesPageEditor({
                                   href={`/services/${svc.id}`}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="inline-flex items-center gap-1 font-mono text-[11px] text-blue-600 dark:text-blue-400 hover:underline"
+                                  className="inline-flex items-center gap-1 font-mono text-[11px] text-brand-600 dark:text-brand-400 hover:underline"
                                 >
                                   <span>/services/{svc.id}</span>
                                   <ExternalLink className="h-2.5 w-2.5" />
@@ -1092,7 +1092,7 @@ export default function ServicesPageEditor({
 
                         {/* Subtitle Badge */}
                         <td className="py-3 px-3 align-middle">
-                          <span className="inline-block max-w-[150px] truncate px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/50">
+                          <span className="inline-block max-w-[150px] truncate px-2 py-0.5 rounded text-[11px] font-medium bg-brand-50 dark:bg-brand-950/50 text-brand-700 dark:text-brand-300 border border-brand-200/50 dark:border-brand-900/50">
                             {svc.subtitle || "No Subtitle"}
                           </span>
                         </td>
@@ -1141,7 +1141,7 @@ export default function ServicesPageEditor({
                             <button
                               type="button"
                               onClick={() => handleNavigateToServiceDetail(svc.id)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition-colors shadow-xs"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors shadow-xs"
                               title="Configure Detail Page (/services/[id])"
                             >
                               <span>Detail Page</span>
@@ -1175,7 +1175,7 @@ export default function ServicesPageEditor({
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-xs transition-colors"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{isSaving ? "Saving..." : "Save Services"}</span>
@@ -1187,7 +1187,7 @@ export default function ServicesPageEditor({
       {/* SECTION 3: INDIVIDUAL SERVICE DETAIL PAGE CONFIGURATOR */}
       {(activeSectionId === "services-details" || activeSectionId === "service-detail") && (
 
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-5">
           {editingDetailServiceId === null ? (
             /* =========================================================================
                TABULAR DIRECTORY OF ALL SERVICE DETAIL PAGES
@@ -1197,7 +1197,7 @@ export default function ServicesPageEditor({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+                    <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
                       #03
                     </span>
                     <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
@@ -1208,7 +1208,7 @@ export default function ServicesPageEditor({
                     </span>
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 max-w-2xl">
-                    Directory of deep detail route pages (<span className="font-mono text-blue-600 dark:text-blue-400">/services/[id]</span>). Click <span className="font-semibold text-slate-700 dark:text-slate-200">&quot;Edit Detail Page&quot;</span> on any row to configure its full overview, KPI metrics, capabilities, delivery blueprint, and tech stack.
+                    Directory of deep detail route pages (<span className="font-mono text-brand-600 dark:text-brand-400">/services/[id]</span>). Click <span className="font-semibold text-slate-700 dark:text-slate-200">&quot;Edit Detail Page&quot;</span> on any row to configure its full overview, KPI metrics, capabilities, delivery blueprint, and tech stack.
                   </p>
                 </div>
 
@@ -1233,7 +1233,7 @@ export default function ServicesPageEditor({
                     placeholder="Search detail pages by title, slug, hero badge, or tech..."
                     value={detailSearchQuery}
                     onChange={(e) => setDetailSearchQuery(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                   {detailSearchQuery && (
                     <button
@@ -1252,7 +1252,7 @@ export default function ServicesPageEditor({
               </div>
 
               {/* Tabular Table of Detail Pages */}
-              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19]">
+              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070A14]">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">
@@ -1296,7 +1296,7 @@ export default function ServicesPageEditor({
                                   href={`/services/${svc.id}`}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="inline-flex items-center gap-1 font-mono text-[11px] text-blue-600 dark:text-blue-400 hover:underline"
+                                  className="inline-flex items-center gap-1 font-mono text-[11px] text-brand-600 dark:text-brand-400 hover:underline"
                                 >
                                   <span>/services/{svc.id}</span>
                                   <ExternalLink className="h-2.5 w-2.5" />
@@ -1318,7 +1318,7 @@ export default function ServicesPageEditor({
                                   svc.keyMetrics.slice(0, 3).map((m: any, mIdx: number) => (
                                     <span
                                       key={mIdx}
-                                      className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400"
+                                      className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-brand-600 dark:text-brand-400"
                                       title={m.label}
                                     >
                                       <span>{m.value}</span>
@@ -1341,7 +1341,7 @@ export default function ServicesPageEditor({
                             {/* Blueprint */}
                             <td className="py-3.5 px-3 align-middle">
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                                <Workflow className="h-3 w-3 text-blue-500" />
+                                <Workflow className="h-3 w-3 text-brand-500" />
                                 <span>{svc.workflow?.length || 0} steps</span>
                               </span>
                             </td>
@@ -1353,7 +1353,7 @@ export default function ServicesPageEditor({
                                   svc.techStack.slice(0, 2).map((t: string, tIdx: number) => (
                                     <span
                                       key={tIdx}
-                                      className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-900/40"
+                                      className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-50 dark:bg-brand-950/40 text-brand-700 dark:text-brand-300 border border-brand-200/50 dark:border-brand-900/40"
                                     >
                                       {t}
                                     </span>
@@ -1377,7 +1377,7 @@ export default function ServicesPageEditor({
                                   setSelectedDetailId(svc.id);
                                   setEditingDetailServiceId(svc.id);
                                 }}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition-all shadow-xs"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition-all shadow-xs"
                               >
                                 <Pencil className="h-3 w-3" />
                                 <span>Edit Detail Page</span>
@@ -1397,12 +1397,12 @@ export default function ServicesPageEditor({
                ========================================================================= */
             <div className="space-y-5">
               {/* Top Navigation & Service Switcher Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-900/60">
                 <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5 min-w-0">
                   <button
                     type="button"
                     onClick={handleBackToDetailDirectory}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#131927] border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-all shadow-xs shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#0E1426] border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-all shadow-xs shrink-0"
                   >
                     <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
                     <span className="hidden sm:inline">Back to All Services Directory</span>
@@ -1411,7 +1411,7 @@ export default function ServicesPageEditor({
                   <div className="h-4 w-[1px] bg-slate-300 dark:bg-slate-700 hidden sm:block shrink-0" />
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="text-xs text-slate-500 hidden sm:inline shrink-0">Editing Detail Page:</span>
-                    <span className="text-xs font-extrabold text-blue-600 dark:text-blue-400 truncate max-w-[200px] md:max-w-[320px]">
+                    <span className="text-xs font-semibold text-brand-600 dark:text-brand-400 truncate max-w-[200px] md:max-w-[320px]">
                       {currentService.title}
                     </span>
                   </div>
@@ -1425,7 +1425,7 @@ export default function ServicesPageEditor({
                       setSelectedDetailId(e.target.value);
                       setEditingDetailServiceId(e.target.value);
                     }}
-                    className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500"
                   >
                     {formData.services.map((svc) => (
                       <option key={svc.id} value={svc.id}>
@@ -1443,14 +1443,14 @@ export default function ServicesPageEditor({
               <div className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <h4 className="text-xs font-bold flex items-center gap-1.5">
-                    <FileText className="h-4 w-4 text-blue-500 shrink-0" />
-                    Step 1: Hero Banner & Media (<span className="text-blue-600 truncate max-w-[120px] sm:max-w-none">{currentService.title}</span>)
+                    <FileText className="h-4 w-4 text-brand-500 shrink-0" />
+                    Step 1: Hero Banner & Media (<span className="text-brand-600 truncate max-w-[120px] sm:max-w-none">{currentService.title}</span>)
                   </h4>
                   <a
                     href={`/services/${currentService.id}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 hover:underline"
                   >
                     <span>Preview Route</span>
                     <ExternalLink className="h-3 w-3" />
@@ -1470,7 +1470,7 @@ export default function ServicesPageEditor({
                         updated[selectedServiceIndex].heroBadge = e.target.value;
                         setFormData({ ...formData, services: updated });
                       }}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1492,7 +1492,7 @@ export default function ServicesPageEditor({
               {/* STEP 2: Detailed Overview Section */}
               <div className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 space-y-4">
                 <h4 className="text-xs font-bold flex items-center gap-1.5">
-                  <Type className="h-4 w-4 text-blue-500 shrink-0" />
+                  <Type className="h-4 w-4 text-brand-500 shrink-0" />
                   Step 2: Detailed Overview Section Content & Focus Areas
                 </h4>
 
@@ -1509,7 +1509,7 @@ export default function ServicesPageEditor({
                         updated[selectedServiceIndex].overviewTag = e.target.value;
                         setFormData({ ...formData, services: updated });
                       }}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1525,7 +1525,7 @@ export default function ServicesPageEditor({
                         updated[selectedServiceIndex].overviewHeading = e.target.value;
                         setFormData({ ...formData, services: updated });
                       }}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
                     />
                   </div>
 
@@ -1541,7 +1541,7 @@ export default function ServicesPageEditor({
                         updated[selectedServiceIndex].fullOverview = e.target.value;
                         setFormData({ ...formData, services: updated });
                       }}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
                 </div>
@@ -1561,7 +1561,7 @@ export default function ServicesPageEditor({
                           updated[selectedServiceIndex].useCasesHeading = e.target.value;
                           setFormData({ ...formData, services: updated });
                         }}
-                        className="w-full sm:w-auto rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1 text-xs text-slate-900 dark:text-white font-bold"
+                        className="w-full sm:w-auto rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1 text-xs text-slate-900 dark:text-white font-bold"
                       />
                     </div>
 
@@ -1576,7 +1576,7 @@ export default function ServicesPageEditor({
                         setFormData({ ...formData, services: updated });
                         toast.success("Added use case!");
                       }}
-                      className="text-xs font-bold text-blue-600 hover:underline self-start sm:self-auto"
+                      className="text-xs font-bold text-brand-600 hover:underline self-start sm:self-auto"
                     >
                       + Add Focus Area
                     </button>
@@ -1585,7 +1585,7 @@ export default function ServicesPageEditor({
                   <div className="space-y-2">
                     {currentService.useCases?.map((uc: string, uIdx: number) => (
                       <div key={uIdx} className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-blue-600 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-600 shrink-0" />
                         <input
                           type="text"
                           value={uc}
@@ -1594,7 +1594,7 @@ export default function ServicesPageEditor({
                             updated[selectedServiceIndex].useCases[uIdx] = e.target.value;
                             setFormData({ ...formData, services: updated });
                           }}
-                          className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1 text-xs text-slate-900 dark:text-white"
+                          className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1 text-xs text-slate-900 dark:text-white"
                         />
                         {currentService.useCases.length > 1 && (
                           <button
@@ -1622,7 +1622,7 @@ export default function ServicesPageEditor({
               <div className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="h-4 w-4 text-blue-600 shrink-0" />
+                    <TrendingUp className="h-4 w-4 text-brand-600 shrink-0" />
                     <h4 className="text-xs font-bold">
                       Step 3: Key Performance Metrics ({currentService.keyMetrics?.length || 0})
                     </h4>
@@ -1640,7 +1640,7 @@ export default function ServicesPageEditor({
                       setFormData({ ...formData, services: updated });
                       toast.success("Added new metric!");
                     }}
-                    className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors"
+                    className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 transition-colors"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Metric</span>
@@ -1649,9 +1649,9 @@ export default function ServicesPageEditor({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {currentService.keyMetrics?.map((met: any, mIdx: number) => (
-                    <div key={mIdx} className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] space-y-2 relative">
+                    <div key={mIdx} className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070A14] space-y-2 relative">
                       <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-bold text-blue-600">Metric #{mIdx + 1}</span>
+                        <span className="text-[9px] font-bold text-brand-600">Metric #{mIdx + 1}</span>
                         {currentService.keyMetrics.length > 1 && (
                           <button
                             type="button"
@@ -1679,7 +1679,7 @@ export default function ServicesPageEditor({
                             updated[selectedServiceIndex].keyMetrics[mIdx].value = e.target.value;
                             setFormData({ ...formData, services: updated });
                           }}
-                          className="w-full rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2 py-0.5 text-xs font-extrabold text-blue-600"
+                          className="w-full rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2 py-0.5 text-xs font-semibold text-brand-600"
                         />
                       </div>
                       <div>
@@ -1704,7 +1704,7 @@ export default function ServicesPageEditor({
               <div className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-brand-600 shrink-0" />
                     <h4 className="text-xs font-bold">
                       Step 4: Core Capabilities & Feature Cards ({currentService.features?.length || 0})
                     </h4>
@@ -1722,7 +1722,7 @@ export default function ServicesPageEditor({
                       setFormData({ ...formData, services: updated });
                       toast.success("Added new feature!");
                     }}
-                    className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors"
+                    className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 transition-colors"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Feature</span>
@@ -1742,7 +1742,7 @@ export default function ServicesPageEditor({
                         updated[selectedServiceIndex].capabilitiesTag = e.target.value;
                         setFormData({ ...formData, services: updated });
                       }}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1758,16 +1758,16 @@ export default function ServicesPageEditor({
                         updated[selectedServiceIndex].capabilitiesHeading = e.target.value;
                         setFormData({ ...formData, services: updated });
                       }}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
                   {currentService.features?.map((feat: any, fIdx: number) => (
-                    <div key={fIdx} className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] space-y-2 relative">
+                    <div key={fIdx} className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070A14] space-y-2 relative">
                       <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-bold text-blue-600">Feature #{fIdx + 1}</span>
+                        <span className="text-[9px] font-bold text-brand-600">Feature #{fIdx + 1}</span>
                         {currentService.features.length > 1 && (
                           <button
                             type="button"
@@ -1820,7 +1820,7 @@ export default function ServicesPageEditor({
               <div className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Workflow className="h-4 w-4 text-blue-600 shrink-0" />
+                    <Workflow className="h-4 w-4 text-brand-600 shrink-0" />
                     <h4 className="text-xs font-bold">
                       Step 5: Execution Blueprint & Delivery Workflow Steps ({currentService.workflow?.length || 0})
                     </h4>
@@ -1843,7 +1843,7 @@ export default function ServicesPageEditor({
                       setFormData({ ...formData, services: updated });
                       toast.success("Added workflow step!");
                     }}
-                    className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors"
+                    className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 transition-colors"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Step</span>
@@ -1863,7 +1863,7 @@ export default function ServicesPageEditor({
                         updated[selectedServiceIndex].blueprintTag = e.target.value;
                         setFormData({ ...formData, services: updated });
                       }}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1879,16 +1879,16 @@ export default function ServicesPageEditor({
                         updated[selectedServiceIndex].blueprintHeading = e.target.value;
                         setFormData({ ...formData, services: updated });
                       }}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   {currentService.workflow?.map((wf: any, wIdx: number) => (
-                    <div key={wIdx} className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] space-y-2 relative">
+                    <div key={wIdx} className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070A14] space-y-2 relative">
                       <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-bold font-mono text-blue-600">Step #{wf.step}</span>
+                        <span className="text-[9px] font-bold font-mono text-brand-600">Step #{wf.step}</span>
                         {currentService.workflow.length > 1 && (
                           <button
                             type="button"
@@ -1917,7 +1917,7 @@ export default function ServicesPageEditor({
                               updated[selectedServiceIndex].workflow[wIdx].step = e.target.value;
                               setFormData({ ...formData, services: updated });
                             }}
-                            className="w-full rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2 py-0.5 text-xs font-bold text-blue-600"
+                            className="w-full rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2 py-0.5 text-xs font-bold text-brand-600"
                           />
                         </div>
                         <div className="col-span-2">
@@ -1955,7 +1955,7 @@ export default function ServicesPageEditor({
               {/* STEP 6: Tech Stack Badges */}
               <div className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 space-y-3">
                 <h4 className="text-xs font-bold flex items-center gap-1.5">
-                  <Code2 className="h-4 w-4 text-blue-500 shrink-0" />
+                  <Code2 className="h-4 w-4 text-brand-500 shrink-0" />
                   Step 6: Tech Stack Badges ({currentService.techStack?.length || 0})
                 </h4>
 
@@ -1963,7 +1963,7 @@ export default function ServicesPageEditor({
                   {currentService.techStack?.map((tag: string, tIdx: number) => (
                     <span
                       key={tIdx}
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-white dark:bg-[#0b0f19] text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-white dark:bg-[#070A14] text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800"
                     >
                       <span className="truncate max-w-[120px] sm:max-w-none">{tag}</span>
                       <button
@@ -2004,7 +2004,7 @@ export default function ServicesPageEditor({
                         }
                       }
                     }}
-                    className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
+                    className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -2026,7 +2026,7 @@ export default function ServicesPageEditor({
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors shadow-xs"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{isSaving ? "Saving Changes..." : "Save All Services Changes"}</span>
@@ -2040,11 +2040,11 @@ export default function ServicesPageEditor({
   {/* POPUP MODAL: ADD / EDIT CATALOG CARD */}
   {mounted && typeof window !== "undefined" && editingCatalogService && createPortal(
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-150">
-      <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#131927] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#0E1426] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-blue-500/10 text-blue-600">
+            <div className="p-2 rounded-xl bg-brand-500/10 text-brand-600">
               <Layers className="h-4 w-4" />
             </div>
             <div>
@@ -2084,7 +2084,7 @@ export default function ServicesPageEditor({
                     service: { ...editingCatalogService.service, title: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -2105,7 +2105,7 @@ export default function ServicesPageEditor({
                     },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-mono font-bold text-blue-600 dark:text-blue-400"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs font-mono font-bold text-brand-600 dark:text-brand-400"
               />
               <span className="text-[10px] text-slate-400 mt-0.5 block truncate">
                 Preview: /services/{editingCatalogService.service.id || "slug"}
@@ -2128,7 +2128,7 @@ export default function ServicesPageEditor({
                     service: { ...editingCatalogService.service, subtitle: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
@@ -2146,7 +2146,7 @@ export default function ServicesPageEditor({
                     service: { ...editingCatalogService.service, buttonText: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
           </div>
@@ -2165,7 +2165,7 @@ export default function ServicesPageEditor({
                   service: { ...editingCatalogService.service, desc: e.target.value },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white"
             />
           </div>
 
@@ -2195,7 +2195,7 @@ export default function ServicesPageEditor({
             <span className="text-[10px] font-bold uppercase tracking-wider text-violet-600 block">
               Catalog Card Live Preview
             </span>
-            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19] space-y-3 shadow-xs">
+            <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070A14] space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-violet-500/10 text-violet-600">
                   {editingCatalogService.service.subtitle || "Service Subtitle"}
@@ -2243,7 +2243,7 @@ export default function ServicesPageEditor({
                   handleSaveCatalogServiceModal();
                   handleNavigateToServiceDetail(svcId);
                 }}
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-blue-500/50 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-brand-500/50 text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/40 text-xs font-bold transition-colors"
               >
                 <span>Save &amp; Go to Details</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -2252,7 +2252,7 @@ export default function ServicesPageEditor({
             <button
               type="button"
               onClick={handleSaveCatalogServiceModal}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors shadow-xs"
             >
               <Check className="h-3.5 w-3.5" />
               <span>{editingCatalogService.isNew ? "Add Service to Catalog" : "Save Changes"}</span>

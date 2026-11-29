@@ -92,7 +92,7 @@ export const RECENT_INQUIRIES = [
     budget: "$60,000",
     rating: "5.0 ★★★★★",
     status: "In Progress",
-    statusColor: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30",
+    statusColor: "bg-brand-500/10 text-brand-600 dark:text-brand-400 border-brand-500/30",
   },
   {
     id: "INQ-9044",

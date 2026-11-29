@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Briefcase,
   ChevronRight,
@@ -19,9 +18,9 @@ import {
   Users,
   Award,
   Coffee,
-  Sparkles,
 } from "lucide-react";
 import Navbar from "@/components/layout/navbar";
+import { PageHeader, PageHeaderStats } from "@/components/layout/page-header";
 import Footer from "@/components/layout/footer";
 import CtaSection from "@/components/sections/cta-section";
 import JobApplyModal from "@/components/careers/job-apply-modal";
@@ -256,87 +255,18 @@ export default function CareersPage() {
 
   return (
     <main className="min-h-screen bg-cloud-100 dark:bg-slate-950 text-ink dark:text-slate-100">
-      <Navbar />
+      <Navbar transparentOnTop />
 
-      {/* ─── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-violet-100/70 dark:border-slate-800">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Left-Aligned Breadcrumb Route */}
-          <div className="mb-6 flex items-center justify-start gap-2 text-xs font-semibold text-ink/60 dark:text-slate-400">
-            <Link href="/" className="hover:text-violet-600 dark:hover:text-violet-300 transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-ink/40 dark:text-slate-600" />
-            <span className="text-violet-600 dark:text-violet-300 font-bold">Careers</span>
-          </div>
-
-          {/* Center-Aligned Hero Content */}
-          <div className="mx-auto max-w-4xl text-center space-y-4">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800/60 text-violet-600 dark:text-violet-300 text-xs font-extrabold uppercase tracking-widest shadow-xs"
-            >
-              <Briefcase className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
-              <span>{hero.badge || "Careers & Openings"}</span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]"
-            >
-              {hero.title ? (
-                <>
-                  {hero.title}{" "}
-                  <span className="text-violet-600 dark:text-orange-500">
-                    {hero.titleHighlight}
-                  </span>
-                </>
-              ) : (
-                <>
-                  Build the Next Generation of{" "}
-                  <span className="text-violet-600 dark:text-orange-500">
-                    AI-First Software
-                  </span>
-                </>
-              )}
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium pt-1"
-            >
-              {hero.subtitle}
-            </motion.p>
-
-            {/* Stats bar */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-10 max-w-3xl mx-auto"
-            >
-              {stats.map((s) => (
-                <div
-                  key={s.id}
-                  className="p-4 rounded-2xl bg-white/70 dark:bg-[#131c31]/80 backdrop-blur-md border border-violet-100 dark:border-slate-800 shadow-sm text-center"
-                >
-                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-violet-600 dark:text-violet-300">
-                    {s.value}
-                  </div>
-                  <div className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mt-1">
-                    {s.label}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      {/* ─── Hero — shared page header ─────────────────────────── */}
+      <PageHeader
+        breadcrumb={[{ label: "Careers" }]}
+        badge={hero.badge || "Careers & Openings"}
+        title={hero.title || "Build the Next Generation of"}
+        highlight={hero.title ? hero.titleHighlight : "AI-First Software"}
+        subtitle={hero.subtitle}
+      >
+        <PageHeaderStats items={stats.map((s) => ({ value: s.value, label: s.label }))} />
+      </PageHeader>
 
       {/* ─── Perks ────────────────────────────────────────────────────────── */}
       {perks.perks && perks.perks.length > 0 && (
@@ -359,7 +289,7 @@ export default function CareersPage() {
               return (
                 <div
                   key={perk.id}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131c31] p-5 shadow-sm hover:shadow-md transition-shadow"
+                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-5 shadow-sm hover:shadow-md transition-shadow"
                 >
                   <div className="h-9 w-9 rounded-xl bg-violet-100 dark:bg-slate-800 text-violet-600 dark:text-violet-300 flex items-center justify-center mb-3">
                     <Icon className="h-4 w-4" />
@@ -400,7 +330,7 @@ export default function CareersPage() {
                 setCurrentPage(1);
               }}
               placeholder={openings.searchPlaceholder}
-              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-full border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#131c31] text-ink dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-400"
+              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-full border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#0E1426] text-ink dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-400"
             />
           </div>
           <div className="flex gap-2 flex-wrap">
@@ -413,7 +343,7 @@ export default function CareersPage() {
               className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                 selectedCategoryId === "ALL"
                   ? "bg-violet-600 text-white shadow-xs"
-                  : "bg-white dark:bg-[#131c31] border border-violet-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-violet-400"
+                  : "bg-white dark:bg-[#0E1426] border border-violet-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-violet-400"
               }`}
             >
               All
@@ -429,7 +359,7 @@ export default function CareersPage() {
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                   selectedCategoryId === cat.id
                     ? "bg-violet-600 text-white shadow-xs"
-                    : "bg-white dark:bg-[#131c31] border border-violet-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-violet-400"
+                    : "bg-white dark:bg-[#0E1426] border border-violet-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-violet-400"
                 }`}
               >
                 {cat.name}
@@ -449,7 +379,7 @@ export default function CareersPage() {
             ))}
           </div>
         ) : filteredVacancies.length === 0 ? (
-          <div className="text-center py-16 space-y-3 bg-white dark:bg-[#131c31] rounded-2xl border border-violet-100 dark:border-slate-800 p-8">
+          <div className="text-center py-16 space-y-3 bg-white dark:bg-[#0E1426] rounded-2xl border border-violet-100 dark:border-slate-800 p-8">
             <Briefcase className="h-10 w-10 text-slate-300 dark:text-slate-600 mx-auto" />
             <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">
               No matching job positions found
@@ -472,7 +402,7 @@ export default function CareersPage() {
             {currentVacancies.map((job) => (
               <div
                 key={job.id}
-                className={`group relative rounded-2xl border bg-white dark:bg-[#131c31] p-5 sm:p-6 shadow-xs hover:border-violet-300 dark:hover:border-violet-700 hover:shadow-md transition-all duration-200 flex flex-col justify-between ${
+                className={`group relative rounded-2xl border bg-white dark:bg-[#0E1426] p-5 sm:p-6 shadow-xs hover:border-violet-300 dark:hover:border-violet-700 hover:shadow-md transition-all duration-200 flex flex-col justify-between ${
                   job.featured
                     ? "border-violet-300 dark:border-violet-700 ring-1 ring-violet-200 dark:ring-violet-800"
                     : "border-violet-100 dark:border-slate-800"

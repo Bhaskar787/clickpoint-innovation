@@ -415,7 +415,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] p-4 sm:p-8 space-y-3">
-        <Loader2 className="h-6 w-6 sm:h-8 sm:w-8 text-blue-600 animate-spin" />
+        <Loader2 className="h-6 w-6 sm:h-8 sm:w-8 text-brand-600 animate-spin" />
         <p className="text-xs sm:text-sm font-semibold text-slate-500 text-center">Loading Contact Us database records...</p>
       </div>
     );
@@ -439,18 +439,18 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
         {/* Right Column: Active Section Editor Workspace */}
         <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
           {/* Active Section Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-black text-blue-600 dark:text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-md border border-blue-500/20 shrink-0">
+                <span className="font-mono text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-500/10 px-2 py-0.5 rounded-md border border-brand-500/20 shrink-0">
                   #{currentSectionMeta.number}
                 </span>
-                <SectionIcon className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <SectionIcon className="h-4 w-4 text-brand-600 dark:text-brand-400 shrink-0" />
+                <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate">
                   {currentSectionMeta.title}
                 </h3>
                 {activeSectionId === "inquiries" && unreadCount > 0 && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-extrabold bg-blue-500/10 text-blue-600 border border-blue-500/20">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-brand-500/10 text-brand-600 border border-brand-500/20">
                     <Send className="h-3 w-3" />
                     {unreadCount} Unread Lead(s)
                   </span>
@@ -477,7 +477,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     type="button"
                     disabled={isSaving}
                     onClick={handleSaveHeader}
-                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/20 flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     {isSaving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                     <span>{isSaving ? "Saving..." : "Save Content"}</span>
@@ -489,10 +489,10 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
 
           {/* SECTION 1: HERO & OFFICE DETAILS CONFIGURATOR */}
           {activeSectionId === "contact-hero" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-6">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-6">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
                 #01
               </span>
               <h3 className="text-xs sm:text-sm font-bold">
@@ -504,27 +504,27 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Tag className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Tag className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Hero Badge Tag
               </label>
               <input
                 type="text"
                 value={formData.hero?.badge || ""}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, badge: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Type className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Type className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Main Title
               </label>
               <input
                 type="text"
                 value={formData.hero?.title || ""}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, title: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -536,13 +536,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                 rows={2}
                 value={formData.hero?.subtitle || ""}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, subtitle: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <MapPin className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <MapPin className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Physical Address
               </label>
               <input
@@ -554,13 +554,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     contactInfo: { ...formData.contactInfo, address: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Mail className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Mail className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Contact Email Address
               </label>
               <input
@@ -572,13 +572,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     contactInfo: { ...formData.contactInfo, email: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Phone className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Phone className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Phone Numbers
               </label>
               <input
@@ -590,13 +590,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     contactInfo: { ...formData.contactInfo, phone: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Clock className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Clock className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Working Hours
               </label>
               <input
@@ -608,13 +608,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     contactInfo: { ...formData.contactInfo, hours: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <MapPin className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <MapPin className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Headquarters Map Section Badge
               </label>
               <input
@@ -627,13 +627,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     contactInfo: { ...formData.contactInfo, mapBadge: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <MapPin className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <MapPin className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Headquarters Map Section Headline
               </label>
               <input
@@ -646,13 +646,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     contactInfo: { ...formData.contactInfo, mapTitle: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
             <div className="md:col-span-2">
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <MapPin className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <MapPin className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Headquarters Address & Schedule Subtitle / Text
               </label>
               <textarea
@@ -665,13 +665,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     contactInfo: { ...formData.contactInfo, mapSubtitle: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
               />
             </div>
 
             <div className="md:col-span-2">
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <MapPin className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <MapPin className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Google Maps Embed HTML / iframe URL (Interactive Map URL)
               </label>
               <input
@@ -684,13 +684,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     contactInfo: { ...formData.contactInfo, mapUrl: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Mail className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Mail className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Direct Executive Channels Card Header Title
               </label>
               <input
@@ -703,13 +703,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     contactInfo: { ...formData.contactInfo, directChannelsTitle: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Mail className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Mail className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Direct Executive Channels Card Subtitle / Note
               </label>
               <input
@@ -722,13 +722,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     contactInfo: { ...formData.contactInfo, directChannelsSubtitle: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
             {/* Quick Enquiry Modal Customization Fields */}
             <div className="md:col-span-2 pt-4 mt-2 border-t border-slate-200 dark:border-slate-800">
-              <h4 className="text-[10px] sm:text-xs font-extrabold text-violet-600 dark:text-violet-400 uppercase tracking-wider mb-3">
+              <h4 className="text-[10px] sm:text-xs font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-wider mb-3">
                 Quick Enquiry Modal Customization (Header, Labels & Right Panel)
               </h4>
               <div className="grid gap-3 sm:gap-4 grid-cols-1 md:grid-cols-2">
@@ -746,7 +746,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         quickEnquiryModal: { ...formData.quickEnquiryModal, badge: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -764,7 +764,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         quickEnquiryModal: { ...formData.quickEnquiryModal, title: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -782,7 +782,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         quickEnquiryModal: { ...formData.quickEnquiryModal, countryCode: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -800,7 +800,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         quickEnquiryModal: { ...formData.quickEnquiryModal, selectServicePlaceholder: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -818,7 +818,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         quickEnquiryModal: { ...formData.quickEnquiryModal, submitButtonText: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -836,7 +836,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         quickEnquiryModal: { ...formData.quickEnquiryModal, rightBadge: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -854,7 +854,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         quickEnquiryModal: { ...formData.quickEnquiryModal, rightTitle: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -872,7 +872,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         quickEnquiryModal: { ...formData.quickEnquiryModal, phoneLabel: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -890,7 +890,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         quickEnquiryModal: { ...formData.quickEnquiryModal, emailLabel: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -908,7 +908,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         quickEnquiryModal: { ...formData.quickEnquiryModal, locationLabel: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -926,7 +926,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         quickEnquiryModal: { ...formData.quickEnquiryModal, footerSlaText: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
               </div>
@@ -937,14 +937,14 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
               {/* 1. Primary Objectives */}
               <div>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                  <h4 className="text-[10px] sm:text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <ListOrdered className="h-4 w-4 text-blue-500 shrink-0" />
+                  <h4 className="text-[10px] sm:text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider flex items-center gap-1.5">
+                    <ListOrdered className="h-4 w-4 text-brand-500 shrink-0" />
                     1. Select Primary Objective Choices (Sequence & Options)
                   </h4>
                   <button
                     type="button"
                     onClick={handleAddServiceOption}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 dark:hover:bg-blue-900 transition-colors border border-blue-200 dark:border-blue-800 cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 text-xs font-bold hover:bg-brand-100 dark:hover:bg-brand-900 transition-colors border border-brand-200 dark:border-brand-800 cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add New Objective Choice</span>
@@ -955,9 +955,9 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                   {(formData.formFields?.serviceOptions || DEFAULT_CONTACT_PAGE_DATA.formFields.serviceOptions).map((opt, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800"
+                      className="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-[#070A14] border border-slate-200 dark:border-slate-800"
                     >
-                      <span className="font-mono text-[10px] font-extrabold text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-950 px-2 py-1 rounded shrink-0">
+                      <span className="font-mono text-[10px] font-semibold text-brand-600 dark:text-brand-400 bg-brand-100 dark:bg-brand-950 px-2 py-1 rounded shrink-0">
                         #{idx + 1}
                       </span>
                       <input
@@ -965,7 +965,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         value={opt}
                         onChange={(e) => handleUpdateServiceOption(idx, e.target.value)}
                         placeholder="Option placeholder text..."
-                        className="flex-1 min-w-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white font-semibold focus:border-blue-600 focus:outline-none"
+                        className="flex-1 min-w-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white font-semibold focus:border-brand-600 focus:outline-none"
                       />
                       <div className="flex items-center gap-1 shrink-0">
                         <button
@@ -1001,10 +1001,10 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
               </div>
 
               {/* 2. Target Investment / Budget Range */}
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 space-y-3">
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#070A14] border border-slate-200 dark:border-slate-800 space-y-3">
                 <div className="space-y-1.5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <label className="block text-[10px] sm:text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+                    <label className="block text-[10px] sm:text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
                       2. Target Investment / Budget Range (Section Title)
                     </label>
                     {/* Default Selective Currency Switcher */}
@@ -1026,7 +1026,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                           }
                           className={`px-2 py-0.5 text-[10px] font-bold rounded cursor-pointer transition-all ${
                             (formData.formFields?.defaultCurrency || "USD") === "USD"
-                              ? "bg-blue-600 text-white shadow-xs"
+                              ? "bg-brand-600 text-white shadow-xs"
                               : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                           }`}
                         >
@@ -1047,7 +1047,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                           }
                           className={`px-2 py-0.5 text-[10px] font-bold rounded cursor-pointer transition-all ${
                             formData.formFields?.defaultCurrency === "NPR"
-                              ? "bg-blue-600 text-white shadow-xs"
+                              ? "bg-brand-600 text-white shadow-xs"
                               : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                           }`}
                         >
@@ -1071,7 +1071,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                       })
                     }
                     placeholder="2. Target Investment / Budget Range *"
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-blue-600 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-brand-600 focus:outline-none"
                   />
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -1085,11 +1085,11 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
 
       {/* SECTION 2: QUICK ENQUIRY MODAL CUSTOMIZATION (SEPARATE DEDICATED BOX CARD) */}
       {activeSectionId === "quick-enquiry" && (
-        <div className="rounded-xl sm:rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-gradient-to-b from-white via-violet-50/20 to-white dark:from-[#131927] dark:to-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
+        <div className="rounded-xl sm:rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-gradient-to-b from-white via-violet-50/20 to-white dark:from-[#0E1426] dark:to-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
           {/* Section Header Controls */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-violet-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] sm:text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-[10px] sm:text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                 #02
               </span>
               <h3 className="text-xs sm:text-sm font-bold flex items-center gap-2">
@@ -1117,7 +1117,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     quickEnquiryModal: { ...formData.quickEnquiryModal, badge: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
               />
             </div>
 
@@ -1135,7 +1135,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     quickEnquiryModal: { ...formData.quickEnquiryModal, title: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
               />
             </div>
 
@@ -1153,7 +1153,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     quickEnquiryModal: { ...formData.quickEnquiryModal, countryCode: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
               />
             </div>
 
@@ -1171,7 +1171,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     quickEnquiryModal: { ...formData.quickEnquiryModal, selectServicePlaceholder: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
               />
             </div>
 
@@ -1189,7 +1189,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     quickEnquiryModal: { ...formData.quickEnquiryModal, submitButtonText: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
               />
             </div>
 
@@ -1207,7 +1207,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     quickEnquiryModal: { ...formData.quickEnquiryModal, rightBadge: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
               />
             </div>
 
@@ -1225,7 +1225,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     quickEnquiryModal: { ...formData.quickEnquiryModal, rightTitle: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
               />
             </div>
 
@@ -1243,7 +1243,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     quickEnquiryModal: { ...formData.quickEnquiryModal, phoneLabel: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
               />
             </div>
 
@@ -1261,7 +1261,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     quickEnquiryModal: { ...formData.quickEnquiryModal, emailLabel: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
               />
             </div>
 
@@ -1279,7 +1279,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     quickEnquiryModal: { ...formData.quickEnquiryModal, locationLabel: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
               />
             </div>
 
@@ -1297,7 +1297,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                     quickEnquiryModal: { ...formData.quickEnquiryModal, footerSlaText: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold focus:border-violet-600 focus:outline-none"
               />
             </div>
           </div>
@@ -1306,11 +1306,11 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
 
       {/* SECTION 3: CLIENT INQUIRIES TABULAR LIST */}
       {activeSectionId === "inquiries" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
           {/* Section Header Controls */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
                 #03
               </span>
               <h3 className="text-xs sm:text-sm font-bold">
@@ -1328,7 +1328,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                   }}
                   className={`flex-1 sm:flex-none px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                     filterTab === "ALL"
-                      ? "bg-blue-600 text-white shadow-xs"
+                      ? "bg-brand-600 text-white shadow-xs"
                       : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                   }`}
                 >
@@ -1343,13 +1343,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                   }}
                   className={`flex-1 sm:flex-none flex items-center justify-center gap-1 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                     filterTab === "UNREAD"
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : "text-blue-600 dark:text-blue-400"
+                      ? "bg-brand-600 text-white shadow-xs"
+                      : "text-brand-600 dark:text-brand-400"
                   }`}
                 >
                   <span>Unread</span>
                   {unreadCount > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full bg-blue-700 text-white text-[10px]">
+                    <span className="px-1.5 py-0.2 rounded-full bg-brand-700 text-white text-[10px]">
                       {unreadCount}
                     </span>
                   )}
@@ -1378,7 +1378,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                   setPageSize(Number(e.target.value));
                   setCurrentPage(1);
                 }}
-                className="bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-2 py-1 text-xs font-bold text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 shrink-0"
+                className="bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-2 py-1 text-xs font-bold text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 shrink-0"
               >
                 <option value={5}>5 per page</option>
                 <option value={10}>10 per page</option>
@@ -1397,10 +1397,10 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <div className="overflow-x-auto rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10">
               <table className="w-full text-left border-collapse min-w-[640px]">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-[#0b0f19] border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <tr className="bg-slate-50 dark:bg-[#070A14] border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <th className="py-3 px-4">Contact Person</th>
                     <th className="py-3 px-4">Company / Org</th>
                     <th className="py-3 px-4">Service & Budget</th>
@@ -1426,8 +1426,8 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                         }}
                         className={`group transition-colors cursor-pointer ${
                           !item.isRead
-                            ? "bg-blue-50/40 dark:bg-blue-950/20 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 font-semibold"
-                            : "bg-white dark:bg-[#131927] hover:bg-slate-50/80 dark:hover:bg-slate-800/50"
+                            ? "bg-brand-50/40 dark:bg-brand-950/20 hover:bg-brand-50/70 dark:hover:bg-brand-950/40 font-semibold"
+                            : "bg-white dark:bg-[#0E1426] hover:bg-slate-50/80 dark:hover:bg-slate-800/50"
                         }`}
                       >
                         {/* Name & Avatar */}
@@ -1440,16 +1440,16 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                             />
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <span className="font-extrabold text-slate-900 dark:text-white truncate max-w-[120px] sm:max-w-none">
+                                <span className="font-semibold text-slate-900 dark:text-white truncate max-w-[120px] sm:max-w-none">
                                   {item.name}
                                 </span>
                                 {!item.isRead && (
-                                  <span className="shrink-0 px-1.5 py-0.2 text-[9px] font-extrabold uppercase bg-blue-600 text-white rounded">
+                                  <span className="shrink-0 px-1.5 py-0.2 text-[9px] font-semibold uppercase bg-brand-600 text-white rounded">
                                     New
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[11px] text-blue-600 dark:text-blue-400 font-medium truncate max-w-[120px] sm:max-w-none">
+                              <p className="text-[11px] text-brand-600 dark:text-brand-400 font-medium truncate max-w-[120px] sm:max-w-none">
                                 {item.email}
                               </p>
                               {item.phone && (
@@ -1485,10 +1485,10 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                             )}
                             {item.budget && (
                               <span
-                                className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold inline-flex items-center gap-1 ${
+                                className={`px-2 py-0.5 rounded-md text-[10px] font-semibold inline-flex items-center gap-1 ${
                                   item.budget.startsWith("$") || item.budget.toUpperCase().includes("USD")
                                     ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-                                    : "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
+                                    : "bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20"
                                 }`}
                               >
                                 <span className="text-[9px] uppercase px-1 py-0.2 rounded bg-black/5 dark:bg-white/10 font-bold">
@@ -1518,7 +1518,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                               Read
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-600 border border-blue-500/20 animate-pulse">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-500/10 text-brand-600 border border-brand-500/20 animate-pulse">
                               Unread Lead
                             </span>
                           )}
@@ -1536,7 +1536,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                                 if (!item.isRead) handleMarkRead(item.id);
                                 setSelectedInquiry(item);
                               }}
-                              className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors"
+                              className="p-1.5 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-slate-800 transition-colors"
                               title="View Full Message"
                             >
                               <Eye className="h-4 w-4" />
@@ -1611,7 +1611,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                   <button
                     type="button"
                     onClick={() => setPageSize((prev) => prev + 10)}
-                    className="ml-2 flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs"
+                    className="ml-2 flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-all shadow-xs"
                   >
                     <span>See More</span>
                   </button>
@@ -1629,7 +1629,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
         typeof window !== "undefined" &&
         createPortal(
           <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200">
-            <div className="w-full max-w-xl max-h-[90vh] flex flex-col bg-white dark:bg-[#131927] border border-slate-200 dark:border-slate-800 rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto">
+            <div className="w-full max-w-xl max-h-[90vh] flex flex-col bg-white dark:bg-[#0E1426] border border-slate-200 dark:border-slate-800 rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto">
               <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-800 pb-3 shrink-0">
                 <div className="flex items-center gap-3">
                   <img
@@ -1640,13 +1640,13 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                       )}`
                     }
                     alt={selectedInquiry.name}
-                    className="h-9 w-9 sm:h-10 sm:w-10 rounded-full object-cover bg-slate-200 dark:bg-slate-700 ring-2 ring-blue-500/20 shrink-0"
+                    className="h-9 w-9 sm:h-10 sm:w-10 rounded-full object-cover bg-slate-200 dark:bg-slate-700 ring-2 ring-brand-500/20 shrink-0"
                   />
                   <div className="min-w-0">
-                    <h3 className="text-sm sm:text-base font-extrabold truncate">
+                    <h3 className="text-sm sm:text-base font-semibold truncate">
                       {selectedInquiry.name}
                     </h3>
-                    <p className="text-xs text-blue-600 dark:text-blue-400 font-medium truncate">
+                    <p className="text-xs text-brand-600 dark:text-brand-400 font-medium truncate">
                       {selectedInquiry.email} {selectedInquiry.phone ? `• ${selectedInquiry.phone}` : ""}
                     </p>
                   </div>
@@ -1664,7 +1664,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-[#0b0f19] p-3 rounded-xl border border-slate-100 dark:border-slate-800/60">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-[#070A14] p-3 rounded-xl border border-slate-100 dark:border-slate-800/60">
                 <div>
                   <span className="text-slate-400 text-[10px] uppercase font-bold block">Company</span>
                   <span className="font-bold text-slate-800 dark:text-slate-200 truncate block">
@@ -1682,10 +1682,10 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                   {selectedInquiry.budget ? (
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <span
-                        className={`px-2.5 py-1 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 ${
+                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 ${
                           selectedInquiry.budget.startsWith("$") || selectedInquiry.budget.toUpperCase().includes("USD")
                             ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-                            : "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
+                            : "bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20"
                         }`}
                       >
                         <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 uppercase">
@@ -1710,7 +1710,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
                   Client Message:
                 </span>
-                <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200/80 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 leading-relaxed max-h-48 sm:max-h-60 overflow-y-auto whitespace-pre-wrap font-medium">
+                <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-[#070A14] border border-ink/10 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 leading-relaxed max-h-48 sm:max-h-60 overflow-y-auto whitespace-pre-wrap font-medium">
                   {selectedInquiry.message}
                 </div>
               </div>
@@ -1736,7 +1736,7 @@ export default function ContactEditor({ sectionId, onCloseSection, selectedItemI
                       setSelectedInquiry(null);
                       onClearSelectedItem?.();
                     }}
-                    className="flex-1 sm:flex-none px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs"
+                    className="flex-1 sm:flex-none px-4 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-all shadow-xs"
                   >
                     Close
                   </button>

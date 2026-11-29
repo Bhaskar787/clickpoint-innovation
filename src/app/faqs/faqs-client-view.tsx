@@ -1,10 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
-import Link from "next/link";
 import {
-  HelpCircle,
-  ChevronRight,
   ChevronDown,
   Search,
   MessageSquare,
@@ -12,6 +9,7 @@ import {
   Phone,
 } from "lucide-react";
 import Navbar from "@/components/layout/navbar";
+import { PageHeader } from "@/components/layout/page-header";
 import Footer from "@/components/layout/footer";
 import CtaSection from "@/components/sections/cta-section";
 import QuickEnquiryModal from "@/components/common/quick-enquiry-modal";
@@ -168,61 +166,35 @@ export default function FaqsClientView({ header, faqs, categories: categoryNames
 
   return (
     <main className="relative bg-background text-ink">
-      <Navbar />
+      <Navbar transparentOnTop />
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-36 pb-20 lg:pt-44 lg:pb-24 bg-cloud-100/70 border-b border-violet-100 dark:border-slate-800">
-        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px]" />
-          <div className="absolute -top-32 right-[-10%] h-[600px] w-[600px] rounded-full bg-gradient-to-br from-violet-400/30 via-indigo-300/20 to-transparent blur-[120px]" />
+      {/* Hero — shared page header */}
+      <PageHeader
+        breadcrumb={[{ label: "FAQs" }]}
+        badge={headerContent.badge || "Interactive Knowledgebase"}
+        title={headerContent.title}
+        highlight={headerContent.titleHighlight}
+        subtitle={
+          headerContent.subtitle ||
+          "Everything you need to know about our engineering pods, security, billing, and AI capabilities."
+        }
+      >
+        {/* Search Bar */}
+        <div className="relative max-w-xl">
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/45"
+          />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search questions, answers, or categories..."
+            aria-label="Search FAQs"
+            className="w-full rounded-full border border-white/15 bg-white/5 py-4 pl-12 pr-5 text-[15px] font-normal text-white placeholder:text-white/40 backdrop-blur-sm transition-colors focus:border-accent-500/70 focus:bg-white/[0.08] focus:outline-none focus:ring-1 focus:ring-accent-500/40"
+          />
         </div>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* LEFT-ALIGNED BREADCRUMB ROUTE */}
-          <div className="mb-6 flex items-center justify-start gap-2 text-xs font-semibold text-ink/60 dark:text-slate-400">
-            <Link href="/" className="hover:text-violet-600 transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <span className="text-violet-600 dark:text-violet-300 font-bold">FAQs</span>
-          </div>
-
-          {/* CENTER-ALIGNED HERO CONTENT */}
-          <div className="mx-auto max-w-4xl text-center space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xs bg-violet-50 dark:bg-white/[0.04] border border-violet-200/80 dark:border-white/[0.08] text-violet-600 dark:text-violet-300 text-[12px] font-semibold uppercase tracking-[0.06em] shadow-xs">
-              <HelpCircle className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
-              <span>{headerContent.badge || "Interactive Knowledgebase"}</span>
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-              {headerContent.title}{" "}
-              {headerContent.titleHighlight && (
-                <span className="text-violet-600 dark:text-orange-500">
-                  {headerContent.titleHighlight}
-                </span>
-              )}
-            </h1>
-
-            <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium pt-1">
-              {headerContent.subtitle || "Everything you need to know about our engineering pods, security, billing, and AI capabilities."}
-            </p>
-
-            {/* Search Bar */}
-            <div className="mt-8 max-w-xl mx-auto">
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search questions, answers, or categories..."
-                  className="w-full rounded-sm border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] py-3 pl-11 pr-4 text-sm font-normal text-ink dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-xs focus:outline-none focus:ring-1 focus:ring-violet-500/30 focus:border-violet-600"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      </PageHeader>
 
       {/* Category Tabs & FAQ Accordion Section */}
       <section className="py-20 lg:py-28">
@@ -244,7 +216,7 @@ export default function FaqsClientView({ header, faqs, categories: categoryNames
                   className={`rounded-xs px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer border ${
                     isActive
                       ? "bg-violet-600 text-white border-violet-600 shadow-xs"
-                      : "bg-white dark:bg-[#131c31] text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.16]"
+                      : "bg-white dark:bg-[#0E1426] text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.16]"
                   }`}
                 >
                   {cat === "ALL" ? "All FAQs" : cat}
@@ -280,8 +252,8 @@ export default function FaqsClientView({ header, faqs, categories: categoryNames
                         ref={(el) => { cardRefs.current[i] = el; }}
                         className={`relative rounded-xl border transition-[border-color,box-shadow,background-color] duration-200 ${
                           isOpen
-                            ? "border-violet-400 dark:border-violet-500 bg-white dark:bg-[#131c31] shadow-xl shadow-violet-950/10"
-                            : "border-violet-100 dark:border-slate-800 bg-white dark:bg-[#131c31] shadow-xs hover:border-violet-300 dark:hover:border-slate-700"
+                            ? "border-violet-400 dark:border-violet-500 bg-white dark:bg-[#0E1426] shadow-xl shadow-violet-950/10"
+                            : "border-violet-100 dark:border-slate-800 bg-white dark:bg-[#0E1426] shadow-xs hover:border-violet-300 dark:hover:border-slate-700"
                         }`}
                         style={{
                           transform: `translateY(${liftY}px) scale(${scale})`,
@@ -337,7 +309,7 @@ export default function FaqsClientView({ header, faqs, categories: categoryNames
                   );
                 })
               ) : (
-                <div className="text-center py-16 bg-white dark:bg-[#131c31] rounded-md border border-slate-200/80 dark:border-white/[0.08] shadow-xs">
+                <div className="text-center py-16 bg-white dark:bg-[#0E1426] rounded-md border border-slate-200/80 dark:border-white/[0.08] shadow-xs">
                   <p className="text-base font-semibold text-ink/60 dark:text-slate-300">No FAQs match your search query.</p>
                   <button
                     onClick={() => {
@@ -357,7 +329,7 @@ export default function FaqsClientView({ header, faqs, categories: categoryNames
 
             {/* Right Column: Sticky Assistance Panel */}
             <aside className="sticky top-28 self-start">
-              <div className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-xs space-y-5">
+              <div className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-6 shadow-xs space-y-5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-violet-600 text-white shadow-xs">
                   <MessageSquare className="h-5 w-5" />
                 </div>

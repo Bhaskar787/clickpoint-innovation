@@ -145,7 +145,7 @@ function FileUploadControl({ label, value, accept, onChange }: FileUploadControl
           value={value || ""}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Paste URL or upload image file..."
-          className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+          className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-violet-500/20"
         />
         <input
           ref={fileInputRef}
@@ -170,7 +170,7 @@ function FileUploadControl({ label, value, accept, onChange }: FileUploadControl
       </div>
 
       {value && (
-        <div className="relative mt-2 h-24 w-full rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#080b11]">
+        <div className="relative mt-2 h-24 w-full rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#05070F]">
           <img src={value} alt="Preview" className="h-full w-full object-contain" />
           <button
             type="button"
@@ -713,14 +713,14 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
         {/* Right Column: Active Section Editor Workspace */}
         <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
           {/* Active Section Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-black text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
+                <span className="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
                   #{currentSectionMeta.number}
                 </span>
                 <SectionIcon className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" />
-                <h2 className="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <h2 className="text-xs sm:text-sm md:text-base font-semibold text-slate-900 dark:text-white truncate">
                   {currentSectionMeta.title}
                 </h2>
               </div>
@@ -775,7 +775,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
 
           {/* STEP 1: HERO SECTION */}
           {activeSectionId === "cs-hero" && (
-            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] space-y-4 shadow-xs">
+            <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] space-y-4 shadow-xs">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 flex items-center gap-2">
           <Type className="h-4 w-4 text-violet-500" />
           Step 1: Hero Section Content
@@ -795,7 +795,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   hero: { ...pageContent.hero, badge: e.target.value },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white"
             />
           </div>
 
@@ -812,7 +812,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   hero: { ...pageContent.hero, highlightTitle: e.target.value },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-semibold text-[#f58220]"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs font-semibold text-[#FF9B00]"
             />
           </div>
 
@@ -829,7 +829,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   hero: { ...pageContent.hero, title: e.target.value },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold text-slate-900 dark:text-white"
             />
           </div>
 
@@ -846,7 +846,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   hero: { ...pageContent.hero, subtitle: e.target.value },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
             />
           </div>
         </div>
@@ -855,7 +855,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
 
       {/* STEP 2: IMPACT HIGHLIGHTS STATS BAR */}
       {activeSectionId === "cs-stats" && (
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] space-y-4 shadow-xs">
+        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] space-y-4 shadow-xs">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 flex items-center gap-2">
           <TrendingUp className="h-4 w-4 text-violet-500" />
           Step 2: Impact Highlights Bar (4 Stats)
@@ -865,7 +865,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
           {pageContent.hero?.stats?.map((st: any, sIdx: number) => (
             <div
               key={sIdx}
-              className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] space-y-2"
+              className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] space-y-2"
             >
               <span className="text-[10px] font-bold uppercase text-violet-600">Stat #{sIdx + 1}</span>
               <div>
@@ -881,7 +881,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                       hero: { ...pageContent.hero, stats: newStats },
                     });
                   }}
-                  className="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-xs font-extrabold text-violet-600 dark:text-violet-400"
+                  className="w-full rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-xs font-semibold text-violet-600 dark:text-violet-400"
                 />
               </div>
               <div>
@@ -910,7 +910,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
          STEP 3: DYNAMIC PORTFOLIO CATEGORIES - TABULAR LISTING
          ========================================================================= */}
       {activeSectionId === "cs-categories" && (
-        <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] space-y-4 shadow-xs">
+        <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] space-y-4 shadow-xs">
           {/* Header Row */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
@@ -947,7 +947,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                 placeholder="Search categories by name or description..."
                 value={categorySearchQuery}
                 onChange={(e) => setCategorySearchQuery(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                className="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
               />
               {categorySearchQuery && (
                 <button
@@ -966,7 +966,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
           </div>
 
           {/* Tabular Listing Table */}
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#0b0f19]">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#070A14]">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
@@ -1101,7 +1101,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
          STEP 4: CASE STUDIES ITEMS MANAGER - TABULAR LISTING
          ========================================================================= */}
       {activeSectionId === "cs-items" && (
-        <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] space-y-4 shadow-xs">
+        <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] space-y-4 shadow-xs">
           {/* Header Row */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
@@ -1140,7 +1140,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   placeholder="Search by title, client, tech tag, impact..."
                   value={itemSearchQuery}
                   onChange={(e) => setItemSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                  className="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                 />
                 {itemSearchQuery && (
                   <button
@@ -1159,7 +1159,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                 <select
                   value={itemCategoryFilter}
                   onChange={(e) => setItemCategoryFilter(e.target.value)}
-                  className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                 >
                   <option value="ALL">All Categories ({caseStudies.length})</option>
                   {categories.map((c) => (
@@ -1177,7 +1177,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
           </div>
 
         {/* Tabular Listing Table */}
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#0b0f19]">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-[#070A14]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
@@ -1265,14 +1265,14 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                                   {cs.title}
                                 </span>
                                 {cs.isDraft && (
-                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[9px] font-extrabold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[9px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30">
                                     <AlertCircle className="h-2.5 w-2.5" />
                                     <span>Draft (Industry) • Incomplete</span>
                                   </span>
                                 )}
                                 {isFeatured && (
                                   <span
-                                    className="inline-flex items-center justify-center p-1 rounded-md text-[9px] font-extrabold bg-amber-50 dark:bg-amber-950/60 text-amber-500 border border-amber-200/60 dark:border-amber-900/40"
+                                    className="inline-flex items-center justify-center p-1 rounded-md text-[9px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-500 border border-amber-200/60 dark:border-amber-900/40"
                                     title="Featured"
                                   >
                                     <Star className="h-3 w-3 fill-amber-500" />
@@ -1407,7 +1407,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
 
       {/* STEP 5: DEEP ARCHITECTURE BREAKDOWN & BENCHMARK SHOWCASE SECTION */}
       {activeSectionId === "cs-architecture" && (
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] space-y-5 shadow-xs">
+        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] space-y-5 shadow-xs">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 flex items-center gap-2">
           <Layers className="h-4 w-4 text-violet-500" />
           Step 5: Deep Architecture Breakdown & Benchmark Showcase Section
@@ -1428,7 +1428,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   showcase: { ...pageContent.showcase, badge: e.target.value },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white"
             />
           </div>
 
@@ -1447,7 +1447,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   })
                 }
                 placeholder="e.g. View Khataflow Live Platform"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white"
               />
               <input
                 type="text"
@@ -1459,7 +1459,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   })
                 }
                 placeholder="https://khataflow.com"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white font-mono"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white font-mono"
               />
             </div>
           </div>
@@ -1477,7 +1477,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   showcase: { ...pageContent.showcase, title: e.target.value },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold text-slate-900 dark:text-white"
             />
           </div>
 
@@ -1494,13 +1494,13 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   showcase: { ...pageContent.showcase, subtitle: e.target.value },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
             />
           </div>
         </div>
 
         {/* Benchmark Metrics Table Manager */}
-        <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
+        <div className="pt-4 border-t border-ink/10 dark:border-white/10 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex-1">
               <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
@@ -1515,7 +1515,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                     showcase: { ...pageContent.showcase, metricsTitle: e.target.value },
                   })
                 }
-                className="w-full sm:w-80 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
+                className="w-full sm:w-80 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
               />
             </div>
 
@@ -1551,7 +1551,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
             {(pageContent.showcase?.metrics || []).map((m: any, mIdx: number) => (
               <div
                 key={mIdx}
-                className="grid grid-cols-12 gap-2 items-center p-2 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800"
+                className="grid grid-cols-12 gap-2 items-center p-2 rounded-xl bg-slate-50 dark:bg-[#070A14] border border-slate-200 dark:border-slate-800"
               >
                 <input
                   type="text"
@@ -1595,7 +1595,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                     });
                   }}
                   placeholder="After Value"
-                  className="col-span-4 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-xs font-extrabold text-violet-600 dark:text-violet-400"
+                  className="col-span-4 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-xs font-semibold text-violet-600 dark:text-violet-400"
                 />
 
                 <div className="col-span-1 text-center">
@@ -1621,7 +1621,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
         </div>
 
         {/* Engineering Breakdown & Deliverables Bullets Manager */}
-        <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
+        <div className="pt-4 border-t border-ink/10 dark:border-white/10 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex-1">
               <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
@@ -1636,7 +1636,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                     showcase: { ...pageContent.showcase, deliverablesTitle: e.target.value },
                   })
                 }
-                className="w-full sm:w-80 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
+                className="w-full sm:w-80 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
               />
             </div>
 
@@ -1674,7 +1674,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   showcase: { ...pageContent.showcase, deliverablesSub: e.target.value },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
             />
           </div>
 
@@ -1682,7 +1682,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
             {(pageContent.showcase?.deliverables || []).map((del: any, dIdx: number) => (
               <div
                 key={dIdx}
-                className="p-3 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 space-y-2 relative"
+                className="p-3 rounded-xl bg-slate-50 dark:bg-[#070A14] border border-slate-200 dark:border-slate-800 space-y-2 relative"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase text-violet-600 bg-violet-50 dark:bg-violet-950 px-2 py-0.5 rounded">
@@ -1749,7 +1749,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
 
       {/* STEP 6: EXECUTIVE ENDORSEMENTS & TESTIMONIALS SELECTOR */}
       {activeSectionId === "cs-testimonials" && (
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] space-y-4 shadow-xs">
+        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] space-y-4 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
@@ -1813,7 +1813,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs font-semibold text-slate-900 dark:text-white"
             />
           </div>
 
@@ -1833,17 +1833,17 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   },
                 })
               }
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold text-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold text-slate-900 dark:text-white"
             />
           </div>
         </div>
 
         {/* Testimonials Selection Grid */}
-        <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
+        <div className="pt-4 border-t border-ink/10 dark:border-white/10 space-y-3">
           <div className="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center justify-between">
             <span>
               Currently Selected:{" "}
-              <span className="text-violet-600 dark:text-violet-400 font-extrabold">
+              <span className="text-violet-600 dark:text-violet-400 font-semibold">
                 {(pageContent.testimonialsSection?.selectedTestimonialIds || []).length} / 3 Testimonials
               </span>
             </span>
@@ -1867,8 +1867,8 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                     isChecked
                       ? "border-violet-500/60 bg-violet-50/50 dark:bg-violet-950/20"
                       : selectedIds.length >= 3
-                      ? "border-slate-200/60 dark:border-slate-800/60 bg-slate-100/50 dark:bg-[#0b0f19]/50 opacity-60"
-                      : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19]"
+                      ? "border-slate-200/60 dark:border-slate-800/60 bg-slate-100/50 dark:bg-[#070A14]/50 opacity-60"
+                      : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14]"
                   }`}
                 >
                   <input
@@ -1901,7 +1901,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                      <span className="text-xs font-semibold text-slate-900 dark:text-white">
                         {testi.name || testi.clientName}
                       </span>
                       <span className="text-[10px] text-slate-500">
@@ -1924,7 +1924,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
          ========================================================================= */}
       {mounted && typeof window !== "undefined" && editingCategory && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-150">
-          <div className="relative w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-2xl space-y-4">
+          <div className="relative w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-5 sm:p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400">
@@ -1965,7 +1965,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                       category: { ...editingCategory.category, name: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                 />
               </div>
 
@@ -1983,7 +1983,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                       category: { ...editingCategory.category, description: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                 />
               </div>
 
@@ -2030,7 +2030,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
          ========================================================================= */}
       {mounted && typeof window !== "undefined" && editingCaseStudy && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-150">
-          <div className="relative w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] shadow-2xl overflow-hidden">
+          <div className="relative w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] shadow-2xl overflow-hidden">
             {/* Modal Header */}
             <div className="flex items-center justify-between p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 shrink-0">
               <div className="flex items-center gap-2.5">
@@ -2144,7 +2144,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
               )}
 
               {/* SECTION A: Core Project Identity */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0b0f19]/60 space-y-3">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#070A14]/60 space-y-3">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-violet-600 block">
                   1. Project & Client Identity
                 </span>
@@ -2163,7 +2163,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           study: { ...editingCaseStudy.study, title: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-2 text-xs font-bold text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-2 text-xs font-bold text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -2181,7 +2181,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           study: { ...editingCaseStudy.study, client: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-2 text-xs font-bold text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-2 text-xs font-bold text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -2202,7 +2202,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           },
                         });
                       }}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
                     >
                       {categories.map((c) => (
                         <option key={c.id} value={c.name}>
@@ -2229,14 +2229,14 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
                     />
                   </div>
                 </div>
               </div>
 
               {/* SECTION B: Impact Metric & Live Links */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0b0f19]/60 space-y-3">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#070A14]/60 space-y-3">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 block">
                   2. Impact Metric & External URLs
                 </span>
@@ -2255,7 +2255,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           study: { ...editingCaseStudy.study, impact: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-2 text-xs font-bold text-emerald-600 dark:text-emerald-400"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-2 text-xs font-bold text-emerald-600 dark:text-emerald-400"
                     />
                   </div>
 
@@ -2277,7 +2277,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
                     />
                   </div>
 
@@ -2295,7 +2295,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           study: { ...editingCaseStudy.study, buttonText: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-2 text-xs text-slate-900 dark:text-white font-medium"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-2 text-xs text-slate-900 dark:text-white font-medium"
                     />
                   </div>
 
@@ -2313,14 +2313,14 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           study: { ...editingCaseStudy.study, buttonLink: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-2 text-xs font-mono text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-2 text-xs font-mono text-slate-900 dark:text-white"
                     />
                   </div>
                 </div>
               </div>
 
               {/* SECTION C: Description & Summary */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0b0f19]/60 space-y-2">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#070A14]/60 space-y-2">
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                   Case Study Summary Narrative
                 </label>
@@ -2334,12 +2334,12 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                       study: { ...editingCaseStudy.study, description: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
                 />
               </div>
 
               {/* SECTION D: Deep-Dive Architecture & Engineering Outcomes (Challenge, Solution, Results) */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0b0f19]/60 space-y-3">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#070A14]/60 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">
                     Engineering Deep-Dive Narrative (Challenge, Solution, Results)
@@ -2366,7 +2366,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           study: { ...editingCaseStudy.study, challenge: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
                     />
                   </div>
 
@@ -2384,7 +2384,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           study: { ...editingCaseStudy.study, solution: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
                     />
                   </div>
 
@@ -2402,14 +2402,14 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           study: { ...editingCaseStudy.study, results: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
                     />
                   </div>
                 </div>
               </div>
 
               {/* SECTION D: Visuals & Header Gradient */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0b0f19]/60 space-y-3">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#070A14]/60 space-y-3">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-violet-600 block">
                   3. Cover Image & Header Gradient
                 </span>
@@ -2438,21 +2438,21 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                           study: { ...editingCaseStudy.study, imageGradient: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
                     >
                       <option value="from-violet-600 to-indigo-800">Violet to Indigo</option>
-                      <option value="from-blue-600 to-cyan-800">Blue to Cyan</option>
+                      <option value="from-brand-600 to-cyan-800">Blue to Cyan</option>
                       <option value="from-emerald-600 to-teal-800">Emerald to Teal</option>
                       <option value="from-amber-600 to-rose-700">Amber to Rose</option>
                       <option value="from-purple-600 to-indigo-800">Purple to Indigo</option>
-                      <option value="from-blue-700 to-slate-900">Blue to Dark Slate</option>
+                      <option value="from-brand-700 to-slate-900">Blue to Dark Slate</option>
                     </select>
                   </div>
                 </div>
               </div>
 
               {/* SECTION E: Tech Stack Tags */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0b0f19]/60 space-y-3">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#070A14]/60 space-y-3">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                     <Tag className="h-3.5 w-3.5 text-violet-500" />
@@ -2462,7 +2462,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                 </div>
 
                 {/* Pills List */}
-                <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-xl bg-white dark:bg-[#131927] border border-slate-200 dark:border-slate-700 min-h-[42px]">
+                <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-xl bg-white dark:bg-[#0E1426] border border-slate-200 dark:border-slate-700 min-h-[42px]">
                   {Array.isArray(editingCaseStudy.study.techStack) &&
                   editingCaseStudy.study.techStack.length > 0 ? (
                     editingCaseStudy.study.techStack.map((tech: string, tIdx: number) => (
@@ -2500,7 +2500,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                         handleAddTechTagToModal();
                       }
                     }}
-                    className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                    className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                   />
                   <button
                     type="button"
@@ -2522,7 +2522,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                   <span className="text-[10px] text-slate-400">Previewing live case study card</span>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19] overflow-hidden shadow-xs w-full">
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070A14] overflow-hidden shadow-xs w-full">
                   {/* Banner */}
                   <div
                     className={`h-28 w-full bg-gradient-to-br ${
@@ -2596,7 +2596,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                     className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       editingCaseStudy.study.featured
                         ? "border-amber-300 dark:border-amber-800/80 bg-amber-50/60 dark:bg-amber-950/30"
-                        : "border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927]"
+                        : "border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426]"
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -2617,7 +2617,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
                         <p className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
                           Featured in Portfolio & Industry
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-extrabold ${
+                            className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
                               editingCaseStudy.study.featured
                                 ? "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
                                 : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
@@ -2677,7 +2677,7 @@ export default function CaseStudiesEditor({ sectionId, onCloseSection }: CaseStu
          ========================================================================= */}
       {mounted && typeof window !== "undefined" && confirmDeleteCategoryModal && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-150">
-          <div className="relative w-full max-w-md rounded-2xl border border-red-200 dark:border-red-900/60 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-2xl space-y-4">
+          <div className="relative w-full max-w-md rounded-2xl border border-red-200 dark:border-red-900/60 bg-white dark:bg-[#0E1426] p-5 sm:p-6 shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 shrink-0">
                 <AlertTriangle className="h-6 w-6" />

@@ -200,7 +200,7 @@ export function EmbeddedBrowser({
   return (
     <div
       className={cn(
-        "relative flex flex-col w-full h-full bg-white dark:bg-[#070b16] select-none overflow-hidden",
+        "relative flex flex-col w-full h-full bg-white dark:bg-[#05070F] select-none overflow-hidden",
         className
       )}
     >

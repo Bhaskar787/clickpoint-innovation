@@ -461,9 +461,9 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
 
   if (loading) {
     return (
-      <div className="flex h-96 w-full items-center justify-center rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927]">
+      <div className="flex h-96 w-full items-center justify-center rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426]">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-blue-600 dark:text-blue-400" />
+          <Loader2 className="h-8 w-8 animate-spin text-brand-600 dark:text-brand-400" />
           <p className="text-xs font-semibold text-slate-500">Loading Dynamic Chatbot App Config...</p>
         </div>
       </div>
@@ -475,16 +475,16 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
   return (
     <div className="space-y-6">
       {/* Top Controls Banner */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 font-bold">
             <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">{settings.botTitle}</span>
+              <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate">{settings.botTitle}</span>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                   settings.enabled
                     ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300"
                     : "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 border border-amber-300"
@@ -520,7 +520,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 text-xs font-extrabold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 transition-all disabled:opacity-50"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 text-xs font-semibold rounded-xl bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20 transition-all disabled:opacity-50"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             <span>{saving ? "Saving..." : "Save Config"}</span>
@@ -533,9 +533,9 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
         <button
           ref={(el) => { tabRefs.current["general"] = el; }}
           onClick={() => handleTabClick("general")}
-          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-extrabold rounded-xl shrink-0 whitespace-nowrap transition-all ${
+          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-semibold rounded-xl shrink-0 whitespace-nowrap transition-all ${
             activeTab === "general"
-              ? "bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 shadow-xs"
+              ? "bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-brand-800 shadow-xs"
               : "text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60"
           }`}
         >
@@ -546,9 +546,9 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
         <button
           ref={(el) => { tabRefs.current["nodes"] = el; }}
           onClick={() => handleTabClick("nodes")}
-          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-extrabold rounded-xl shrink-0 whitespace-nowrap transition-all ${
+          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-semibold rounded-xl shrink-0 whitespace-nowrap transition-all ${
             activeTab === "nodes"
-              ? "bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 shadow-xs"
+              ? "bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-brand-800 shadow-xs"
               : "text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60"
           }`}
         >
@@ -559,9 +559,9 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
         <button
           ref={(el) => { tabRefs.current["data"] = el; }}
           onClick={() => handleTabClick("data")}
-          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-extrabold rounded-xl shrink-0 whitespace-nowrap transition-all ${
+          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-semibold rounded-xl shrink-0 whitespace-nowrap transition-all ${
             activeTab === "data"
-              ? "bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 shadow-xs"
+              ? "bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-brand-800 shadow-xs"
               : "text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60"
           }`}
         >
@@ -572,7 +572,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
         <button
           ref={(el) => { tabRefs.current["preview"] = el; }}
           onClick={() => handleTabClick("preview")}
-          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-extrabold rounded-xl shrink-0 whitespace-nowrap transition-all ${
+          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-semibold rounded-xl shrink-0 whitespace-nowrap transition-all ${
             activeTab === "preview"
               ? "bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-800 shadow-xs"
               : "text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60"
@@ -585,72 +585,72 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
 
       {/* TAB 1: GENERAL SETTINGS */}
       {activeTab === "general" && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 shadow-xs space-y-5">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-6 shadow-xs space-y-5">
           <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Settings className="h-5 w-5 text-blue-500" />
+            <Settings className="h-5 w-5 text-brand-500" />
             General Bot Configuration
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label className="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">
+              <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">
                 Bot Name (Short)
               </label>
               <input
                 type="text"
                 value={settings.botName}
                 onChange={(e) => setSettings({ ...settings, botName: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">
+              <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">
                 Header Display Title
               </label>
               <input
                 type="text"
                 value={settings.botTitle}
                 onChange={(e) => setSettings({ ...settings, botTitle: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">
+              <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">
                 Sub-header Status Text
               </label>
               <input
                 type="text"
                 value={settings.botSubtitle}
                 onChange={(e) => setSettings({ ...settings, botSubtitle: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">
+              <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">
                 Welcome Trigger Delay (ms)
               </label>
               <input
                 type="number"
                 value={settings.welcomeDelayMs}
                 onChange={(e) => setSettings({ ...settings, welcomeDelayMs: parseInt(e.target.value) || 500 })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none"
               />
             </div>
           </div>
 
           {/* Dynamic Images & Avatars Section */}
           <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
               <ImageIcon className="h-4 w-4 text-violet-500" />
               Dynamic Bot Avatars & Launcher Icons (Stored Locally)
             </h4>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {/* Bot Header Avatar PNG */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19] space-y-3">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14] space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
                     <label className="block text-xs font-bold text-slate-900 dark:text-white">
@@ -700,7 +700,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
               </div>
 
               {/* Dynamic Launcher Icon PNG (Before Click) */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19] space-y-3">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14] space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
                     <label className="block text-xs font-bold text-slate-900 dark:text-white">
@@ -804,7 +804,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
               <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                       <MessageSquare className="h-4 w-4 text-violet-500" />
                       Default Welcome Greeting Messages ({welcomeList.length})
                     </h4>
@@ -815,7 +815,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                   <button
                     type="button"
                     onClick={handleAddWelcomeMessage}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 dark:text-brand-400 hover:underline"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Welcome Line</span>
@@ -833,7 +833,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                         value={msgText}
                         onChange={(e) => handleUpdateWelcomeMessage(idx, e.target.value)}
                         placeholder={`Welcome message line ${idx + 1}...`}
-                        className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] p-2.5 text-xs text-slate-900 dark:text-white focus:border-blue-500 focus:outline-none resize-y"
+                        className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] p-2.5 text-xs text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none resize-y"
                       />
                       {welcomeList.length > 1 && (
                         <button
@@ -880,14 +880,14 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
       {activeTab === "nodes" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Node List Left Column */}
-          <div className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 shadow-xs space-y-3">
+          <div className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-4 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 Nodes ({Object.keys(nodes).length})
               </h4>
               <button
                 onClick={handleAddNode}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-lg bg-brand-600 hover:bg-brand-700 text-white transition-colors"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Node</span>
@@ -906,7 +906,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                     onClick={() => setSelectedNodeId(key)}
                     className={`w-full flex items-center justify-between p-3 rounded-xl cursor-pointer text-xs font-semibold transition-all ${
                       isSelected
-                        ? "bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 shadow-xs"
+                        ? "bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-brand-800 shadow-xs"
                         : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60"
                     }`}
                   >
@@ -914,7 +914,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                       <MessageSquare className="h-4 w-4 shrink-0 text-slate-400" />
                       <span className="truncate">{key}</span>
                       {isRoot && (
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                        <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                           START
                         </span>
                       )}
@@ -929,15 +929,15 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
           </div>
 
           {/* Node Editor Right Column */}
-          <div className="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 shadow-xs space-y-6">
+          <div className="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-6 shadow-xs space-y-6">
             {currentNode ? (
               <>
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                   <div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-500">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-brand-500">
                       Editing Conversation Node
                     </span>
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">{currentNode.id}</h3>
+                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{currentNode.id}</h3>
                   </div>
 
                   {currentNode.id !== "root" && (
@@ -959,7 +959,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                     </label>
                     <button
                       onClick={handleAddBotMessage}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 dark:text-brand-400 hover:underline"
                     >
                       <Plus className="h-3 w-3" />
                       <span>Add Message Bubble</span>
@@ -975,7 +975,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                         rows={3}
                         value={msgText}
                         onChange={(e) => handleUpdateNodeBotMessage(idx, e.target.value)}
-                        className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] p-3 text-xs text-slate-900 dark:text-white focus:border-blue-500 focus:outline-none"
+                        className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] p-3 text-xs text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none"
                       />
                       <button
                         onClick={() => handleRemoveBotMessage(idx)}
@@ -1008,10 +1008,10 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                             [selectedNodeId]: { ...currentNode, showRealServices: e.target.checked },
                           }))
                         }
-                        className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                        className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
                       />
                       <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                        <Wrench className="h-4 w-4 text-blue-500" />
+                        <Wrench className="h-4 w-4 text-brand-500" />
                         Show Selected Real Services
                       </span>
                     </label>
@@ -1026,7 +1026,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                             [selectedNodeId]: { ...currentNode, showRealTestimonials: e.target.checked },
                           }))
                         }
-                        className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                        className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
                       />
                       <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                         <Quote className="h-4 w-4 text-amber-500" />
@@ -1044,7 +1044,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                             [selectedNodeId]: { ...currentNode, showPricingCards: e.target.checked },
                           }))
                         }
-                        className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                        className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
                       />
                       <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                         <Tag className="h-4 w-4 text-emerald-500" />
@@ -1062,7 +1062,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                             [selectedNodeId]: { ...currentNode, showRealFaqs: e.target.checked },
                           }))
                         }
-                        className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                        className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
                       />
                       <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                         <HelpCircle className="h-4 w-4 text-violet-500" />
@@ -1080,7 +1080,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                     </label>
                     <button
                       onClick={handleAddReply}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 dark:text-brand-400 hover:underline"
                     >
                       <Plus className="h-3 w-3" />
                       <span>Add Quick Reply Chip</span>
@@ -1091,12 +1091,12 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                     {currentNode.replies?.map((reply, rIdx) => (
                       <div
                         key={rIdx}
-                        className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] space-y-3"
+                        className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] space-y-3"
                       >
                         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
                           {/* Label */}
                           <div className="sm:col-span-5">
-                            <label className="block text-[9px] font-extrabold uppercase text-slate-400 mb-1">
+                            <label className="block text-[9px] font-semibold uppercase text-slate-400 mb-1">
                               Chip Label
                             </label>
                             <input
@@ -1109,7 +1109,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
 
                           {/* Icon Selector */}
                           <div className="sm:col-span-3">
-                            <label className="block text-[9px] font-extrabold uppercase text-slate-400 mb-1">
+                            <label className="block text-[9px] font-semibold uppercase text-slate-400 mb-1">
                               React Icon
                             </label>
                             <select
@@ -1127,7 +1127,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
 
                           {/* Action Target */}
                           <div className="sm:col-span-3">
-                            <label className="block text-[9px] font-extrabold uppercase text-slate-400 mb-1">
+                            <label className="block text-[9px] font-semibold uppercase text-slate-400 mb-1">
                               Target Node / URL
                             </label>
                             {reply.href !== undefined ? (
@@ -1179,18 +1179,18 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
       {activeTab === "data" && (
         <div className="space-y-6">
           {/* Services Selector */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 shadow-xs space-y-4">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-4 sm:p-6 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Wrench className="h-4 w-4 text-blue-500" />
+                  <Wrench className="h-4 w-4 text-brand-500" />
                   Select Services to Display in Chatbot
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Pick from real active services published on the Services Page. Selected items will render as interactive cards when users tap "Our Services".
                 </p>
               </div>
-              <span className="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-black bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 shrink-0">
+              <span className="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-brand-800 shrink-0">
                 {selectedServiceIds.length} Selected
               </span>
             </div>
@@ -1212,7 +1212,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                     }}
                     className={`p-4 rounded-xl border cursor-pointer transition-all ${
                       isChecked
-                        ? "border-blue-500 bg-blue-50/50 dark:bg-blue-950/40 ring-1 ring-blue-500"
+                        ? "border-brand-500 bg-brand-50/50 dark:bg-brand-950/40 ring-1 ring-brand-500"
                         : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 hover:border-slate-300"
                     }`}
                   >
@@ -1224,7 +1224,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                         </p>
                       </div>
                       {isChecked ? (
-                        <CheckSquare className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
+                        <CheckSquare className="h-5 w-5 text-brand-600 dark:text-brand-400 shrink-0" />
                       ) : (
                         <Square className="h-5 w-5 text-slate-400 shrink-0" />
                       )}
@@ -1236,7 +1236,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
           </div>
 
           {/* Testimonials Selector */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 shadow-xs space-y-4">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-4 sm:p-6 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1247,7 +1247,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                   Pick approved client reviews from the database to feature in the Chatbot review carousel.
                 </p>
               </div>
-              <span className="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-black bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800 shrink-0">
+              <span className="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800 shrink-0">
                 {selectedTestimonialIds.length} Selected
               </span>
             </div>
@@ -1296,7 +1296,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
           </div>
 
           {/* FAQs Selector */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 shadow-xs space-y-4">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-4 sm:p-6 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1307,7 +1307,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                   Pick FAQs from the database to feature in the Chatbot accordion list when users ask about FAQs.
                 </p>
               </div>
-              <span className="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-black bg-violet-50 dark:bg-violet-950 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-800 shrink-0">
+              <span className="self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-50 dark:bg-violet-950 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-800 shrink-0">
                 {selectedFaqIds.length} Selected
               </span>
             </div>
@@ -1355,7 +1355,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
           </div>
 
           {/* Dynamic Website & Application Pricing Manager */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 shadow-xs space-y-4">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-4 sm:p-6 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1380,10 +1380,10 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
               {customPricingInfo?.packages?.map((pkg: any, pIdx: number) => (
                 <div
                   key={pkg.id || pIdx}
-                  className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] space-y-3"
+                  className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
                       Website Package Tier #{pIdx + 1}
                     </span>
                     <button
@@ -1398,7 +1398,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-[9px] font-extrabold uppercase text-slate-400 mb-1">
+                      <label className="block text-[9px] font-semibold uppercase text-slate-400 mb-1">
                         Package Name
                       </label>
                       <input
@@ -1410,7 +1410,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                     </div>
 
                     <div>
-                      <label className="block text-[9px] font-extrabold uppercase text-slate-400 mb-1">
+                      <label className="block text-[9px] font-semibold uppercase text-slate-400 mb-1">
                         Website / Tech Category
                       </label>
                       <input
@@ -1423,7 +1423,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                     </div>
 
                     <div>
-                      <label className="block text-[9px] font-extrabold uppercase text-slate-400 mb-1">
+                      <label className="block text-[9px] font-semibold uppercase text-slate-400 mb-1">
                         Estimated Price Range
                       </label>
                       <input
@@ -1438,7 +1438,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-[9px] font-extrabold uppercase text-slate-400 mb-1">
+                      <label className="block text-[9px] font-semibold uppercase text-slate-400 mb-1">
                         Estimated Timeline
                       </label>
                       <input
@@ -1451,7 +1451,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
                     </div>
 
                     <div className="md:col-span-2">
-                      <label className="block text-[9px] font-extrabold uppercase text-slate-400 mb-1">
+                      <label className="block text-[9px] font-semibold uppercase text-slate-400 mb-1">
                         Description & Scope Summary
                       </label>
                       <input

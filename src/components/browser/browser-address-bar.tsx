@@ -139,7 +139,7 @@ export function BrowserAddressBar({
           "bg-slate-100/90 dark:bg-black/35 hover:bg-slate-200/70 dark:hover:bg-black/50",
           "border border-slate-200/90 dark:border-white/10",
           isFocused
-            ? "ring-2 ring-violet-500/50 bg-white dark:bg-[#070b16] border-violet-500/60 shadow-sm"
+            ? "ring-2 ring-violet-500/50 bg-white dark:bg-[#05070F] border-violet-500/60 shadow-sm"
             : "shadow-2xs",
           className
         )}
@@ -235,7 +235,7 @@ export function BrowserAddressBar({
       {isFocused && trimmed && (
         <div
           ref={dropdownRef}
-          className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-lg bg-white dark:bg-[#0c1120] border border-slate-200 dark:border-white/10 shadow-xl overflow-hidden p-1.5 text-left text-xs animate-in fade-in-50 duration-100"
+          className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-lg bg-white dark:bg-[#090D1A] border border-slate-200 dark:border-white/10 shadow-xl overflow-hidden p-1.5 text-left text-xs animate-in fade-in-50 duration-100"
         >
           {/* Quick Action: Search Query */}
           <div

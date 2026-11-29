@@ -176,7 +176,7 @@ function FileUploadControl({
             placeholder={placeholder || "File path or Cloudinary URL..."}
             value={value || ""}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 font-mono"
+            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 font-mono"
           />
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
             <ImageIcon className="h-3.5 w-3.5" />
@@ -661,7 +661,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
       return (
         <div className="w-full min-w-0 max-w-full space-y-6 text-slate-900 dark:text-white">
           {/* TOP EDITOR NAVIGATION BAR (RESPONSIVE FLEX LAYOUT) */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs w-full min-w-0">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs w-full min-w-0">
             <div className="flex flex-wrap items-center gap-3 min-w-0 flex-1">
               <button
                 type="button"
@@ -677,7 +677,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 min-w-0">
                   <FileCode className="h-4 w-4 text-violet-600 shrink-0" />
-                  <h2 className="text-xs sm:text-sm font-extrabold truncate max-w-full">
+                  <h2 className="text-xs sm:text-sm font-semibold truncate max-w-full">
                     Full Article Body Story Focus Workspace
                   </h2>
                 </div>
@@ -707,7 +707,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
             </div>
           </div>
 
-          <div className="rounded-2xl border-2 border-violet-500/40 dark:border-violet-600/50 bg-white dark:bg-[#131927] p-6 space-y-5 shadow-xl">
+          <div className="rounded-2xl border-2 border-violet-500/40 dark:border-violet-600/50 bg-white dark:bg-[#0E1426] p-6 space-y-5 shadow-xl">
             <RichTextEditor
               content={postFormData.content || ""}
               onChange={(html) => setPostFormData({ ...postFormData, content: html })}
@@ -721,7 +721,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
     return (
       <div className="w-full min-w-0 max-w-full space-y-6 text-slate-900 dark:text-white">
         {/* TOP EDITOR NAVIGATION BAR (RESPONSIVE FLEX LAYOUT) */}
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs w-full min-w-0">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs w-full min-w-0">
           <div className="flex flex-wrap items-center gap-3 min-w-0 flex-1">
             <button
               type="button"
@@ -737,7 +737,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 min-w-0">
                 <FileText className="h-4 w-4 text-violet-600 shrink-0" />
-                <h2 className="text-xs sm:text-sm font-extrabold truncate max-w-full">
+                <h2 className="text-xs sm:text-sm font-semibold truncate max-w-full">
                   {editingPost ? `Edit Article: ${editingPost.title}` : "Write & Publish New Article"}
                 </h2>
               </div>
@@ -771,7 +771,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* LEFT COLUMN: ARTICLE BODY & CONTENT (8 COLS) */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
               <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <Type className="h-4 w-4 text-violet-600" />
                 <h3 className="text-sm font-bold">Article Title, Slug & Excerpt Narrative</h3>
@@ -795,7 +795,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                         slug: postFormData.slug || autoSlug,
                       });
                     }}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-4 py-2.5 text-sm text-slate-900 dark:text-white font-extrabold placeholder:text-slate-400"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-4 py-2.5 text-sm text-slate-900 dark:text-white font-semibold placeholder:text-slate-400"
                   />
                 </div>
 
@@ -803,7 +803,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     URL Slug Path (e.g. mobile-dev-platforms-2026)
                   </label>
-                  <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] overflow-hidden">
+                  <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] overflow-hidden">
                     <span className="px-3 py-2 bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-500 border-r border-slate-300 dark:border-slate-700">
                       /blog/
                     </span>
@@ -825,21 +825,21 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                     placeholder="Provide a concise 2-3 sentence overview highlighting the key insights..."
                     value={postFormData.excerpt || ""}
                     onChange={(e) => setPostFormData({ ...postFormData, excerpt: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-4 py-2.5 text-xs text-slate-900 dark:text-white font-medium"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-4 py-2.5 text-xs text-slate-900 dark:text-white font-medium"
                   />
                 </div>
               </div>
             </div>
 
             {/* DEDICATED SYSTEMATIC SECTION: FULL ARTICLE BODY STORY EDITOR */}
-            <div className="rounded-2xl border-2 border-violet-500/40 dark:border-violet-600/50 bg-gradient-to-b from-white to-violet-50/20 dark:from-[#131927] dark:to-[#0b0f19] p-6 space-y-5 shadow-lg">
+            <div className="rounded-2xl border-2 border-violet-500/40 dark:border-violet-600/50 bg-gradient-to-b from-white to-violet-50/20 dark:from-[#0E1426] dark:to-[#070A14] p-6 space-y-5 shadow-lg">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-violet-200 dark:border-slate-800">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="p-1.5 rounded-lg bg-violet-600 text-white shadow-xs">
                       <FileCode className="h-4 w-4" />
                     </span>
-                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                    <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                       Full Article Body Story (Rich Newspaper Builder)
                     </h3>
                   </div>
@@ -874,7 +874,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
             </div>
 
             {/* ARTICLE TAGS & KEYWORDS MANAGER */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-4">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-4">
               <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <Tag className="h-4 w-4 text-violet-600" />
                 <h3 className="text-sm font-bold">Article Topic Badges & SEO Tags</h3>
@@ -905,7 +905,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddTag())}
-                  className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                  className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                 />
                 <button
                   type="button"
@@ -922,8 +922,8 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
           {/* RIGHT COLUMN: PUBLISHING & METADATA OPTIONS (4 COLS) */}
           <div className="lg:col-span-4 space-y-6">
             {/* PUBLISHING & CATEGORY PANEL */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-4">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-100 dark:border-slate-800">
                 Publishing Settings
               </h3>
 
@@ -934,7 +934,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                 <select
                   value={postFormData.category || ""}
                   onChange={(e) => setPostFormData({ ...postFormData, category: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.name}>
@@ -952,11 +952,11 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                   type="text"
                   value={postFormData.readTime || "5 min read"}
                   onChange={(e) => setPostFormData({ ...postFormData, readTime: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200/60 dark:border-slate-800">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#070A14] border border-slate-200/60 dark:border-slate-800">
                 <div>
                   <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Featured Article</p>
                   <p className="text-[10px] text-slate-400">Promote on main Blog Hero card</p>
@@ -975,8 +975,8 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
             </div>
 
             {/* AUTHOR DETAILS */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-4">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-100 dark:border-slate-800">
                 Author Profile
               </h3>
 
@@ -988,7 +988,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                   type="text"
                   value={postFormData.author || ""}
                   onChange={(e) => setPostFormData({ ...postFormData, author: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                 />
               </div>
 
@@ -1000,7 +1000,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                   type="text"
                   value={postFormData.authorRole || ""}
                   onChange={(e) => setPostFormData({ ...postFormData, authorRole: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                 />
               </div>
 
@@ -1015,8 +1015,8 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
             </div>
 
             {/* COVER IMAGE ASSET WITH CLOUDINARY AUTO-DELETE */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-4">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-100 dark:border-slate-800">
                 Article Cover Thumbnail
               </h3>
 
@@ -1032,18 +1032,18 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
             </div>
 
             {/* CARD PREVIEW BOX */}
-            <div className="rounded-2xl border border-violet-200 dark:border-slate-800 bg-gradient-to-b from-violet-50/50 to-white dark:from-[#131927] dark:to-[#131927] p-5 space-y-3">
+            <div className="rounded-2xl border border-violet-200 dark:border-slate-800 bg-gradient-to-b from-violet-50/50 to-white dark:from-[#0E1426] dark:to-[#0E1426] p-5 space-y-3">
               <h4 className="text-xs font-bold text-violet-600 dark:text-violet-400 flex items-center gap-1.5">
                 <Eye className="h-3.5 w-3.5" />
                 <span>Live Card Preview on /blog</span>
               </h4>
 
-              <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19] space-y-2">
+              <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070A14] space-y-2">
                 <div className="h-28 w-full rounded-xl overflow-hidden bg-slate-900 relative">
                   {postFormData.imageUrl ? (
                     <img src={postFormData.imageUrl} alt="Preview" className="h-full w-full object-cover" />
                   ) : (
-                    <div className="h-full w-full bg-violet-600 flex items-center justify-center text-white font-extrabold text-xs">
+                    <div className="h-full w-full bg-violet-600 flex items-center justify-center text-white font-semibold text-xs">
                       {postFormData.category}
                     </div>
                   )}
@@ -1052,7 +1052,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                   </span>
                 </div>
 
-                <h5 className="text-xs font-extrabold text-slate-900 dark:text-white line-clamp-2">
+                <h5 className="text-xs font-semibold text-slate-900 dark:text-white line-clamp-2">
                   {postFormData.title || "Untitled Article"}
                 </h5>
                 <p className="text-[10px] text-slate-500 line-clamp-2">{postFormData.excerpt || "Excerpt preview..."}</p>
@@ -1094,14 +1094,14 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
         {/* Right Column: Active Section Editor Workspace */}
         <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
           {/* Active Section Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-black text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
+                <span className="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
                   #{currentSectionMeta.number}
                 </span>
                 <SectionIcon className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" />
-                <h2 className="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <h2 className="text-xs sm:text-sm md:text-base font-semibold text-slate-900 dark:text-white truncate">
                   {currentSectionMeta.title}
                 </h2>
               </div>
@@ -1143,9 +1143,9 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
 
           {/* SECTION 1: HERO & SEARCH BAR CONFIGURATOR */}
           {(activeSectionId === "blog-hero" || activeSectionId === "01") && (
-        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+        <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
               #01
             </span>
             <h3 className="text-sm font-bold">Blog Hero Banner, Titles & Search Bar Placeholder</h3>
@@ -1161,7 +1161,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                 type="text"
                 value={formData.hero?.badge || ""}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, badge: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -1174,7 +1174,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                 type="text"
                 value={formData.hero?.title || ""}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, title: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -1187,7 +1187,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                 type="text"
                 value={formData.hero?.titleHighlight || ""}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, titleHighlight: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-amber-600 dark:text-amber-400 font-extrabold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-amber-600 dark:text-amber-400 font-semibold"
               />
             </div>
 
@@ -1200,7 +1200,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                 type="text"
                 value={formData.hero?.searchPlaceholder || ""}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, searchPlaceholder: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
               />
             </div>
 
@@ -1212,7 +1212,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                 rows={2}
                 value={formData.hero?.subtitle || ""}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, subtitle: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
               />
             </div>
           </div>
@@ -1221,11 +1221,11 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
 
       {/* SECTION 2: DYNAMIC BLOG CATEGORY TAGS MANAGER */}
       {(activeSectionId === "blog-categories" || activeSectionId === "02") && (
-        <div className="rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-gradient-to-b from-white via-violet-50/20 to-white dark:from-[#131927] dark:to-[#131927] p-6 space-y-5 shadow-xs">
+        <div className="rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-gradient-to-b from-white via-violet-50/20 to-white dark:from-[#0E1426] dark:to-[#0E1426] p-6 space-y-5 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-violet-100 dark:border-slate-800">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                   #02
                 </span>
                 <h3 className="text-sm font-bold flex items-center gap-2">
@@ -1246,7 +1246,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                 value={newCategoryInput}
                 onChange={(e) => setNewCategoryInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleAddCategory()}
-                className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-semibold"
+                className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-semibold"
               />
               <button
                 type="button"
@@ -1263,7 +1263,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
             {categories.map((cat, idx) => (
               <div
                 key={cat.id || idx}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0b0f19] border border-violet-200 dark:border-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200 shadow-2xs"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-[#070A14] border border-violet-200 dark:border-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200 shadow-2xs"
               >
                 {editingCategoryIndex === idx ? (
                   <input
@@ -1309,10 +1309,10 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
 
       {/* SECTION 3: BLOG POSTS CATALOG & ARTICLE MANAGER */}
       {(activeSectionId === "blog-posts" || activeSectionId === "03") && (
-        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-6">
+        <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                 #03
               </span>
               <h3 className="text-sm font-bold flex items-center gap-2">
@@ -1364,7 +1364,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
           </div>
 
           {/* Filter Bar */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200/60 dark:border-slate-800">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-[#070A14] border border-slate-200/60 dark:border-slate-800">
             <div className="relative flex-1 w-full sm:w-auto">
               <input
                 type="text"
@@ -1395,7 +1395,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
 
           {/* POSTS TABULAR VIEW (DEFAULT) */}
           {postsViewMode === "table" ? (
-            <div className="overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0b0f19] shadow-xs">
+            <div className="overflow-hidden rounded-xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#070A14] shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
@@ -1592,11 +1592,11 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
               {filteredPosts.map((post) => (
                 <div
                   key={post.id}
-                  className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-[#0b0f19] space-y-3 relative group flex flex-col justify-between"
+                  className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-[#070A14] space-y-3 relative group flex flex-col justify-between"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300">
                         {post.category}
                       </span>
                       {post.featured && (
@@ -1609,7 +1609,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                       )}
                     </div>
 
-                    <h4 className="text-xs font-extrabold text-slate-900 dark:text-white line-clamp-2">
+                    <h4 className="text-xs font-semibold text-slate-900 dark:text-white line-clamp-2">
                       {post.title}
                     </h4>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">
@@ -1674,9 +1674,9 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
 
       {/* SECTION 4: DETAIL PAGE & NEWSLETTER CTA CONFIGURATOR */}
       {(activeSectionId === "blog-newsletter" || activeSectionId === "04" || activeSectionId === "post-detail") && (
-        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+        <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
               #04
             </span>
             <h3 className="text-sm font-bold">Blog Article Detail Page & Newsletter CTA Configurator</h3>
@@ -1696,7 +1696,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                     postDetailConfig: { ...formData.postDetailConfig, backToBlogText: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -1713,7 +1713,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                     postDetailConfig: { ...formData.postDetailConfig, relatedPostsTitle: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -1730,7 +1730,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                     ctaSection: { ...formData.ctaSection, badge: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -1747,7 +1747,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                     ctaSection: { ...formData.ctaSection, buttonText: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -1764,7 +1764,7 @@ export default function BlogPageEditor({ sectionId, onCloseSection }: BlogPageEd
                     ctaSection: { ...formData.ctaSection, title: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-extrabold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
           </div>

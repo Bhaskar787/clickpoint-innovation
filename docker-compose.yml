@@ -70,7 +70,7 @@ services:
     environment:
       DATABASE_URL: "${DATABASE_URL:-postgresql://postgres:clickpoin%40innovation@postgres:5432/clickpoint_db}"
       REDIS_URL: "redis://redis:6379/0"
-      GEMINI_API_KEY: "${GEMINI_API_KEY:-AQ.Ab8RN6IU22K7MNg7Fg9DhSNyHcj4lIMDnYWuWge95AcVrzstow}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
       INTERNAL_API_KEY: "${INTERNAL_API_KEY:-clickpoint-secret-internal-key-2026}"
       EMBEDDING_MODEL_NAME: "all-MiniLM-L6-v2"
     volumes:

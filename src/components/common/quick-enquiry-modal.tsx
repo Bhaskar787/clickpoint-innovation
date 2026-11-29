@@ -165,7 +165,7 @@ export default function QuickEnquiryModal({ isOpen, onClose }: QuickEnquiryModal
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 20 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-4xl overflow-hidden rounded-lg border border-slate-200/80 dark:border-white/[0.12] bg-white dark:bg-[#131c31] shadow-2xl z-10 my-6"
+            className="relative w-full max-w-4xl overflow-hidden rounded-lg border border-slate-200/80 dark:border-white/[0.12] bg-white dark:bg-[#0E1426] shadow-2xl z-10 my-6"
           >
             {/* Close X Button */}
             <button
@@ -184,7 +184,7 @@ export default function QuickEnquiryModal({ isOpen, onClose }: QuickEnquiryModal
                   <span className="text-[11px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-300">
                     {modalConfig?.badge || "Have a Project in Mind?"}
                   </span>
-                  <h2 className="mt-1 font-display text-2xl font-extrabold text-ink dark:text-white sm:text-3xl">
+                  <h2 className="mt-1 font-display text-2xl font-semibold text-ink dark:text-white sm:text-3xl">
                     {modalConfig?.title || "Tell Us A Bit More"}
                   </h2>
 
@@ -260,7 +260,7 @@ export default function QuickEnquiryModal({ isOpen, onClose }: QuickEnquiryModal
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-gradient-to-r from-[#1b4397] via-[#2153b8] to-[#1b4397] px-6 py-3 text-xs font-semibold text-white shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 hover:bg-brand-700 px-6 py-3.5 text-[13px] font-medium text-white transition-all disabled:opacity-50 cursor-pointer"
                     >
                       {isSubmitting ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -273,12 +273,12 @@ export default function QuickEnquiryModal({ isOpen, onClose }: QuickEnquiryModal
                 </div>
 
                 {/* Right Side: Direct Contact Info Panel (Clickpoint Logo Color Palette: Royal Blue & Amber Accent) */}
-                <div className="relative overflow-hidden bg-gradient-to-br from-[#1b4397] via-[#153880] to-[#0e2764] p-6 sm:p-8 lg:p-10 text-white flex flex-col justify-between">
-                  <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#f58220]/20 blur-2xl" />
-                  <div className="pointer-events-none absolute -left-16 -bottom-16 h-48 w-48 rounded-full bg-[#1b4397]/40 blur-2xl" />
+                <div className="surface-night grain relative overflow-hidden p-6 sm:p-8 lg:p-10 text-white flex flex-col justify-between">
+                  <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#FF9B00]/20 blur-2xl" />
+                  <div className="pointer-events-none absolute -left-16 -bottom-16 h-48 w-48 rounded-full bg-[#2239A9]/40 blur-2xl" />
                   
                   <div className="relative z-10">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#f58220]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF9B00]">
                       {modalConfig?.rightBadge || "We would love to hear from you"}
                     </span>
                     <h3 className="font-display text-2xl font-bold text-white mt-1">
@@ -288,12 +288,12 @@ export default function QuickEnquiryModal({ isOpen, onClose }: QuickEnquiryModal
                     <div className="mt-8 space-y-6">
                       {/* Phone */}
                       <div className="flex items-start gap-3.5">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[#f58220]/20 text-[#f58220] border border-[#f58220]/30 backdrop-blur-md">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[#FF9B00]/20 text-[#FF9B00] border border-[#FF9B00]/30 backdrop-blur-md">
                           <Phone className="h-5 w-5" />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-white">{modalConfig?.phoneLabel || "Our Phone Number"}</p>
-                          <a href={`tel:${contactInfo?.phone || "+977-981846632"}`} className="text-xs text-blue-100 hover:text-[#f58220] font-medium transition-colors">
+                          <a href={`tel:${contactInfo?.phone || "+977-981846632"}`} className="text-xs text-blue-100 hover:text-[#FF9B00] font-medium transition-colors">
                             {contactInfo?.phone || "+977-981846632"}
                           </a>
                         </div>
@@ -301,12 +301,12 @@ export default function QuickEnquiryModal({ isOpen, onClose }: QuickEnquiryModal
 
                       {/* Email */}
                       <div className="flex items-start gap-3.5">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[#f58220]/20 text-[#f58220] border border-[#f58220]/30 backdrop-blur-md">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[#FF9B00]/20 text-[#FF9B00] border border-[#FF9B00]/30 backdrop-blur-md">
                           <Mail className="h-5 w-5" />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-white">{modalConfig?.emailLabel || "Email Address"}</p>
-                          <a href={`mailto:${contactInfo?.email || "info@clickpoint.com.np"}`} className="text-xs text-blue-100 hover:text-[#f58220] font-medium transition-colors">
+                          <a href={`mailto:${contactInfo?.email || "info@clickpoint.com.np"}`} className="text-xs text-blue-100 hover:text-[#FF9B00] font-medium transition-colors">
                             {contactInfo?.email || "info@clickpoint.com.np"}
                           </a>
                         </div>
@@ -314,7 +314,7 @@ export default function QuickEnquiryModal({ isOpen, onClose }: QuickEnquiryModal
 
                       {/* Office Address */}
                       <div className="flex items-start gap-3.5">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[#f58220]/20 text-[#f58220] border border-[#f58220]/30 backdrop-blur-md">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[#FF9B00]/20 text-[#FF9B00] border border-[#FF9B00]/30 backdrop-blur-md">
                           <MapPin className="h-5 w-5" />
                         </div>
                         <div>
@@ -328,7 +328,7 @@ export default function QuickEnquiryModal({ isOpen, onClose }: QuickEnquiryModal
                   </div>
 
                   <div className="relative z-10 mt-8 pt-4 border-t border-white/15 text-[11px] text-blue-200 flex items-center gap-1.5 flex-wrap">
-                    <Clock className="h-3.5 w-3.5 text-[#f58220] shrink-0" />
+                    <Clock className="h-3.5 w-3.5 text-[#FF9B00] shrink-0" />
                     <span>{modalConfig?.footerSlaText || `Hours: ${contactInfo?.hours || "Sun - Fri: 9:00 AM - 6:00 PM"} • Executive SLA: 2 Hours`}</span>
                   </div>
                 </div>

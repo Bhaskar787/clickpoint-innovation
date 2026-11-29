@@ -334,7 +334,7 @@ function InteractiveListBuilder({
   };
 
   return (
-    <div className="space-y-3 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] shadow-xs">
+    <div className="space-y-3 p-4 sm:p-5 rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] shadow-xs">
       <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2">
@@ -415,7 +415,7 @@ function InteractiveListBuilder({
               addItem();
             }
           }}
-          className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
+          className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
         />
         <button
           type="button"
@@ -476,10 +476,10 @@ function JobSectionsBuilder({ sections, onChange }: JobSectionsBuilderProps) {
   return (
     <div className="space-y-4">
       {/* Header bar for sections */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
         <div>
           <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+            <Layers className="h-4 w-4 text-brand-600 dark:text-brand-400 shrink-0" />
             <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
               Position Content Sections ({sections.length})
             </h3>
@@ -493,7 +493,7 @@ function JobSectionsBuilder({ sections, onChange }: JobSectionsBuilderProps) {
           <button
             type="button"
             onClick={() => addSection("paragraph")}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 dark:border-blue-800/60 bg-blue-50/60 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-brand-200 dark:border-brand-800/60 bg-brand-50/60 dark:bg-brand-950/40 text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-brand-900/50 text-xs font-bold transition-colors cursor-pointer"
           >
             <AlignLeft className="h-3.5 w-3.5" />
             <span>+ Add Paragraph Section</span>
@@ -513,12 +513,12 @@ function JobSectionsBuilder({ sections, onChange }: JobSectionsBuilderProps) {
       {sections.map((sec, idx) => (
         <div
           key={sec.id || idx}
-          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 space-y-4 shadow-xs"
+          className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 sm:p-6 space-y-4 shadow-xs"
         >
           {/* Section top toolbar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2.5 flex-1 min-w-0">
-              <span className="font-mono text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded shrink-0">
+              <span className="font-mono text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded shrink-0">
                 #{idx + 1}
               </span>
               <div className="flex-1 min-w-0">
@@ -527,7 +527,7 @@ function JobSectionsBuilder({ sections, onChange }: JobSectionsBuilderProps) {
                   value={sec.title}
                   onChange={(e) => updateSection(idx, { title: e.target.value })}
                   placeholder="Section Title (e.g. About the Position, What We Offer, Requirements...)"
-                  className="w-full bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full bg-slate-50 dark:bg-[#070A14] border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-brand-500 transition-colors"
                 />
               </div>
             </div>
@@ -541,7 +541,7 @@ function JobSectionsBuilder({ sections, onChange }: JobSectionsBuilderProps) {
                   onClick={() => updateSection(idx, { type: "paragraph", content: sec.content || "" })}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold text-[11px] transition-all cursor-pointer ${
                     sec.type === "paragraph"
-                      ? "bg-white dark:bg-blue-600 text-blue-700 dark:text-white shadow-xs"
+                      ? "bg-white dark:bg-brand-600 text-brand-700 dark:text-white shadow-xs"
                       : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
                   }`}
                   title="Render section as paragraph description"
@@ -603,14 +603,14 @@ function JobSectionsBuilder({ sections, onChange }: JobSectionsBuilderProps) {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-[11px] text-slate-400">
                 <span>Paragraph Description Text</span>
-                <span className="font-mono text-[10px] text-blue-600 dark:text-blue-400">Multiline supported</span>
+                <span className="font-mono text-[10px] text-brand-600 dark:text-brand-400">Multiline supported</span>
               </div>
               <textarea
                 rows={4}
                 value={sec.content || ""}
                 onChange={(e) => updateSection(idx, { content: e.target.value })}
                 placeholder={`Write detailed description narrative for "${sec.title || "this section"}"...`}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors leading-relaxed"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500 transition-colors leading-relaxed"
               />
             </div>
           ) : (
@@ -640,7 +640,7 @@ function JobSectionsBuilder({ sections, onChange }: JobSectionsBuilderProps) {
           <button
             type="button"
             onClick={() => addSection("paragraph")}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition-colors shadow-xs cursor-pointer"
           >
             <AlignLeft className="h-3.5 w-3.5" />
             <span>+ Add Paragraph Section</span>
@@ -694,7 +694,7 @@ function DedicatedVacancyEditor({
   return (
     <div className="w-full min-w-0 max-w-full space-y-6 text-slate-900 dark:text-white animate-in fade-in-50 duration-200">
       {/* TOP HEADER BAR */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
         <div className="flex flex-wrap items-center gap-3 min-w-0 flex-1">
           <button
             type="button"
@@ -708,15 +708,15 @@ function DedicatedVacancyEditor({
           <div className="h-6 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block shrink-0" />
 
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <div className="h-9 w-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-500/20">
+            <div className="h-9 w-9 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 border border-brand-500/20">
               <Briefcase className="h-4.5 w-4.5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
+                <span className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-brand-800">
                   {isEditing ? "Editing Role" : "New Role Draft"}
                 </span>
-                <h1 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <h1 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate">
                   {isEditing ? `Edit: ${formData.title || "Untitled Vacancy"}` : "Create & Publish New Job Vacancy"}
                 </h1>
               </div>
@@ -757,7 +757,7 @@ function DedicatedVacancyEditor({
             type="button"
             onClick={onSave}
             disabled={isSaving}
-            className="px-4 sm:px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/20 flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-50"
+            className="px-4 sm:px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-50"
           >
             {isSaving ? (
               <>
@@ -779,9 +779,9 @@ function DedicatedVacancyEditor({
         {/* LEFT COLUMN: PRIMARY FORM FIELDS (8 COLS) */}
         <div className="lg:col-span-8 space-y-6">
           {/* CARD 1: POSITION ESSENTIALS */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 space-y-4 shadow-xs">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 sm:p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <span className="font-mono text-xs font-black text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
                 01
               </span>
               <div>
@@ -813,7 +813,7 @@ function DedicatedVacancyEditor({
                     }
                   }}
                   placeholder="e.g. Lead Autonomous AI Agent Engineer"
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-brand-500 transition-colors"
                 />
               </div>
 
@@ -827,13 +827,13 @@ function DedicatedVacancyEditor({
                     <button
                       type="button"
                       onClick={() => setField("slug", slugifyText(formData.title))}
-                      className="text-[10px] text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                      className="text-[10px] text-brand-600 dark:text-brand-400 hover:underline cursor-pointer"
                     >
                       Reset to title slug
                     </button>
                   )}
                 </div>
-                <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs">
+                <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs">
                   <span className="text-slate-400 select-none shrink-0 font-mono">/careers/</span>
                   <input
                     type="text"
@@ -873,7 +873,7 @@ function DedicatedVacancyEditor({
                   <select
                     value={formData.categoryId}
                     onChange={(e) => setField("categoryId", e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-brand-500 transition-colors cursor-pointer"
                   >
                     <option value="">— Select Department Category —</option>
                     {categories.map((cat) => (
@@ -915,7 +915,7 @@ function DedicatedVacancyEditor({
         {/* RIGHT COLUMN: LOGISTICS, STATUS & PREVIEW (4 COLS) */}
         <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-4">
           {/* CARD 1: PUBLISHING & VISIBILITY */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 space-y-4 shadow-xs">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
               <Eye className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
@@ -1005,9 +1005,9 @@ function DedicatedVacancyEditor({
           </div>
 
           {/* CARD 2: WORKPLACE & COMPENSATION */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 space-y-4 shadow-xs">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
-              <Building2 className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <Building2 className="h-4 w-4 text-brand-600 dark:text-brand-400" />
               <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                 Logistics &amp; Compensation
               </h3>
@@ -1022,7 +1022,7 @@ function DedicatedVacancyEditor({
                 <select
                   value={formData.type}
                   onChange={(e) => setField("type", e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
                 >
                   {["Full-Time", "Part-Time", "Contract", "Internship", "Freelance"].map((t) => (
                     <option key={t} value={t}>
@@ -1040,7 +1040,7 @@ function DedicatedVacancyEditor({
                 <select
                   value={formData.experience}
                   onChange={(e) => setField("experience", e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
                 >
                   {["Junior", "Mid-Level", "Senior", "Lead", "Principal", "Director"].map((lvl) => (
                     <option key={lvl} value={lvl}>
@@ -1062,7 +1062,7 @@ function DedicatedVacancyEditor({
                     value={formData.location}
                     onChange={(e) => setField("location", e.target.value)}
                     placeholder="e.g. Remote (Global) or Kathmandu"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
                   />
                 </div>
               </div>
@@ -1079,7 +1079,7 @@ function DedicatedVacancyEditor({
                     value={formData.salary}
                     onChange={(e) => setField("salary", e.target.value)}
                     placeholder="e.g. NPR 25,00,000 - 35,00,000 / year"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
                   />
                 </div>
               </div>
@@ -1096,7 +1096,7 @@ function DedicatedVacancyEditor({
                     value={formData.deadline || ""}
                     onChange={(e) => setField("deadline", e.target.value)}
                     placeholder="e.g. 2026-11-30 or Nov 30, 2026"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
                   />
                 </div>
               </div>
@@ -1111,14 +1111,14 @@ function DedicatedVacancyEditor({
                   min={0}
                   value={formData.order}
                   onChange={(e) => setField("order", parseInt(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
                 />
               </div>
             </div>
           </div>
 
           {/* CARD 3: LIVE PUBLIC CARD SIMULATION */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 space-y-3 shadow-xs">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 space-y-3 shadow-xs">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5 text-violet-600 dark:text-violet-400" />
@@ -1179,12 +1179,12 @@ function DedicatedVacancyEditor({
           </div>
 
           {/* CARD 4: ACTIONS & DANGER ZONE */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 space-y-3 shadow-xs">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 space-y-3 shadow-xs">
             <button
               type="button"
               onClick={onSave}
               disabled={isSaving}
-              className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all cursor-pointer disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-md shadow-brand-500/20 transition-all cursor-pointer disabled:opacity-50"
             >
               {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               <span>{isEditing ? "Save Vacancy Changes" : "Publish Job Vacancy"}</span>
@@ -1563,7 +1563,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
 
   if (isLoadingContent) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] gap-3 bg-white dark:bg-[#131927] rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-8">
+      <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] gap-3 bg-white dark:bg-[#0E1426] rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-8">
         <Loader2 className="h-6 w-6 sm:h-8 sm:w-8 text-violet-600 animate-spin" />
         <p className="text-xs font-semibold text-slate-500">Loading careers page data...</p>
       </div>
@@ -1607,14 +1607,14 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
         {/* Right Column: Active Section Editor Workspace */}
         <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
           {/* Active Section Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-black text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
+                <span className="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
                   #{currentSectionMeta.number}
                 </span>
                 <SectionIcon className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" />
-                <h2 className="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <h2 className="text-xs sm:text-sm md:text-base font-semibold text-slate-900 dark:text-white truncate">
                   {currentSectionMeta.title}
                 </h2>
               </div>
@@ -1656,9 +1656,9 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
 
           {/* SECTION 1: HERO */}
           {activeSectionId === "careers-hero" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">#01</span>
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">#01</span>
             <h3 className="text-xs sm:text-sm font-bold">Hero Banner — Badge, Titles & Subtitle</h3>
           </div>
 
@@ -1671,7 +1671,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 type="text"
                 value={formData.hero.badge}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, badge: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
@@ -1683,7 +1683,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 type="text"
                 value={formData.hero.title}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, title: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
@@ -1695,7 +1695,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 type="text"
                 value={formData.hero.titleHighlight}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, titleHighlight: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
@@ -1705,7 +1705,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 rows={3}
                 value={formData.hero.subtitle}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, subtitle: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -1757,7 +1757,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                       updated[idx] = { ...updated[idx], value: e.target.value };
                       setFormData({ ...formData, stats: updated });
                     }}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
                   />
                   <input
                     type="text"
@@ -1768,7 +1768,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                       updated[idx] = { ...updated[idx], label: e.target.value };
                       setFormData({ ...formData, stats: updated });
                     }}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                   />
                 </div>
               ))}
@@ -1779,9 +1779,9 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
 
       {/* SECTION 2: PERKS SECTION HEADINGS + PERKS CARDS */}
       {(activeSectionId === "careers-perks" || activeSectionId === "careers-hero-perks") && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">#02</span>
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">#02</span>
             <h3 className="text-xs sm:text-sm font-bold">Perks & Benefits Section — Headings & Perk Cards</h3>
           </div>
 
@@ -1792,7 +1792,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 type="text"
                 value={formData.perksSection.tag}
                 onChange={(e) => setFormData({ ...formData, perksSection: { ...formData.perksSection, tag: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
             <div>
@@ -1801,7 +1801,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 type="text"
                 value={formData.perksSection.title}
                 onChange={(e) => setFormData({ ...formData, perksSection: { ...formData.perksSection, title: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
             <div>
@@ -1810,7 +1810,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 type="text"
                 value={formData.perksSection.titleHighlight}
                 onChange={(e) => setFormData({ ...formData, perksSection: { ...formData.perksSection, titleHighlight: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
             <div>
@@ -1819,7 +1819,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 type="text"
                 value={formData.perksSection.subtitle}
                 onChange={(e) => setFormData({ ...formData, perksSection: { ...formData.perksSection, subtitle: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -1868,7 +1868,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                       updated[idx] = { ...updated[idx], title: e.target.value };
                       setFormData({ ...formData, perksSection: { ...formData.perksSection, perks: updated } });
                     }}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
                   />
                   <textarea
                     rows={2}
@@ -1879,7 +1879,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                       updated[idx] = { ...updated[idx], desc: e.target.value };
                       setFormData({ ...formData, perksSection: { ...formData.perksSection, perks: updated } });
                     }}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                   />
                 </div>
               ))}
@@ -1890,9 +1890,9 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
 
       {/* SECTION 3: OPENINGS SECTION HEADINGS */}
       {activeSectionId === "careers-openings" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">#03</span>
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">#03</span>
             <h3 className="text-xs sm:text-sm font-bold">Open Vacancies Section — Headings & Search Placeholder</h3>
           </div>
 
@@ -1903,7 +1903,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 type="text"
                 value={formData.openingsSection.badge}
                 onChange={(e) => setFormData({ ...formData, openingsSection: { ...formData.openingsSection, badge: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
             <div>
@@ -1912,7 +1912,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 type="text"
                 value={formData.openingsSection.title}
                 onChange={(e) => setFormData({ ...formData, openingsSection: { ...formData.openingsSection, title: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
             <div>
@@ -1921,7 +1921,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 type="text"
                 value={formData.openingsSection.subtitle}
                 onChange={(e) => setFormData({ ...formData, openingsSection: { ...formData.openingsSection, subtitle: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
             <div>
@@ -1930,7 +1930,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                 type="text"
                 value={formData.openingsSection.searchPlaceholder}
                 onChange={(e) => setFormData({ ...formData, openingsSection: { ...formData.openingsSection, searchPlaceholder: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -1939,9 +1939,9 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
 
       {/* SECTION 4: JOB CATEGORIES MANAGER */}
       {activeSectionId === "careers-categories" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded">#04</span>
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded">#04</span>
             <h3 className="text-xs sm:text-sm font-bold">Job Category Manager — Create & Edit Departments</h3>
           </div>
 
@@ -1959,7 +1959,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                   onChange={(e) => setNewCategoryName(e.target.value)}
                   placeholder="e.g. Engineering & AI"
                   onKeyDown={(e) => { if (e.key === "Enter") handleCreateCategory(); }}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                 />
               </div>
               <div>
@@ -1969,7 +1969,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                   value={newCategoryDesc}
                   onChange={(e) => setNewCategoryDesc(e.target.value)}
                   placeholder="Brief description..."
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                 />
               </div>
             </div>
@@ -2006,14 +2006,14 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                         type="text"
                         value={editingCategory.name}
                         onChange={(e) => setEditingCategory({ ...editingCategory, name: e.target.value })}
-                        className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
+                        className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                       />
                       <input
                         type="text"
                         value={editingCategory.description || ""}
                         onChange={(e) => setEditingCategory({ ...editingCategory, description: e.target.value })}
                         placeholder="Description..."
-                        className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
+                        className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                       />
                     </div>
                   ) : (
@@ -2074,11 +2074,11 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
 
       {/* SECTION 5: JOB VACANCIES MANAGER */}
       {(activeSectionId === "careers-vacancies" || activeSectionId === "careers-jobs") && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5">
           {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
                 #05
               </span>
               <div>
@@ -2093,7 +2093,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
             <button
               type="button"
               onClick={openCreateVacancy}
-              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs shadow-md shadow-brand-500/20 transition-all cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>New Vacancy</span>
@@ -2103,7 +2103,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
           {/* Vacancies Tabular Layout */}
           {isLoadingVacancies ? (
             <div className="flex items-center justify-center py-12 gap-2">
-              <Loader2 className="h-5 w-5 animate-spin text-blue-600" />
+              <Loader2 className="h-5 w-5 animate-spin text-brand-600" />
               <span className="text-xs text-slate-400 font-medium">Loading vacancies catalog...</span>
             </div>
           ) : vacancies.length === 0 ? (
@@ -2118,7 +2118,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
               <button
                 type="button"
                 onClick={openCreateVacancy}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-xs cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Publish First Vacancy</span>
@@ -2156,7 +2156,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 bg-white dark:bg-[#131927]">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 bg-white dark:bg-[#0E1426]">
                   {vacancies.map((v) => (
                     <tr
                       key={v.id}
@@ -2240,7 +2240,7 @@ export default function CareersPageEditor({ sectionId, onCloseSection }: Careers
                             title={`Edit ${v.title} in dedicated page`}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                           >
-                            <Edit3 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                            <Edit3 className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
                             <span>Edit</span>
                           </button>
 

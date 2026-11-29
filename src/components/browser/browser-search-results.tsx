@@ -44,7 +44,7 @@ export function BrowserSearchResults({ query, onNavigate }: BrowserSearchResults
   }, [cleanQuery]);
 
   return (
-    <div className="w-full h-full overflow-y-auto bg-slate-50 dark:bg-[#070b16] text-slate-800 dark:text-slate-200 p-4 sm:p-6 lg:p-8 scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-700">
+    <div className="w-full h-full overflow-y-auto bg-slate-50 dark:bg-[#05070F] text-slate-800 dark:text-slate-200 p-4 sm:p-6 lg:p-8 scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-700">
       <div className="max-w-2xl mx-auto space-y-6">
         
         {/* Search Query Header */}
@@ -81,7 +81,7 @@ export function BrowserSearchResults({ query, onNavigate }: BrowserSearchResults
                 <div
                   key={p.id}
                   onClick={() => onNavigate(p.liveUrl)}
-                  className="group flex items-center justify-between p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c1120] hover:border-violet-400 dark:hover:border-violet-500/50 hover:shadow-sm transition-all cursor-pointer"
+                  className="group flex items-center justify-between p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#090D1A] hover:border-violet-400 dark:hover:border-violet-500/50 hover:shadow-sm transition-all cursor-pointer"
                 >
                   <div className="min-w-0 pr-3">
                     <div className="flex items-center gap-2">
@@ -128,7 +128,7 @@ export function BrowserSearchResults({ query, onNavigate }: BrowserSearchResults
                 <div
                   key={pg.path}
                   onClick={() => onNavigate(pg.path)}
-                  className="group p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.06] bg-white/70 dark:bg-[#0c1120]/70 hover:border-violet-400 dark:hover:border-violet-500/40 transition-all cursor-pointer"
+                  className="group p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.06] bg-white/70 dark:bg-[#090D1A]/70 hover:border-violet-400 dark:hover:border-violet-500/40 transition-all cursor-pointer"
                 >
                   <div className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
                     {pg.title}

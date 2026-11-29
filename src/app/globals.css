@@ -3,19 +3,22 @@
 @tailwind utilities;
 
 :root {
-  --background: 252 100% 99%;
+  --background: 228 40% 99%;
   --foreground: 248 42% 12%;
-  --border: 248 30% 90%;
-  --accent-amber: #f58220; /* hsl(36.28deg 99.22% 50%) */
-  --accent-blue: #1b4397; /* hsl(229.05deg 68.16% 39.41%) */
-  --font-display: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --border: 228 22% 90%;
+  --accent-amber: #FF9B00; /* logo amber */
+  --accent-blue: #2239A9; /* logo blue */
+  --night: #05070F;
+  /* Switzer is served by Fontshare (linked in app/layout.tsx); the fallbacks keep metrics close */
+  --font-switzer: "Switzer";
+  --font-body: var(--font-switzer), "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.dark {
-  --background: 222 47% 7%; /* #0B1120 Midnight Navy */
+  --background: 228 48% 5%; /* #070A14 night (logo-blue tinted) */
   --foreground: 210 40% 98%; /* Pure White */
-  --border: 215 28% 17%;
+  --border: 228 25% 15%;
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -47,7 +50,7 @@ html.dark {
 
 @layer base {
   body {
-    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-switzer), "Switzer", ui-sans-serif, system-ui, sans-serif;
     @apply bg-background text-foreground transition-colors duration-300;
   }
 }
@@ -58,8 +61,8 @@ html.dark {
   }
 
   .section-title {
-    @apply font-sans text-fluid-5xl font-bold tracking-tight text-ink dark:text-white leading-[1.2];
-    letter-spacing: -0.02em;
+    @apply font-display text-fluid-5xl font-semibold tracking-tight text-ink dark:text-white leading-[1.1];
+    letter-spacing: -0.03em;
   }
 
   .section-subtitle {
@@ -68,8 +71,8 @@ html.dark {
   }
 
   .hero-title {
-    @apply font-sans text-fluid-6xl font-bold tracking-tight text-white leading-[1.1] break-words;
-    letter-spacing: -0.02em;
+    @apply font-display text-fluid-6xl font-semibold tracking-tight text-white leading-[1.05] break-words;
+    letter-spacing: -0.035em;
   }
 
   .hero-subtitle {
@@ -78,7 +81,7 @@ html.dark {
   }
 
   .card-title {
-    @apply font-sans text-fluid-xl font-semibold leading-[1.3] text-ink dark:text-white;
+    @apply font-display text-fluid-xl font-semibold leading-[1.25] tracking-tight text-ink dark:text-white;
   }
 
   .card-body {
@@ -100,11 +103,124 @@ html.dark {
   .text-caption {
     @apply text-fluid-2xs;
   }
+
+  /* ═══ Design-system primitives (logo palette) ═══════════════════════════ */
+
+  /* Tiny uppercase section label: "VALUE WE PROVIDE" */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.18em];
+  }
+
+  /* Corner-bracket label: ⌜ WELCOME TO CLICKPOINT ⌟ */
+  .bracket-label {
+    @apply relative inline-flex items-center px-4 py-2 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.2em];
+  }
+  .bracket-label::before,
+  .bracket-label::after {
+    content: "";
+    @apply pointer-events-none absolute h-2.5 w-2.5 border-current opacity-70;
+  }
+  .bracket-label::before {
+    @apply left-0 top-0 border-l border-t;
+  }
+  .bracket-label::after {
+    @apply bottom-0 right-0 border-b border-r;
+  }
+
+  /* Oversized display type used by the hero and section closers */
+  .display-xl {
+    @apply font-display font-semibold uppercase leading-[0.86] tracking-[-0.045em];
+    font-size: clamp(3.25rem, 11.5vw, 11rem);
+  }
+  .display-lg {
+    @apply font-display font-semibold leading-[0.95] tracking-[-0.04em];
+    font-size: clamp(2.5rem, 7vw, 6.5rem);
+  }
+  .display-md {
+    @apply font-display font-medium leading-[1.08] tracking-[-0.03em];
+    font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+  }
+
+  /* Pill button with circular arrow chip */
+  .btn-pill {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-3 whitespace-nowrap rounded-full py-1.5 pl-6 pr-1.5 text-[15px] font-medium transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent-500;
+  }
+  .btn-pill .btn-pill-icon {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform duration-300;
+  }
+  .btn-pill:hover .btn-pill-icon {
+    @apply rotate-45;
+  }
+  .btn-pill-light {
+    @apply bg-white text-night hover:bg-accent-500;
+  }
+  .btn-pill-light .btn-pill-icon {
+    @apply bg-night text-white;
+  }
+  .btn-pill-brand {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-pill-brand .btn-pill-icon {
+    @apply bg-white text-brand-700;
+  }
+  .btn-pill-accent {
+    @apply bg-accent-500 text-night hover:bg-accent-400;
+  }
+  .btn-pill-accent .btn-pill-icon {
+    @apply bg-night text-accent-400;
+  }
+  .btn-pill-ghost {
+    @apply border border-white/25 pr-6 text-white hover:border-white/60 hover:bg-white/5;
+  }
+  .btn-pill-ghost-dark {
+    @apply border border-ink/20 pr-6 text-ink hover:border-ink/50 hover:bg-ink/[0.03] dark:border-white/25 dark:text-white dark:hover:border-white/60;
+  }
+
+  /* Thin progress rail with counter: ───────── [1/8] */
+  .progress-rail {
+    @apply relative h-px w-full bg-white/15;
+  }
+  .progress-rail > span {
+    @apply absolute inset-y-0 left-0 bg-white;
+  }
+
+  /* Grain overlay for cinematic dark sections */
+  .grain::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 }
 
+/* Font is inherited from <body> (Tailwind preflight makes form controls inherit too), so
+   headings and .font-display children pick up the display face without per-element overrides. */
 * {
   scroll-behavior: smooth;
-  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-switzer), "Switzer", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Cinematic sections never inherit the global dark-mode overrides */
+.surface-night {
+  background-color: #05070F;
+  color: #ffffff;
+}
+
+/* Reduced motion: every intro/ambient animation renders in its final, readable state */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-spin-slower,
+  .animate-rise,
+  .animate-fade-up,
+  .animate-mark-in,
+  .animate-float,
+  .animate-scroll-cue {
+    animation: none !important;
+  }
 }
 
 body {
@@ -113,8 +229,8 @@ body {
 }
 
 ::selection {
-  background-color: #f58220;
-  color: white;
+  background-color: #FF9B00;
+  color: #05070F;
 }
 
 /* horizontal timeline scrollbar */
@@ -122,11 +238,11 @@ body {
   height: 6px;
 }
 .timeline-scroll::-webkit-scrollbar-track {
-  background: #eae7fb;
+  background: #DDE4FA;
   border-radius: 999px;
 }
 .timeline-scroll::-webkit-scrollbar-thumb {
-  background: #a093f7;
+  background: #92A6EC;
   border-radius: 999px;
 }
 
@@ -137,22 +253,22 @@ body {
 html.dark,
 html.dark body,
 html.dark main {
-  background-color: #0b1120 !important;
+  background-color: #070A14 !important;
   color: #ffffff;
 }
 
 /* Background overrides for cards and panels in dark mode (DO NOT force color on container children) */
-html.dark [class*="bg-white"]:not([class*="bg-white/"]):not(button) {
-  background-color: #131c31 !important;
+html.dark [class*="bg-white"]:not([class*="bg-white/"]):not(button):not(.surface-night *) {
+  background-color: #0E1426 !important;
 }
 
-html.dark .bg-white {
-  background-color: #131c31 !important;
+html.dark .bg-white:not(.surface-night *) {
+  background-color: #0E1426 !important;
 }
 
 html.dark [class*="bg-cloud-100"],
 html.dark .bg-cloud-100 {
-  background-color: #0f172a !important;
+  background-color: #0B1020 !important;
 }
 
 /* Midnight Dark Blue for Pill Badges & Secondary Containers */
@@ -161,7 +277,7 @@ html.dark .bg-violet-50:not(button):not(a),
 html.dark .bg-slate-900\/80,
 html.dark .bg-slate-900\/70,
 html.dark .bg-slate-900\/60 {
-  background-color: #1a2642 !important;
+  background-color: #141B33 !important;
 }
 
 html.dark [class*="bg-violet-100"]:not(button):not(a),
@@ -174,7 +290,7 @@ html.dark .hover\:bg-violet-50:hover,
 html.dark .hover\:bg-violet-100:hover,
 html.dark .hover\:bg-cloud-100:hover,
 html.dark .NavigationMenuContent a:hover {
-  background-color: #253557 !important;
+  background-color: #1C2542 !important;
 }
 
 /* Border overrides for dark mode - protect any un-themed violet borders from appearing bright in dark mode */
@@ -189,70 +305,70 @@ html.dark [class*="border-violet-300"]:not([class*="dark:border-"]):not([class*=
    ------------------------------------------------------------- */
 
 /* Dark Mode Base Typography */
-html.dark .text-ink:not([class*="dark:text-"]):not([class*="text-[#"]):not([class*="text-violet"]):not([class*="text-amber"]):not([class*="text-ember"]),
-html.dark [class*="text-ink"]:not([class*="dark:text-"]):not([class*="text-[#"]):not([class*="text-violet"]):not([class*="text-amber"]):not([class*="text-ember"]) {
+html.dark .text-ink:not([class*="dark:text-"]):not([class*="text-[#"]):not([class*="text-violet"]):not([class*="text-amber"]):not([class*="text-ember"]):not(.surface-night *),
+html.dark [class*="text-ink"]:not([class*="dark:text-"]):not([class*="text-[#"]):not([class*="text-violet"]):not([class*="text-amber"]):not([class*="text-ember"]):not(.surface-night *) {
   color: #ffffff;
 }
 
 /* Base Headings color in dark mode */
-html.dark h1:not([class*="text-[#"]):not([class*="dark:text-"]),
-html.dark h2:not([class*="text-[#"]):not([class*="dark:text-"]),
-html.dark h3:not([class*="text-[#"]):not([class*="dark:text-"]),
-html.dark h4:not([class*="text-[#"]):not([class*="dark:text-"]),
-html.dark h5:not([class*="text-[#"]):not([class*="dark:text-"]),
-html.dark h6:not([class*="text-[#"]):not([class*="dark:text-"]) {
+html.dark h1:not([class*="text-[#"]):not([class*="dark:text-"]):not(.surface-night *),
+html.dark h2:not([class*="text-[#"]):not([class*="dark:text-"]):not(.surface-night *),
+html.dark h3:not([class*="text-[#"]):not([class*="dark:text-"]):not(.surface-night *),
+html.dark h4:not([class*="text-[#"]):not([class*="dark:text-"]):not(.surface-night *),
+html.dark h5:not([class*="text-[#"]):not([class*="dark:text-"]):not(.surface-night *),
+html.dark h6:not([class*="text-[#"]):not([class*="dark:text-"]):not(.surface-night *) {
   color: #ffffff;
 }
 
 /* Base Paragraphs & Subtext in dark mode */
-html.dark p:not([class*="text-[#"]):not([class*="dark:text-"]):not([class*="text-amber"]):not([class*="text-violet"]):not([class*="text-emerald"]):not([class*="text-ember"]) {
+html.dark p:not([class*="text-[#"]):not([class*="dark:text-"]):not([class*="text-amber"]):not([class*="text-violet"]):not([class*="text-emerald"]):not([class*="text-ember"]):not(.surface-night *) {
   color: #cbd5e1;
 }
 
 /* -------------------------------------------------------------
-   GOLDEN ORANGE (#f58220) ACCENT & BRAND COLOR OVERRIDES
+   GOLDEN ORANGE (#FF9B00) ACCENT & BRAND COLOR OVERRIDES
    ------------------------------------------------------------- */
 
-/* Light mode explicit #f58220 text */
-html:not(.dark) [class*="text-[#f58220]"]:not([class*="text-violet"]):not([class*="text-[#1b4397]"]),
-html:not(.dark) [class*="text-[#F58220]"]:not([class*="text-violet"]):not([class*="text-[#1b4397]"]),
-html:not(.dark) .text-\[\#f58220\] {
-  color: #f58220 !important;
+/* Light mode explicit #FF9B00 text */
+html:not(.dark) [class*="text-[#FF9B00]"]:not([class*="text-violet"]):not([class*="text-[#2239A9]"]),
+html:not(.dark) [class*="text-[#FF9B00]"]:not([class*="text-violet"]):not([class*="text-[#2239A9]"]),
+html:not(.dark) .text-\[\#FF9B00\] {
+  color: #B86A00 !important; /* darker logo amber: 4.1:1 on white (headings/highlights) */
 }
 
-/* Dark mode explicit #f58220 text & dark:text-[#f58220] targets */
-html.dark [class*="text-[#f58220]"],
-html.dark [class*="text-[#F58220]"],
-html.dark [class*="dark:text-[#f58220]"],
-html.dark [class*="dark:text-[#F58220]"],
-html.dark .text-\[\#f58220\],
-html.dark .dark\:text-\[\#f58220\],
+/* Dark mode explicit #FF9B00 text & dark:text-[#FF9B00] targets */
+html.dark [class*="text-[#FF9B00]"],
+html.dark [class*="text-[#FF9B00]"],
+html.dark [class*="dark:text-[#FF9B00]"],
+html.dark [class*="dark:text-[#FF9B00]"],
+html.dark .text-\[\#FF9B00\],
+html.dark .dark\:text-\[\#FF9B00\],
 html.dark .text-ember-500,
 html.dark .dark\:text-ember-500,
 html.dark .text-amber-500,
 html.dark .text-amber-400,
 html.dark .dark\:text-amber-400,
 html.dark .dark\:text-amber-500 {
-  color: #f58220 !important;
+  color: #FF9B00 !important;
 }
 
-/* Royal Blue #1b4397 in light mode vs dark mode */
-html:not(.dark) [class*="text-[#1b4397]"]:not([class*="dark:text-"]) {
-  color: #1b4397 !important;
+/* Royal Blue #2239A9 in light mode vs dark mode */
+html:not(.dark) [class*="text-[#2239A9]"]:not([class*="dark:text-"]) {
+  color: #2239A9 !important;
 }
 
-html.dark [class*="text-[#1b4397]"]:not([class*="dark:text-"]),
-html.dark [class*="text-[#1B4397]"]:not([class*="dark:text-"]),
-html.dark [class*="dark:text-[#1b4397]"],
-html.dark [class*="dark:text-[#1B4397]"] {
+html.dark [class*="text-[#2239A9]"]:not([class*="dark:text-"]),
+html.dark [class*="text-[#2239A9]"]:not([class*="dark:text-"]),
+html.dark [class*="dark:text-[#2239A9]"],
+html.dark [class*="dark:text-[#2239A9]"] {
   color: #60a5fa !important;
 }
 
 /* Icon & Button Color Preservation in Dark Mode (No Yellow - Crisp White & Sky Blue Accents) */
 html.dark [class*="text-amber-400"] { color: #ffffff !important; }
 html.dark [class*="dark:text-amber-400"] { color: #ffffff !important; }
-html.dark [class*="dark:text-violet-300"] { color: #c4bafb !important; }
-html.dark [class*="dark:text-violet-400"] { color: #a093f7 !important; }
+html.dark [class*="dark:text-violet-300"] { color: #BCC9F4 !important; }
+html.dark [class*="dark:text-violet-400"] { color: #92A6EC !important; }
 html.dark [class*="dark:text-white"] { color: #ffffff !important; }
 
 /* Navigation Dropdowns & Mega Menus in Dark Mode */
@@ -263,22 +379,22 @@ html.dark nav [role="menu"],
 html.dark ul.w-\[660px\],
 html.dark ul.w-\[420px\],
 html.dark ul.w-\[320px\] {
-  background-color: #131c31 !important;
+  background-color: #0E1426 !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6) !important;
 }
 
 /* Inputs, Selects, and Textareas */
-html.dark input,
-html.dark select,
-html.dark textarea {
-  background-color: #0f172a !important;
+html.dark input:not(.surface-night *),
+html.dark select:not(.surface-night *),
+html.dark textarea:not(.surface-night *) {
+  background-color: #0B1020 !important;
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
 }
 
 html.dark option {
-  background-color: #131c31 !important;
+  background-color: #0E1426 !important;
   color: #ffffff !important;
 }
 
@@ -289,7 +405,7 @@ html.dark textarea::placeholder {
 
 /* Modals & Scrolled Header in Dark Mode */
 html.dark .fixed .bg-white {
-  background-color: #131c31 !important;
+  background-color: #0E1426 !important;
   border-color: rgba(255, 255, 255, 0.15) !important;
 }
 
@@ -299,14 +415,14 @@ html.dark header {
 }
 
 html.dark header.bg-white\/90 {
-  background-color: rgba(11, 17, 32, 0.95) !important;
+  background-color: rgba(5, 7, 15, 0.9) !important;
 }
 
 /* -------------------------------------------------------------
    NEWSPAPER & EDITORIAL ARTICLE PROSE STYLES
    ------------------------------------------------------------- */
 .font-editorial {
-  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-switzer), "Switzer", ui-sans-serif, system-ui, sans-serif;
 }
 
 .prose figure,
@@ -506,7 +622,7 @@ html.dark .ProseMirror figcaption {
   font-size: 1.15rem;
   line-height: 1.6;
   border-left-width: 4px;
-  border-left-color: #f58220;
+  border-left-color: #FF9B00;
   background-color: rgba(245, 130, 32, 0.06);
   padding: 1rem 1.25rem;
   margin-top: 2rem;
@@ -529,7 +645,7 @@ html.dark .prose .editorial-callout {
 
 .prose h1,
 .ProseMirror h1 {
-  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  font-family: var(--font-switzer), "Switzer", ui-sans-serif, system-ui, sans-serif !important;
   font-size: 2.25rem !important; /* 36px */
   line-height: 1.25 !important;
   font-weight: 700 !important;
@@ -540,7 +656,7 @@ html.dark .prose .editorial-callout {
 
 .prose h2,
 .ProseMirror h2 {
-  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  font-family: var(--font-switzer), "Switzer", ui-sans-serif, system-ui, sans-serif !important;
   font-size: 1.75rem !important; /* 28px */
   line-height: 1.3 !important;
   font-weight: 700 !important;
@@ -551,7 +667,7 @@ html.dark .prose .editorial-callout {
 
 .prose h3,
 .ProseMirror h3 {
-  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  font-family: var(--font-switzer), "Switzer", ui-sans-serif, system-ui, sans-serif !important;
   font-size: 1.35rem !important; /* 21.6px */
   line-height: 1.4 !important;
   font-weight: 600 !important;
@@ -562,7 +678,7 @@ html.dark .prose .editorial-callout {
 
 /* Callout Info & Note Alert Boxes */
 .prose .callout-info {
-  background-color: rgba(99, 102, 241, 0.1);
+  background-color: rgba(34, 57, 169, 0.1);
   border-left: 4px solid #6366f1;
   padding: 1rem 1.25rem;
   border-radius: 0.75rem;
@@ -572,7 +688,7 @@ html.dark .prose .editorial-callout {
 
 .prose .callout-warning {
   background-color: rgba(245, 130, 32, 0.1);
-  border-left: 4px solid #f58220;
+  border-left: 4px solid #FF9B00;
   padding: 1rem 1.25rem;
   border-radius: 0.75rem;
   margin: 1.5rem 0;
@@ -615,7 +731,7 @@ html.dark .prose .editorial-callout {
     calc(var(--e1) * 5) calc(var(--e1) * 5) 0px #334155,
     calc(var(--e1) * 6) calc(var(--e1) * 6) 0px #1e293b,
     /* Ambient floor & cast shadows (blend toward a centred, straight-down shadow) */
-    calc(var(--e1) * 12) calc(22px + var(--e1) * 2) 35px -10px rgba(99, 102, 241, 0.18),
+    calc(var(--e1) * 12) calc(22px + var(--e1) * 2) 35px -10px rgba(34, 57, 169, 0.18),
     calc(var(--e1) * 18) calc(22px + var(--e1) * 10) 45px -12px rgba(15, 23, 42, 0.15);
 }
 
@@ -627,11 +743,11 @@ html.dark .tablet-3d-tilted {
     var(--e1) var(--e1) 0px #475569,
     calc(var(--e1) * 2) calc(var(--e1) * 2) 0px #334155,
     calc(var(--e1) * 3) calc(var(--e1) * 3) 0px #1e293b,
-    calc(var(--e1) * 4) calc(var(--e1) * 4) 0px #0f172a,
+    calc(var(--e1) * 4) calc(var(--e1) * 4) 0px #0B1020,
     calc(var(--e1) * 5) calc(var(--e1) * 5) 0px #020617,
     calc(var(--e1) * 6) calc(var(--e1) * 6) 0px #020617,
     /* Deep ambient shadow and purple radiance */
-    calc(var(--e1) * 16) calc(24px + var(--e1) * 4) 45px -10px rgba(124, 58, 237, 0.38),
+    calc(var(--e1) * 16) calc(24px + var(--e1) * 4) 45px -10px rgba(34, 57, 169, 0.38),
     calc(var(--e1) * 22) calc(28px + var(--e1) * 10) 60px -15px rgba(0, 0, 0, 0.85);
 }
 
@@ -640,7 +756,7 @@ html.dark .tablet-3d-tilted {
     inset 1px 1px 1.5px rgba(255, 255, 255, 0.95),
     inset -1px -1px 1px rgba(0, 0, 0, 0.08),
     0px 22px 45px -12px rgba(15, 23, 42, 0.18),
-    0px 12px 25px -8px rgba(99, 102, 241, 0.14);
+    0px 12px 25px -8px rgba(34, 57, 169, 0.14);
 }
 
 html.dark .tablet-3d-straight {
@@ -648,7 +764,7 @@ html.dark .tablet-3d-straight {
     inset 1px 1px 1.5px rgba(255, 255, 255, 0.25),
     inset -1px -1px 1px rgba(0, 0, 0, 0.6),
     0px 28px 60px -15px rgba(0, 0, 0, 0.9),
-    0px 16px 35px -10px rgba(124, 58, 237, 0.35);
+    0px 16px 35px -10px rgba(34, 57, 169, 0.35);
 }
 
 /* Hero Initial 3D Tablet State (Rendered in CSS on First Paint before JS hydration) */
@@ -658,4 +774,527 @@ html.dark .tablet-3d-straight {
   transform: translate3d(105px, 0px, 0px) rotate(2.5deg) rotateY(-16deg) rotateX(12deg) scale(0.68);
   transform-origin: 50% 50%;
   will-change: transform;
+}
+/* ════════════════════════════════════════════════════════════
+   HERO — assembling Clickpoint mark (C + ring + arrow layers)
+   ════════════════════════════════════════════════════════════ */
+.mark-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+.mark-layer-c {
+  animation: mark-c-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+.mark-layer-ring {
+  transform-origin: 72% 50%;
+  animation: mark-ring-in 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+.mark-layer-arrow {
+  transform-origin: 70% 50%;
+  animation:
+    mark-arrow-in 1s cubic-bezier(0.34, 1.56, 0.64, 1) 1.25s both,
+    mark-arrow-nudge 3.6s ease-in-out 2.6s infinite;
+}
+@keyframes mark-c-in {
+  0% { opacity: 0; transform: translateX(-28%) rotate(-25deg); }
+  100% { opacity: 1; transform: translateX(0) rotate(0); }
+}
+@keyframes mark-ring-in {
+  0% { opacity: 0; transform: translateX(26%) rotate(-140deg) scale(0.7); }
+  100% { opacity: 1; transform: translateX(0) rotate(0) scale(1); }
+}
+@keyframes mark-arrow-in {
+  0% { opacity: 0; transform: translate(-80%, 70%) scale(0.2) rotate(-30deg); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0); }
+}
+@keyframes mark-arrow-nudge {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(1.6%, -2.4%); }
+}
+
+/* "Click" ripple that pulses out of the ring once the mark has snapped together */
+.mark-ripple {
+  position: absolute;
+  left: 72%;
+  top: 50%;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 155, 0, 0.55);
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  animation: mark-ripple 3.6s cubic-bezier(0.16, 1, 0.3, 1) 1.9s infinite;
+  pointer-events: none;
+}
+.mark-ripple:nth-child(2) {
+  border-color: rgba(146, 166, 236, 0.45);
+  animation-delay: 2.5s;
+}
+@keyframes mark-ripple {
+  0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.6); }
+  70%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.6); }
+}
+
+/* Rotating light sweep behind the mark */
+.mark-halo {
+  background: conic-gradient(from 0deg, rgba(34, 57, 169, 0) 0deg, rgba(34, 57, 169, 0.55) 90deg, rgba(255, 155, 0, 0.35) 160deg, rgba(34, 57, 169, 0) 240deg, rgba(34, 57, 169, 0) 360deg);
+  filter: blur(40px);
+  animation: spin 14s linear infinite;
+}
+
+/* Glass chips riding the orbit */
+.orbit-chip {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Twinkling dust */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: white;
+  animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.8; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   WELCOME INTRO — bracketed greeting, once per session
+   ════════════════════════════════════════════════════════════ */
+.welcome-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #05070F;
+  animation: welcome-lift 0.9s cubic-bezier(0.76, 0, 0.24, 1) 2.15s both;
+}
+.welcome-intro::after {
+  /* trailing logo-blue sheet for a two-tone wipe */
+  content: "";
+  position: absolute;
+  inset: auto 0 -100% 0;
+  height: 100%;
+  background: #2239A9;
+}
+.welcome-frame {
+  position: relative;
+  padding: 14px 26px;
+  animation: welcome-frame 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.welcome-frame .corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(255, 255, 255, 0.85);
+  border-style: solid;
+  border-width: 0;
+}
+.welcome-frame .tl { left: 0; top: 0; border-left-width: 1px; border-top-width: 1px; }
+.welcome-frame .tr { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }
+.welcome-frame .bl { left: 0; bottom: 0; border-left-width: 1px; border-bottom-width: 1px; }
+.welcome-frame .br { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
+.welcome-letter {
+  display: inline-block;
+  opacity: 0;
+  animation:
+    welcome-letter-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both,
+    welcome-letter-out 0.35s ease-in 1.85s forwards;
+}
+.welcome-bar {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: -18px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.welcome-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #FF9B00;
+  transform-origin: left;
+  animation: welcome-bar 1.7s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
+@keyframes welcome-frame {
+  0% { clip-path: inset(50% 50% 50% 50%); opacity: 0; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+@keyframes welcome-letter-in {
+  0% { opacity: 0; transform: translateY(60%); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes welcome-letter-out {
+  to { opacity: 0; transform: translateY(-40%); }
+}
+@keyframes welcome-bar {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+@keyframes welcome-lift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-200%); visibility: hidden; }
+}
+
+/* Already greeted this session, or reduced motion: never show it */
+html.intro-seen .welcome-intro {
+  display: none;
+}
+
+/* While the greeting plays, the hero's own entrance waits so it starts as the curtain lifts */
+html[data-intro="playing"] .hero-anim,
+html[data-intro="playing"] .hero-anim * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-intro {
+    display: none;
+  }
+  .mark-layer,
+  .mark-ripple,
+  .mark-halo,
+  .orbit-chip,
+  .star {
+    animation: none !important;
+  }
+  .mark-ripple {
+    display: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   HERO — "CLICK" + "POINT" brand-word animation
+   cursor flies in → clicks CLICK (press + ripple) → amber point pops after POINT
+   ════════════════════════════════════════════════════════════ */
+.hero-cursor {
+  position: absolute;
+  width: clamp(26px, 2.6vw, 44px);
+  height: auto;
+  margin: -6% 0 0 -2%;
+  transform-origin: 18% 12%;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+  animation: hero-cursor 2.8s cubic-bezier(0.16, 1, 0.3, 1) 1.15s both;
+}
+@keyframes hero-cursor {
+  0% { opacity: 0; transform: translate(260%, 220%) rotate(14deg); }
+  12% { opacity: 1; }
+  38% { transform: translate(0, 0) rotate(0); }
+  46% { transform: translate(0, 0) scale(1); }
+  51% { transform: translate(0, 0) scale(0.78); }
+  58% { transform: translate(0, 0) scale(1); }
+  78% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(70%, -60%) rotate(-6deg); }
+}
+.cursor-ripple {
+  position: absolute;
+  width: 0.9em;
+  height: 0.9em;
+  margin: -0.45em 0 0 -0.45em;
+  border-radius: 9999px;
+  border: 2px solid #FF9B00;
+  opacity: 0;
+  pointer-events: none;
+  animation: cursor-ripple 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2.55s both;
+}
+@keyframes cursor-ripple {
+  0% { opacity: 0.95; transform: scale(0.15); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+.click-word {
+  transform-origin: 50% 70%;
+  animation: click-press 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 2.5s both;
+}
+@keyframes click-press {
+  0%, 100% { transform: scale(1); color: inherit; }
+  35% { transform: scale(0.94); color: #92A6EC; }
+}
+.point-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.06em;
+  border-radius: 9999px;
+  background: #FF9B00;
+  vertical-align: baseline;
+  transform: scale(0);
+  animation: point-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 2.95s both;
+}
+.point-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid #FF9B00;
+  animation: point-ping 2.4s cubic-bezier(0, 0, 0.2, 1) 3.6s infinite;
+}
+@keyframes point-pop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+@keyframes point-ping {
+  0% { opacity: 0.8; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(3.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cursor,
+  .cursor-ripple {
+    display: none;
+  }
+  .click-word,
+  .point-dot,
+  .point-dot::after {
+    animation: none !important;
+    transform: none;
+  }
+}
+
+/* Services: soft logo-blue spotlight that follows the pointer inside each card */
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgba(63, 93, 208, 0.22), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.service-card:hover::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   SITE-WIDE EDITORIAL LAYER — applies to every page without per-file edits
+   ════════════════════════════════════════════════════════════ */
+
+/* 1 · Header pill badges ("◆ FULL-SPECTRUM ENGINEERING PODS") become eyebrows.
+   Scoped with :has() to badges that sit directly before a page/section heading, so card tags,
+   FAQ category chips and filters keep their pill styling. */
+:is(div, span, p)[class*="bg-violet-50"][class*="uppercase"]:is(:has(+ h1), :has(+ h2)),
+:is(div, span):has(+ h1, + h2) > :is(div, span, p)[class*="bg-violet-50"][class*="uppercase"],
+.section-badge[class*="bg-violet-50"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  gap: 0.6rem !important;
+  color: hsl(var(--foreground) / 0.6) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.18em !important;
+}
+:is(div, span, p)[class*="bg-violet-50"][class*="uppercase"]:is(:has(+ h1), :has(+ h2)) > svg,
+:is(div, span):has(+ h1, + h2) > :is(div, span, p)[class*="bg-violet-50"][class*="uppercase"] > svg,
+.section-badge[class*="bg-violet-50"] > svg {
+  display: none !important;
+}
+:is(div, span, p)[class*="bg-violet-50"][class*="uppercase"]:is(:has(+ h1), :has(+ h2))::before,
+:is(div, span):has(+ h1, + h2) > :is(div, span, p)[class*="bg-violet-50"][class*="uppercase"]::before,
+.section-badge[class*="bg-violet-50"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  background: #FF9B00;
+}
+
+/* 2 · Editorial headings: Switzer at medium/semibold with tight tracking (no heavy "AI" bold) */
+h1:is(.font-bold, .font-extrabold, .font-black) {
+  font-weight: 600 !important;
+  letter-spacing: -0.035em;
+}
+h2:is(.font-bold, .font-extrabold, .font-black) {
+  font-weight: 500 !important;
+  letter-spacing: -0.03em;
+}
+h3:is(.font-extrabold, .font-black) {
+  font-weight: 600 !important;
+}
+
+/* 3 · Tiny "tag" labels above section titles read as eyebrows too */
+p[class*="uppercase"][class*="tracking-widest"]:has(+ h2) {
+  font-weight: 500 !important;
+  letter-spacing: 0.18em !important;
+}
+
+/* Navbar links: uppercase, tracked, with an underline that draws in (amber when its menu is open) */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.nav-link-active::after {
+  background: #FF9B00;
+}
+
+/* Footer wordmark — outlined letters; a fixed-attachment radial gradient acts as a flashlight
+   (coordinates are viewport px set from the pointer), and each letter lifts on hover */
+.wm-letter {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  background-image: radial-gradient(
+    circle at var(--mx, -999px) var(--my, -999px),
+    rgba(255, 155, 0, 0.95) 0,
+    rgba(255, 155, 0, 0.7) 70px,
+    rgba(34, 57, 169, 0.65) 170px,
+    transparent 280px
+  );
+  background-attachment: fixed;
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* lift with `top`, not transform: Chrome drops fixed-attachment backgrounds on transformed
+     elements, which would blank the flashlight fill on the hovered letter */
+  position: relative;
+  top: 0;
+  transition:
+    top 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    -webkit-text-stroke-color 0.4s ease;
+}
+.wordmark:hover .wm-letter {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.24);
+}
+.wm-letter:hover {
+  top: -0.09em;
+  -webkit-text-stroke-color: #FF9B00;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-letter {
+    transition: none;
+  }
+  .wm-letter:hover {
+    top: 0;
+  }
+}
+
+/* Capability ribbon */
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Pointer layer (InteractionLayer) */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 9999px;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #FF9B00;
+  z-index: 9999;
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(146, 166, 236, 0.7);
+  mix-blend-mode: difference;
+  transition:
+    opacity 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    width 0.3s ease,
+    height 0.3s ease,
+    scale 0.2s ease;
+}
+.cursor-ring[data-hover="true"] {
+  border-color: #FF9B00;
+  background-color: rgba(255, 155, 0, 0.12);
+}
+.cursor-ring.is-pressed {
+  scale: 0.75;
+}
+
+/* ════════════════════════════════════════════════════════════
+   ADMIN (CMS) — scoped refinements under .admin-ui
+   ════════════════════════════════════════════════════════════ */
+.admin-ui :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), select, textarea) {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.admin-ui :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), select, textarea):focus-visible {
+  outline: none;
+  border-color: #2239A9 !important;
+  box-shadow: 0 0 0 4px rgba(34, 57, 169, 0.14) !important;
+}
+html.dark .admin-ui :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), select, textarea):focus-visible {
+  border-color: #6680E0 !important;
+  box-shadow: 0 0 0 4px rgba(102, 128, 224, 0.18) !important;
+}
+.admin-ui :is(input[type="checkbox"], input[type="radio"], input[type="range"]) {
+  accent-color: #2239A9;
+}
+html.dark .admin-ui :is(input[type="checkbox"], input[type="radio"], input[type="range"]) {
+  accent-color: #FF9B00;
+}
+.admin-ui ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.admin-ui ::-webkit-scrollbar-thumb {
+  background: rgba(5, 7, 15, 0.15);
+  border-radius: 9999px;
+}
+html.dark .admin-ui ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+}
+.admin-ui ::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* Tiny uppercase field labels read as quiet eyebrows rather than shouting bold caps */
+.admin-ui label[class*="uppercase"][class*="font-bold"],
+.admin-ui span[class*="uppercase"][class*="tracking-wider"][class*="font-bold"] {
+  font-weight: 600;
+  letter-spacing: 0.1em;
 }

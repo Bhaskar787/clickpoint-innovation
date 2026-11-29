@@ -163,12 +163,12 @@ export function HeroTabletMockup({ imageUrl, className }: HeroTabletMockupProps)
               <div className="flex-1 flex flex-col justify-between p-3 sm:p-4 bg-slate-50/50 dark:bg-transparent">
                 {/* Top Bar */}
                 <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-white/[0.06]">
-                  <div className="flex items-center gap-2 bg-white dark:bg-[#11172e] px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/[0.08] text-[10px] text-slate-400 w-36">
+                  <div className="flex items-center gap-2 bg-white dark:bg-[#10162B] px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/[0.08] text-[10px] text-slate-400 w-36">
                     <Search className="h-2.5 w-2.5 text-slate-400" />
                     <span className="truncate">Search stats...</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="h-6 w-6 rounded-md bg-white dark:bg-[#11172e] border border-slate-200 dark:border-white/[0.08] flex items-center justify-center text-slate-500 dark:text-slate-400 relative">
+                    <div className="h-6 w-6 rounded-md bg-white dark:bg-[#10162B] border border-slate-200 dark:border-white/[0.08] flex items-center justify-center text-slate-500 dark:text-slate-400 relative">
                       <Bell className="h-3 w-3" />
                       <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-violet-600" />
                     </div>
@@ -180,21 +180,21 @@ export function HeroTabletMockup({ imageUrl, className }: HeroTabletMockupProps)
 
                 {/* Metric Cards Row */}
                 <div className="grid grid-cols-3 gap-2 mt-2">
-                  <div className="p-2 rounded-md bg-white dark:bg-[#11172e]/80 border border-slate-200 dark:border-white/[0.06] shadow-2xs">
+                  <div className="p-2 rounded-md bg-white dark:bg-[#10162B]/80 border border-slate-200 dark:border-white/[0.06] shadow-2xs">
                     <span className="text-[9px] text-slate-500 dark:text-slate-400 block">Projects</span>
                     <div className="flex items-baseline gap-1 mt-0.5">
                       <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">124</span>
                       <span className="text-[8px] font-semibold text-emerald-600 dark:text-emerald-400 font-mono">+12%</span>
                     </div>
                   </div>
-                  <div className="p-2 rounded-md bg-white dark:bg-[#11172e]/80 border border-slate-200 dark:border-white/[0.06] shadow-2xs">
+                  <div className="p-2 rounded-md bg-white dark:bg-[#10162B]/80 border border-slate-200 dark:border-white/[0.06] shadow-2xs">
                     <span className="text-[9px] text-slate-500 dark:text-slate-400 block">Clients</span>
                     <div className="flex items-baseline gap-1 mt-0.5">
                       <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">98</span>
                       <span className="text-[8px] font-semibold text-emerald-600 dark:text-emerald-400 font-mono">+8%</span>
                     </div>
                   </div>
-                  <div className="p-2 rounded-md bg-white dark:bg-[#11172e]/80 border border-slate-200 dark:border-white/[0.06] shadow-2xs">
+                  <div className="p-2 rounded-md bg-white dark:bg-[#10162B]/80 border border-slate-200 dark:border-white/[0.06] shadow-2xs">
                     <span className="text-[9px] text-slate-500 dark:text-slate-400 block">Growth</span>
                     <div className="flex items-baseline gap-1 mt-0.5">
                       <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">+34.2%</span>
@@ -204,7 +204,7 @@ export function HeroTabletMockup({ imageUrl, className }: HeroTabletMockupProps)
                 </div>
 
                 {/* Interactive Wave Chart */}
-                <div className="relative mt-2 p-2 rounded-md bg-white dark:bg-[#11172e]/60 border border-slate-200 dark:border-white/[0.06] flex-1 flex flex-col justify-end shadow-2xs">
+                <div className="relative mt-2 p-2 rounded-md bg-white dark:bg-[#10162B]/60 border border-slate-200 dark:border-white/[0.06] flex-1 flex flex-col justify-end shadow-2xs">
                   <div className="absolute top-2 right-4 px-2 py-0.5 rounded-sm bg-violet-600 text-white font-bold text-[9px] shadow-xs flex items-center gap-1 z-10 animate-bounce duration-1000">
                     <span>+24.8%</span>
                   </div>
@@ -213,8 +213,8 @@ export function HeroTabletMockup({ imageUrl, className }: HeroTabletMockupProps)
                     <svg viewBox="0 0 300 100" preserveAspectRatio="none" className="w-full h-full overflow-visible">
                       <defs>
                         <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.35" />
-                          <stop offset="100%" stopColor="#7c3aed" stopOpacity="0.0" />
+                          <stop offset="0%" stopColor="#2239A9" stopOpacity="0.35" />
+                          <stop offset="100%" stopColor="#2239A9" stopOpacity="0.0" />
                         </linearGradient>
                       </defs>
                       <path
@@ -228,12 +228,12 @@ export function HeroTabletMockup({ imageUrl, className }: HeroTabletMockupProps)
                         strokeWidth="2.5"
                         strokeLinecap="round"
                       />
-                      <circle cx="10" cy="85" r="3" fill="#ffffff" stroke="#7c3aed" strokeWidth="2" />
-                      <circle cx="75" cy="75" r="3" fill="#ffffff" stroke="#7c3aed" strokeWidth="2" />
-                      <circle cx="135" cy="62" r="3" fill="#ffffff" stroke="#7c3aed" strokeWidth="2" />
-                      <circle cx="195" cy="70" r="3" fill="#ffffff" stroke="#7c3aed" strokeWidth="2" />
-                      <circle cx="255" cy="45" r="3" fill="#ffffff" stroke="#7c3aed" strokeWidth="2" />
-                      <circle cx="295" cy="25" r="3.5" fill="#ffffff" stroke="#7c3aed" strokeWidth="2.5" />
+                      <circle cx="10" cy="85" r="3" fill="#ffffff" stroke="#2239A9" strokeWidth="2" />
+                      <circle cx="75" cy="75" r="3" fill="#ffffff" stroke="#2239A9" strokeWidth="2" />
+                      <circle cx="135" cy="62" r="3" fill="#ffffff" stroke="#2239A9" strokeWidth="2" />
+                      <circle cx="195" cy="70" r="3" fill="#ffffff" stroke="#2239A9" strokeWidth="2" />
+                      <circle cx="255" cy="45" r="3" fill="#ffffff" stroke="#2239A9" strokeWidth="2" />
+                      <circle cx="295" cy="25" r="3.5" fill="#ffffff" stroke="#2239A9" strokeWidth="2.5" />
                     </svg>
                   </div>
 

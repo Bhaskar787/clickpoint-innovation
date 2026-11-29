@@ -11,6 +11,7 @@ import { DEFAULT_LANDING_DATA } from "@/data/default-landing-data";
 import { INDUSTRIES_DATA } from "@/data/landing-data";
 import { IndustryIcon } from "@/components/ui/industry-icon";
 
+import { MaskReveal } from "@/components/common/mask-reveal";
 // Number of industries shown in the homepage preview grid before linking out to /industries
 const HOMEPAGE_INDUSTRIES_PREVIEW_COUNT = 6;
 
@@ -63,163 +64,119 @@ export default function IndustriesSection({ initialHeader, initialIndustries }: 
       : industries
   ).slice(0, HOMEPAGE_INDUSTRIES_PREVIEW_COUNT);
 
+  // Same link rules as before: custom URL → selected/first live project → href → detail page
+  const resolveLink = (ind: any) => {
+    let targetUrl = `/portfolio/${ind.id}`;
+    let linkLabel = ind.cardCustomLabel || "Explore Sector Solutions";
+    if (ind.cardLinkType === "custom" && ind.cardCustomUrl) {
+      targetUrl = ind.cardCustomUrl;
+    } else if (ind.cardLinkType === "project") {
+      const selectedProj =
+        ind.projects?.find((p: any) => p.id === ind.selectedProjectId || p.title === ind.selectedProjectId) ||
+        ind.projects?.find((p: any) => p.liveUrl);
+      if (selectedProj?.liveUrl) {
+        targetUrl = selectedProj.liveUrl;
+        if (!ind.cardCustomLabel) linkLabel = `View ${selectedProj.title || "Project"}`;
+      }
+    } else if (ind.cardCustomUrl) {
+      targetUrl = ind.cardCustomUrl;
+    } else if (ind.href) {
+      targetUrl = ind.href;
+    }
+    return { targetUrl, linkLabel, isExternal: /^https?:\/\//.test(targetUrl) };
+  };
+
   return (
-    <section id="industries" className="relative py-20 lg:py-28 bg-cloud-100/70 dark:bg-[#0f172a]/50 transition-colors duration-300">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-14 max-w-2xl">
-          <div className="section-badge mb-3 inline-flex items-center gap-1.5 rounded-xs border border-violet-200/80 dark:border-white/[0.08] bg-violet-50 dark:bg-white/[0.04] px-2.5 py-1 text-violet-600 dark:text-violet-300 text-[12px] font-semibold uppercase tracking-[0.06em]">
-            <Building2 className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
-            {industriesHeader.badge}
-          </div>
-          <h2 className="section-title text-ink dark:text-white">
+    <section id="industries" className="relative py-24 lg:py-36">
+      <div className="container">
+        <p className="eyebrow text-ink/60 dark:text-white/60">
+          <span className="h-1.5 w-1.5 bg-accent-500" aria-hidden="true" />
+          {industriesHeader.badge}
+        </p>
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <h2 className="display-md text-ink dark:text-white lg:col-span-7">
+<MaskReveal>
             {industriesHeader.title}{" "}
-            <span className="text-violet-600 dark:text-[#f58220]">{industriesHeader.titleHighlight}</span>
-          </h2>
-          <p className="mt-3 section-subtitle text-ink/70 dark:text-slate-300">
-            {industriesHeader.subtitle}
-          </p>
+            <span className="text-brand-600 dark:text-accent-500">{industriesHeader.titleHighlight}</span>
+          </MaskReveal>
+</h2>
+          <div className="flex flex-col gap-6 lg:col-span-4 lg:col-start-9 lg:self-end">
+            {industriesHeader.subtitle && (
+              <p className="text-[16px] leading-relaxed text-ink/65 dark:text-white/65">{industriesHeader.subtitle}</p>
+            )}
+            <Link href="/portfolio" className="btn-pill btn-pill-ghost-dark self-start">
+              Full portfolio
+            </Link>
+          </div>
         </div>
 
-        {/* Industry Cards Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {displayItems.map((ind, idx) => {
-            return (
-              <motion.div
-                key={ind.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.05, ease: "easeOut" }}
-                className="h-full"
-              >
-                <div className="h-full group relative flex flex-col justify-between overflow-hidden rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-sm transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:-translate-y-0.5">
-                <div>
-                  {/* Top Header */}
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-violet-100/80 dark:bg-white/[0.06] text-violet-600 dark:text-violet-300 border border-violet-100/50 dark:border-white/[0.08] group-hover:bg-violet-600 group-hover:text-white transition-colors">
-                      <IndustryIcon
-                        icon={ind.icon}
-                        iconName={ind.iconName}
-                        industryId={ind.id}
-                        fallbackIndex={idx}
-                        className="h-5 w-5 text-violet-600 dark:text-violet-300 group-hover:text-white transition-colors"
-                      />
-                    </span>
-                    {ind.keyMetrics?.[0] && (
-                      <span className="rounded-xs bg-violet-50 dark:bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-violet-600 dark:text-violet-300 border border-violet-100 dark:border-white/[0.08]">
-                        {ind.keyMetrics[0].value} {ind.keyMetrics[0].label}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="card-title text-ink dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors">
+        {/* Editorial index of sectors */}
+        <ul className="mt-16 border-t border-ink/10 dark:border-white/10 lg:mt-20">
+          {displayItems.map((ind: any, idx: number) => {
+            const { targetUrl, linkLabel, isExternal } = resolveLink(ind);
+            const metric = ind.keyMetrics?.[0];
+            const rowClass =
+              "relative z-10 grid items-center gap-4 py-7 transition-colors duration-500 group-hover:text-white lg:grid-cols-12 lg:gap-8 lg:py-9";
+            const inner = (
+              <>
+                <span className="font-display text-[13px] tabular-nums text-ink/40 transition-colors group-hover:text-white/50 dark:text-white/40 lg:col-span-1">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <div className="flex items-center gap-4 lg:col-span-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 text-brand-600 transition-all duration-500 group-hover:border-accent-500 group-hover:bg-accent-500 group-hover:text-night dark:border-white/15 dark:text-accent-400">
+                    <IndustryIcon icon={ind.icon} iconName={ind.iconName} industryId={ind.id} fallbackIndex={idx} className="h-5 w-5" />
+                  </span>
+                  <h3 className="font-display text-[22px] font-medium leading-tight tracking-tight text-ink transition-colors group-hover:text-white dark:text-white sm:text-[26px] lg:text-[30px]">
                     {ind.title}
                   </h3>
-
-                  <p className="mt-2 card-body text-ink/70 dark:text-slate-300">
-                    {ind.desc}
-                  </p>
-
-                  {/* Capability / Solution Pills (Clean subtle pills, 2 items + count) */}
-                  {(() => {
-                    const rawTags: string[] = (
-                      ind.cardTags && ind.cardTags.length > 0
-                        ? ind.cardTags
-                        : ind.solutions && ind.solutions.length > 0
-                        ? ind.solutions.map((s: any) => (typeof s === "string" ? s : s.title))
-                        : (ind.projects || []).map((p: any) => p.title)
-                    ).filter(Boolean);
-
-                    const displayTags = rawTags.slice(0, 2);
-                    const remainingCount = Math.max(0, rawTags.length - 2);
-
-                    if (displayTags.length === 0) return null;
-
-                    return (
-                      <div className="mt-5 space-y-2">
-                        {displayTags[0] && (
-                          <div>
-                            <span className="inline-flex items-center rounded-xs border border-slate-200/90 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] px-2.5 py-1 text-[12px] font-medium text-slate-600 dark:text-slate-300">
-                              {displayTags[0]}
-                            </span>
-                          </div>
-                        )}
-                        {displayTags[1] && (
-                          <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center rounded-xs border border-slate-200/90 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] px-2.5 py-1 text-[12px] font-medium text-slate-600 dark:text-slate-300">
-                              {displayTags[1]}
-                            </span>
-                            {remainingCount > 0 && (
-                              <span className="text-[12px] font-semibold text-slate-400 dark:text-slate-500">
-                                +{remainingCount}
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })()}
                 </div>
-
-                {/* Bottom Action Link (Single Selective URL) */}
-                {(() => {
-                  let targetUrl = `/portfolio/${ind.id}`;
-                  let linkLabel = ind.cardCustomLabel || "Explore Sector Solutions";
-
-                  if (ind.cardLinkType === "custom" && ind.cardCustomUrl) {
-                    targetUrl = ind.cardCustomUrl;
-                  } else if (ind.cardLinkType === "project") {
-                    const selectedProj =
-                      ind.projects?.find(
-                        (p: any) => p.id === ind.selectedProjectId || p.title === ind.selectedProjectId
-                      ) || ind.projects?.find((p: any) => p.liveUrl);
-
-                    if (selectedProj?.liveUrl) {
-                      targetUrl = selectedProj.liveUrl;
-                      if (!ind.cardCustomLabel) {
-                        linkLabel = `View ${selectedProj.title || "Project"}`;
-                      }
-                    }
-                  } else if (ind.cardCustomUrl) {
-                    targetUrl = ind.cardCustomUrl;
-                  } else if (ind.href) {
-                    targetUrl = ind.href;
-                  }
-
-                  const isExternal = targetUrl.startsWith("http://") || targetUrl.startsWith("https://");
-
-                  return (
-                    <div className="mt-8 pt-4 border-t border-violet-100 dark:border-slate-800">
-                      {isExternal ? (
-                        <a
-                          href={targetUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-fluid-xs font-bold text-violet-600 dark:text-violet-300 hover:text-violet-800 dark:hover:text-violet-200 transition-colors group/link"
-                        >
-                          <span>{linkLabel}</span>
-                          <ArrowUpRight className="h-4 w-4 text-violet-600 dark:text-violet-300 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                        </a>
-                      ) : (
-                        <Link
-                          href={targetUrl}
-                          className="inline-flex items-center gap-1.5 text-fluid-xs font-bold text-violet-600 dark:text-violet-300 hover:text-violet-800 dark:hover:text-violet-200 transition-colors group/link"
-                        >
-                          <span>{linkLabel}</span>
-                          <ArrowUpRight className="h-4 w-4 text-violet-600 dark:text-violet-300 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                        </Link>
-                      )}
-                    </div>
-                  );
-                })()}
-              </div>
-            </motion.div>
+                <p className="text-[14px] leading-relaxed text-ink/60 line-clamp-2 transition-colors group-hover:text-white/70 dark:text-white/55 lg:col-span-4">
+                  {ind.desc}
+                </p>
+                <div className="flex items-center justify-between gap-5 lg:col-span-3 lg:justify-end">
+                  {metric && (
+                    <span className="text-right">
+                      <span className="block font-display text-[20px] font-medium leading-none tracking-tight text-ink transition-colors group-hover:text-accent-400 dark:text-white">
+                        {metric.value}
+                      </span>
+                      <span className="mt-1.5 block max-w-[12rem] text-[10.5px] uppercase leading-snug tracking-[0.08em] text-ink/45 transition-colors group-hover:text-white/50 dark:text-white/45">
+                        {metric.label}
+                      </span>
+                    </span>
+                  )}
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 text-ink transition-all duration-500 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-night dark:border-white/15 dark:text-white">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+                <span className="sr-only">{linkLabel}</span>
+              </>
+            );
+            return (
+              <motion.li
+                key={ind.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.7, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative overflow-hidden border-b border-ink/10 dark:border-white/10"
+              >
+                {/* Night panel that wipes up behind the row on hover */}
+                <span aria-hidden="true" className="absolute inset-0 origin-bottom scale-y-0 bg-night transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100 dark:bg-brand-600/25" />
+                <div className="px-3 sm:px-5">
+                  {isExternal ? (
+                    <a href={targetUrl} target="_blank" rel="noopener noreferrer" className={rowClass}>
+                      {inner}
+                    </a>
+                  ) : (
+                    <Link href={targetUrl} className={rowClass}>
+                      {inner}
+                    </Link>
+                  )}
+                </div>
+              </motion.li>
             );
           })}
-        </div>
-
+        </ul>
       </div>
     </section>
   );

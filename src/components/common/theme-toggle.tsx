@@ -39,7 +39,7 @@ export function ThemeToggle({
     return (
       <div
         className={cn(
-          "rounded-sm shrink-0 flex items-center justify-center border border-transparent opacity-0 pointer-events-none",
+          "rounded-full shrink-0 flex items-center justify-center border border-transparent opacity-0 pointer-events-none",
           sizeClasses,
           className
         )}
@@ -97,7 +97,7 @@ export function ThemeToggle({
       aria-label={isDark ? "Switch to light mode" : "Switch to night mode"}
       title={isDark ? "Switch to Light Mode" : "Switch to Night Mode"}
       className={cn(
-        "relative flex items-center justify-center rounded-sm shrink-0 cursor-pointer overflow-hidden transition-all duration-200",
+        "relative flex items-center justify-center rounded-full shrink-0 cursor-pointer overflow-hidden transition-all duration-200",
         "bg-slate-100 hover:bg-slate-200/80 dark:bg-white/[0.06] dark:hover:bg-white/[0.10]",
         "border border-slate-200/80 dark:border-white/[0.10]",
         "text-slate-700 hover:text-slate-900 dark:text-slate-200 dark:hover:text-white",

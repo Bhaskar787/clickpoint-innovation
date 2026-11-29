@@ -46,7 +46,12 @@ const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffec
 // The old CSS string used a different order (scale -> rotateX -> rotateY -> rotateZ), which
 // produces a *different* matrix, so the tablet visibly snapped when GSAP took over after hydration.
 const TABLET_INITIAL = { x: 105, y: 0, scale: 0.68, rotateX: 12, rotateY: -16, rotateZ: 2.5 };
-const TABLET_INITIAL_CSS = `translate3d(${TABLET_INITIAL.x}px, ${TABLET_INITIAL.y}px, 0px) rotate(${TABLET_INITIAL.rotateZ}deg) rotateY(${TABLET_INITIAL.rotateY}deg) rotateX(${TABLET_INITIAL.rotateX}deg) scale(${TABLET_INITIAL.scale})`;
+// Showcase variant (used below the cinematic hero): the tablet starts tipped back and rises flat.
+const TABLET_INITIAL_SHOWCASE = { x: -25, y: 40, scale: 0.84, rotateX: 22, rotateY: 0, rotateZ: 0 };
+const poseToCss = (p: typeof TABLET_INITIAL) =>
+  `translate3d(${p.x}px, ${p.y}px, 0px) rotate(${p.rotateZ}deg) rotateY(${p.rotateY}deg) rotateX(${p.rotateX}deg) scale(${p.scale})`;
+const TABLET_INITIAL_CSS = poseToCss(TABLET_INITIAL);
+const TABLET_INITIAL_SHOWCASE_CSS = poseToCss(TABLET_INITIAL_SHOWCASE);
 
 export function TabletBadgeIcon({ name, className }: { name?: string; className?: string }) {
   switch (name?.toLowerCase()) {
@@ -85,9 +90,16 @@ export function TabletBadgeIcon({ name, className }: { name?: string; className?
 interface ScrollTabletExperienceProps {
   initialData?: any;
   initialTabletData?: TabletShowcaseConfig;
+  /**
+   * "hero": original first-screen experience (hero copy left, tilted tablet right).
+   * "showcase": no hero copy — used under the cinematic hero as the live-projects section.
+   */
+  variant?: "hero" | "showcase";
 }
 
-export default function ScrollTabletExperience({ initialData, initialTabletData }: ScrollTabletExperienceProps = {}) {
+export default function ScrollTabletExperience({ initialData, initialTabletData, variant = "hero" }: ScrollTabletExperienceProps = {}) {
+  const isShowcase = variant === "showcase";
+  const initialPose = isShowcase ? TABLET_INITIAL_SHOWCASE : TABLET_INITIAL;
   // GSAP Container & Animation Element Refs
   const experienceContainerRef = useRef<HTMLDivElement>(null);
   const pinStageRef = useRef<HTMLDivElement>(null);
@@ -271,7 +283,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
     // The scrubbed timeline animates from its start pose toward wherever the page is scrolled.
     // If the browser restores a mid-page scroll position on refresh, the tablet visibly "flies"
     // from the hero pose to that point. Start from the top instead.
-    if (typeof window !== "undefined") {
+    if (typeof window !== "undefined" && !isShowcase) {
       if ("scrollRestoration" in history) {
         history.scrollRestoration = "manual";
       }
@@ -320,7 +332,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
         // Without skewX/skewY: 0, a leftover ~1.8deg skewX survived to the final flat pose and made
         // the tablet look sheared/tilted.
         gsap.set(tabletWrapperRef.current, {
-          ...TABLET_INITIAL,
+          ...initialPose,
           z: 0,
           xPercent: 0,
           yPercent: 0,
@@ -335,7 +347,8 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
         gsap.set(developerImageRef.current, { autoAlpha: 1 });
         gsap.set(browserScreenRef.current, { autoAlpha: 0 });
         gsap.set(projectRailRef.current, { autoAlpha: 0, x: -35 });
-        gsap.set(explorationHeaderRef.current, { autoAlpha: 0, y: -15 });
+        // In showcase mode the section header is the first thing visitors see, so it starts visible
+        gsap.set(explorationHeaderRef.current, isShowcase ? { autoAlpha: 1, y: 0 } : { autoAlpha: 0, y: -15 });
         gsap.set(ambientFloorGlowRef.current, { scale: 1, opacity: 0.5 });
         gsap.set(contactShadowRef.current, { scaleX: 1, opacity: 0.65 });
 
@@ -344,7 +357,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           scrollTrigger: {
             trigger: experienceContainerRef.current,
             start: "top top",
-            end: "+=2600",
+            end: isShowcase ? "+=2000" : "+=2600",
             pin: pinStageRef.current,
             scrub: 1.1,
             anticipatePin: 1,
@@ -468,40 +481,38 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           // ════════════════════════════════════════════════════════════════
           .to(
             tabletWrapperRef.current,
-            {
-              scale: 0.96,
-              yPercent: -8,
-              autoAlpha: 0,
-              duration: 0.15,
-              ease: "power1.in",
-            },
+            // Showcase: stay on screen and scroll away with the page (fading left a blank pinned screen)
+            isShowcase
+              ? { scale: 1, yPercent: 0, autoAlpha: 1, duration: 0.15 }
+              : {
+                  scale: 0.96,
+                  yPercent: -8,
+                  autoAlpha: 0,
+                  duration: 0.15,
+                  ease: "power1.in",
+                },
             0.85
           )
           .to(
             projectRailRef.current,
-            {
-              autoAlpha: 0,
-              pointerEvents: "none",
-              x: -25,
-              duration: 0.12,
-            },
+            isShowcase
+              ? { autoAlpha: 1, x: 0, duration: 0.12 }
+              : {
+                  autoAlpha: 0,
+                  pointerEvents: "none",
+                  x: -25,
+                  duration: 0.12,
+                },
             0.85
           )
           .to(
             browserScreenRef.current,
-            {
-              pointerEvents: "none",
-              duration: 0.05,
-            },
+            { pointerEvents: isShowcase ? "auto" : "none", duration: 0.05 },
             0.85
           )
           .to(
             explorationHeaderRef.current,
-            {
-              autoAlpha: 0,
-              y: -20,
-              duration: 0.12,
-            },
+            isShowcase ? { autoAlpha: 1, y: 0, duration: 0.12 } : { autoAlpha: 0, y: -20, duration: 0.12 },
             0.85
           );
 
@@ -524,7 +535,8 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
   return (
     <div
       ref={experienceContainerRef}
-      className="relative w-full overflow-hidden transition-colors duration-300 bg-slate-50 dark:bg-[#0b0d22] text-slate-900 dark:text-slate-100"
+      id={isShowcase ? "live-work" : undefined}
+      className="relative w-full overflow-hidden transition-colors duration-300 bg-slate-50 dark:bg-[#070A18] text-slate-900 dark:text-slate-100"
     >
       {/* Background Graphic Grid */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -542,8 +554,11 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
         {/* 1. Live Exploration Header (Revealed on Scroll in Phase 2) */}
         <div
           ref={explorationHeaderRef}
-          className="absolute top-[96px] sm:top-[104px] lg:top-[108px] left-0 right-0 z-30 pointer-events-none opacity-0 invisible"
-          style={{ opacity: 0, visibility: "hidden" }}
+          className={cn(
+            "absolute top-[96px] sm:top-[104px] lg:top-[108px] left-0 right-0 z-30 pointer-events-none",
+            !isShowcase && "opacity-0 invisible"
+          )}
+          style={isShowcase ? undefined : { opacity: 0, visibility: "hidden" }}
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl text-left pointer-events-auto">
@@ -553,7 +568,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               </div>
               <h2 className="section-title text-ink dark:text-white text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight">
                 {tabletConfig?.title || "Explore Deployed"}{" "}
-                <span className="text-violet-600 dark:text-[#f58220] whitespace-nowrap">
+                <span className="text-violet-600 dark:text-[#FF9B00] whitespace-nowrap">
                   {tabletConfig?.titleHighlight || "Architectures Live"}
                 </span>
               </h2>
@@ -567,7 +582,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
         {/* 2. Main Container with Hero Left Column & Tablet Center */}
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 w-full relative flex items-center justify-between">
           {/* ================= HERO LEFT COLUMN (Visible at scroll 0) ================= */}
-          <div ref={heroLeftRef} className="w-full max-w-[520px] lg:max-w-[530px] z-20 space-y-5">
+          <div ref={heroLeftRef} className={cn("w-full max-w-[520px] lg:max-w-[530px] z-20 space-y-5", isShowcase && "hidden")}>
             {/* Top Badge */}
             <div className="inline-flex max-w-full">
               <div className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-xs border border-violet-200/80 bg-violet-50/90 dark:border-white/[0.08] dark:bg-white/[0.04] px-3.5 py-1 text-fluid-2xs font-semibold uppercase tracking-[0.06em] text-violet-600 dark:text-violet-300">
@@ -678,7 +693,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
                 {ratingStats.avatars.map((avatar, idx) => (
                   <div
                     key={idx}
-                    className="h-7 w-7 rounded-full bg-slate-200 dark:bg-slate-800 border-2 border-white dark:border-[#0b0d22] flex items-center justify-center text-[10px] font-bold text-slate-700 dark:text-slate-300 shadow-2xs overflow-hidden"
+                    className="h-7 w-7 rounded-full bg-slate-200 dark:bg-slate-800 border-2 border-white dark:border-[#070A18] flex items-center justify-center text-[10px] font-bold text-slate-700 dark:text-slate-300 shadow-2xs overflow-hidden"
                   >
                     {avatar.avatarUrl ? (
                       <img src={avatar.avatarUrl} alt={avatar.name} className="h-full w-full object-cover" />
@@ -723,12 +738,15 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           >
             <div
               ref={tabletWrapperRef}
-              className="relative w-full lg:max-w-[660px] xl:max-w-[760px] 2xl:max-w-[820px] pointer-events-auto select-none hero-tablet-initial-3d"
+              className={cn(
+                "relative w-full lg:max-w-[660px] xl:max-w-[760px] 2xl:max-w-[820px] pointer-events-auto select-none",
+                !isShowcase && "hero-tablet-initial-3d"
+              )}
               style={{
                 transformStyle: "preserve-3d",
                 transformOrigin: "50% 50%",
                 willChange: "transform",
-                transform: TABLET_INITIAL_CSS,
+                transform: isShowcase ? TABLET_INITIAL_SHOWCASE_CSS : TABLET_INITIAL_CSS,
               }}
             >
               {/* Ambient Floor Glow */}
@@ -790,7 +808,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           ══════════════════════════════════════════════════════════════ */}
       <div className="lg:hidden w-full pt-20 pb-16 space-y-10">
         {/* Mobile Hero Content */}
-        <div className="container mx-auto px-4 sm:px-6">
+        <div className={cn("container mx-auto px-4 sm:px-6", isShowcase && "hidden")}>
           <div className="space-y-6 text-left">
             <div className="inline-flex items-center gap-2 rounded-xs border border-violet-200/80 dark:border-white/[0.08] bg-violet-50/80 dark:bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-violet-700 dark:text-violet-300">
               <Zap className="h-3.5 w-3.5 text-amber-500 fill-amber-500" />
@@ -834,7 +852,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
             </div>
             <h3 className="section-title text-xl font-bold text-slate-900 dark:text-white">
               {tabletConfig?.title || "Explore Deployed"}{" "}
-              <span className="text-violet-600 dark:text-[#f58220]">
+              <span className="text-violet-600 dark:text-[#FF9B00]">
                 {tabletConfig?.titleHighlight || "Architectures Live"}
               </span>
             </h3>
