@@ -17,6 +17,8 @@ interface EmbeddedBrowserProps {
    * Flip to true (e.g. when the visitor starts scrolling) to begin loading.
    */
   active?: boolean;
+  /** Projects from the CMS, used for the "alternative projects" shortcuts on the blocked screen */
+  projects?: { id: string; name: string; liveUrl: string }[];
 }
 
 export function EmbeddedBrowser({
@@ -25,6 +27,7 @@ export function EmbeddedBrowser({
   onUrlChange,
   className,
   active = true,
+  projects,
 }: EmbeddedBrowserProps) {
   // Navigation stack state
   const [historyStack, setHistoryStack] = useState<string[]>([initialUrl]);
@@ -37,6 +40,7 @@ export function EmbeddedBrowser({
   const [isLoading, setIsLoading] = useState(!isSearchMode);
   const [hasError, setHasError] = useState(false);
   const [loadKey, setLoadKey] = useState(0); // Forces iframe refresh
+  const [blockReason, setBlockReason] = useState<string>("");
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -104,6 +108,32 @@ export function EmbeddedBrowser({
       setLoadKey((k) => k + 1);
     }
   }, [initialUrl, currentUrl, historyIndex]);
+
+  // Pre-check (server side) whether the site allows being framed. Sites that send
+  // X-Frame-Options / CSP frame-ancestors show Chrome's "refused to connect" page,
+  // which an iframe can never detect on its own.
+  useEffect(() => {
+    if (!active || isSearchMode || !/^https?:\/\//.test(currentUrl)) return;
+    let cancelled = false;
+    setBlockReason("");
+    (async () => {
+      try {
+        const res = await fetch(`/api/embed-check?url=${encodeURIComponent(currentUrl)}`);
+        const json = await res.json();
+        if (cancelled) return;
+        if (json && json.embeddable === false) {
+          setBlockReason(json.reason || "blocked");
+          setIsLoading(false);
+          setHasError(true);
+        }
+      } catch {
+        // check failed -> just try loading the iframe normally
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUrl, loadKey, active, isSearchMode]);
 
   // Notify parent of current URL
   useEffect(() => {
@@ -241,6 +271,8 @@ export function EmbeddedBrowser({
             url={currentUrl}
             onRetry={handleReload}
             onSelectProject={handleNavigate}
+            projects={projects}
+            reason={blockReason}
           />
         ) : (
           /* Live Project Iframe Viewport with Desktop Scaling */
