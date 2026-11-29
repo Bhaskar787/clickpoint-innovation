@@ -1,6 +1,6 @@
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
-import Hero from "@/components/sections/hero";
+import ScrollTabletExperience from "@/components/sections/scroll-tablet-experience";
 import StatsSection from "@/components/sections/stats-section";
 import Services from "@/components/sections/services";
 import TechStackSection from "@/components/sections/tech-stack-section";
@@ -89,7 +89,7 @@ export default async function Home() {
   return (
     <main className="relative bg-background text-ink">
       <Navbar initialData={landingData?.navbar} />
-      <Hero initialData={landingData?.hero} />
+      <ScrollTabletExperience initialData={landingData?.hero} initialTabletData={landingData?.tabletShowcase} />
       <StatsSection initialHeader={landingData?.statsHeader} initialStats={landingData?.stats} />
       <Services initialHeader={landingData?.servicesHeader} initialServices={landingServices} />
       <TechStackSection initialHeader={landingData?.techStackHeader} initialCategories={landingData?.techCategories} initialItems={landingData?.techItems} />

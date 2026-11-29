@@ -10,6 +10,7 @@ export interface TabletFrameProps {
   showCamera?: boolean;
   showButtons?: boolean;
   showGlare?: boolean;
+  showStatusBar?: boolean;
   aspectRatio?: string;
   outerBorderRadius?: string;
   innerBorderRadius?: string;
@@ -22,6 +23,7 @@ export function TabletFrame({
   showCamera = true,
   showButtons = true,
   showGlare = true,
+  showStatusBar = false,
   aspectRatio = "aspect-[16/10]",
   outerBorderRadius = "rounded-[28px] sm:rounded-[36px]",
   innerBorderRadius = "rounded-[20px] sm:rounded-[28px]",
@@ -29,7 +31,7 @@ export function TabletFrame({
   return (
     <div
       className={cn(
-        "relative w-full p-2 sm:p-2.5 transition-all duration-300",
+        "relative w-full p-2 sm:p-2.5 transition-colors duration-300",
         // Outer Unibody Aluminum / Titanium Frame (Satin Silver in Light Mode, Space Gray in Dark Mode)
         "bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 dark:from-[#2e374d] dark:via-[#1c2235] dark:to-[#0f1424]",
         "border border-slate-300/80 dark:border-white/15",
@@ -63,20 +65,20 @@ export function TabletFrame({
           innerClassName
         )}
       >
-        {/* Precision Front Camera & TrueDepth Sensor Array */}
+        {/* Camera in top bezel */}
         {showCamera && (
-          <div className="absolute top-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-40 pointer-events-none">
-            {/* Ambient sensor dot */}
+          <div className="absolute top-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-40 pointer-events-none">
             <div className="w-1 h-1 rounded-full bg-slate-800/90 dark:bg-white/10" />
-            {/* Main Camera lens with optical blue/cyan coating glare */}
-            <div className="w-2.5 h-2.5 rounded-full bg-slate-950 border border-slate-700/80 dark:border-white/15 flex items-center justify-center shadow-xs">
-              <div className="w-1 h-1 rounded-full bg-indigo-400/60 blur-[0.2px]" />
+            <div className="w-2 h-2 rounded-full bg-slate-950 border border-slate-700/80 dark:border-white/15 flex items-center justify-center shadow-xs">
+              <div className="w-0.5 h-0.5 rounded-full bg-indigo-400/60 blur-[0.2px]" />
             </div>
           </div>
         )}
 
-        {/* Screen Content (Image, Whiteboard, or Dashboard) */}
-        <div className="relative w-full h-full">{children}</div>
+        {/* Screen Content (Image, Embedded Browser, or Fallback Dashboard) */}
+        <div className="relative w-full h-full">
+          {children}
+        </div>
 
         {/* Screen Glass Diagonal Specular Sheen (Real Glass Reflection) */}
         {showGlare && (

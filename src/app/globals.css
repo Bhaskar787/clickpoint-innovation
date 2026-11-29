@@ -598,20 +598,25 @@ html.dark .prose .editorial-callout {
 /* ════════════════════════════════════════════════════════════
    3D TABLET MOCKUP EXTRUSIONS & SHADOWS (LIGHT & DARK MODES)
    ════════════════════════════════════════════════════════════ */
+/* --tablet-extrude: 1 = fully tilted 3D slab (thick right/bottom edge + cast shadow),
+   0 = flat device. GSAP animates this var 1 -> 0 while the tablet straightens, so the
+   "thickness" never shows on a flat tablet (which is what made it look tilted). */
 .tablet-3d-tilted {
+  --tablet-extrude: 1;
+  --e1: calc(1px * var(--tablet-extrude));
   box-shadow:
     inset 1px 1px 1.5px rgba(255, 255, 255, 0.95),
     inset -1px -1px 1px rgba(0, 0, 0, 0.08),
     /* 3D unibody extruded side edge (visible along right and bottom contours) */
-    1px 1px 0px #cbd5e1,
-    2px 2px 0px #94a3b8,
-    3px 3px 0px #64748b,
-    4px 4px 0px #475569,
-    5px 5px 0px #334155,
-    6px 6px 0px #1e293b,
-    /* Ambient floor & cast shadows */
-    12px 24px 35px -10px rgba(99, 102, 241, 0.18),
-    18px 32px 45px -12px rgba(15, 23, 42, 0.15);
+    var(--e1) var(--e1) 0px #cbd5e1,
+    calc(var(--e1) * 2) calc(var(--e1) * 2) 0px #94a3b8,
+    calc(var(--e1) * 3) calc(var(--e1) * 3) 0px #64748b,
+    calc(var(--e1) * 4) calc(var(--e1) * 4) 0px #475569,
+    calc(var(--e1) * 5) calc(var(--e1) * 5) 0px #334155,
+    calc(var(--e1) * 6) calc(var(--e1) * 6) 0px #1e293b,
+    /* Ambient floor & cast shadows (blend toward a centred, straight-down shadow) */
+    calc(var(--e1) * 12) calc(22px + var(--e1) * 2) 35px -10px rgba(99, 102, 241, 0.18),
+    calc(var(--e1) * 18) calc(22px + var(--e1) * 10) 45px -12px rgba(15, 23, 42, 0.15);
 }
 
 html.dark .tablet-3d-tilted {
@@ -619,15 +624,15 @@ html.dark .tablet-3d-tilted {
     inset 1px 1px 1.5px rgba(255, 255, 255, 0.25),
     inset -1px -1px 1px rgba(0, 0, 0, 0.6),
     /* 3D unibody extruded side edge in dark mode */
-    1px 1px 0px #475569,
-    2px 2px 0px #334155,
-    3px 3px 0px #1e293b,
-    4px 4px 0px #0f172a,
-    5px 5px 0px #020617,
-    6px 6px 0px #020617,
+    var(--e1) var(--e1) 0px #475569,
+    calc(var(--e1) * 2) calc(var(--e1) * 2) 0px #334155,
+    calc(var(--e1) * 3) calc(var(--e1) * 3) 0px #1e293b,
+    calc(var(--e1) * 4) calc(var(--e1) * 4) 0px #0f172a,
+    calc(var(--e1) * 5) calc(var(--e1) * 5) 0px #020617,
+    calc(var(--e1) * 6) calc(var(--e1) * 6) 0px #020617,
     /* Deep ambient shadow and purple radiance */
-    16px 28px 45px -10px rgba(124, 58, 237, 0.38),
-    22px 38px 60px -15px rgba(0, 0, 0, 0.85);
+    calc(var(--e1) * 16) calc(24px + var(--e1) * 4) 45px -10px rgba(124, 58, 237, 0.38),
+    calc(var(--e1) * 22) calc(28px + var(--e1) * 10) 60px -15px rgba(0, 0, 0, 0.85);
 }
 
 .tablet-3d-straight {
@@ -646,5 +651,11 @@ html.dark .tablet-3d-straight {
     0px 16px 35px -10px rgba(124, 58, 237, 0.35);
 }
 
-
-
+/* Hero Initial 3D Tablet State (Rendered in CSS on First Paint before JS hydration) */
+.hero-tablet-initial-3d {
+  transform-style: preserve-3d;
+  /* Order must match GSAP (translate -> rotateZ -> rotateY -> rotateX -> scale) or the tablet snaps on hydration */
+  transform: translate3d(105px, 0px, 0px) rotate(2.5deg) rotateY(-16deg) rotateX(12deg) scale(0.68);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
