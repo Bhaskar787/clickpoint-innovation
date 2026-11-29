@@ -68,206 +68,6 @@ import { ShowcaseProject } from "@/data/showcase-projects";
 import { SERVICES_DATA, INDUSTRIES_DATA } from "@/data/landing-data";
 import { IndustryIcon, ServiceIcon } from "@/components/ui/industry-icon";
 
-interface PreviewImageUploaderProps {
-  mode: "auto" | "custom" | "none";
-  onModeChange: (m: "auto" | "custom" | "none") => void;
-  imageUrl: string;
-  onImageChange: (url: string) => void;
-  liveUrl: string;
-}
-
-const PREVIEW_MAX_BYTES = 5 * 1024 * 1024;
-const PREVIEW_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
-
-/** Fallback screenshot picker: custom upload / automatic screenshot / info card only. */
-function PreviewImageUploader({ mode, onModeChange, imageUrl, onImageChange, liveUrl }: PreviewImageUploaderProps) {
-  const [isUploading, setIsUploading] = useState(false);
-  const [dragOver, setDragOver] = useState(false);
-  const [autoFailed, setAutoFailed] = useState(false);
-  const inputRef = useRef<HTMLInputElement | null>(null);
-
-  const normalizedLive = /^https?:\/\//.test(liveUrl.trim()) ? liveUrl.trim() : liveUrl.trim() ? `https://${liveUrl.trim()}` : "";
-  const autoSrc = normalizedLive ? `https://image.thum.io/get/width/1280/crop/900/noanimate/${normalizedLive}` : "";
-
-  async function uploadFile(file: File) {
-    if (!PREVIEW_TYPES.includes(file.type)) {
-      toast.error("Please choose a PNG, JPG, WEBP or GIF image");
-      return;
-    }
-    if (file.size > PREVIEW_MAX_BYTES) {
-      toast.error("Image is too large. Maximum size is 5 MB");
-      return;
-    }
-    setIsUploading(true);
-    const toastId = toast.loading("Uploading preview image...");
-    try {
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("folder", "showcase");
-      if (imageUrl) fd.append("previousUrl", imageUrl); // old file is cleaned up on replace
-      const res = await fetch("/api/upload", { method: "POST", body: fd });
-      const data = await res.json();
-      if (data.success && data.url) {
-        onImageChange(data.url);
-        onModeChange("custom");
-        toast.success("Preview image uploaded. Click Update Project to save.", { id: toastId });
-      } else {
-        toast.error(data.error || "Upload failed", { id: toastId });
-      }
-    } catch (err: any) {
-      toast.error(err.message || "Upload failed", { id: toastId });
-    } finally {
-      setIsUploading(false);
-      if (inputRef.current) inputRef.current.value = "";
-    }
-  }
-
-  const modes: { id: "auto" | "custom" | "none"; title: string; desc: string }[] = [
-    { id: "auto", title: "Auto screenshot", desc: "Captured from the live URL" },
-    { id: "custom", title: "Custom image", desc: "Upload your own" },
-    { id: "none", title: "Info card", desc: "No image, text only" },
-  ];
-
-  const customMissing = mode === "custom" && !imageUrl;
-
-  return (
-    <div className="space-y-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300">
-          Fallback Preview (shown inside the tablet when the site blocks embedding)
-        </label>
-      </div>
-
-      <div className="grid grid-cols-3 gap-2">
-        {modes.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            onClick={() => onModeChange(m.id)}
-            className={`rounded-xl border px-3 py-2 text-left transition-colors cursor-pointer ${
-              mode === m.id
-                ? "border-violet-500 bg-violet-50 dark:bg-violet-950/40 ring-1 ring-violet-500/30"
-                : "border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900"
-            }`}
-          >
-            <p className={`text-[11px] font-bold ${mode === m.id ? "text-violet-700 dark:text-violet-300" : "text-slate-800 dark:text-slate-200"}`}>
-              {m.title}
-            </p>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400">{m.desc}</p>
-          </button>
-        ))}
-      </div>
-
-      {mode === "custom" && (
-        <div
-          onDragOver={(e) => {
-            e.preventDefault();
-            setDragOver(true);
-          }}
-          onDragLeave={() => setDragOver(false)}
-          onDrop={(e) => {
-            e.preventDefault();
-            setDragOver(false);
-            const f = e.dataTransfer.files?.[0];
-            if (f) uploadFile(f);
-          }}
-          className={`rounded-xl border-2 border-dashed p-3 transition-colors ${
-            dragOver
-              ? "border-violet-500 bg-violet-50 dark:bg-violet-950/40"
-              : "border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19]"
-          }`}
-        >
-          <input
-            ref={inputRef}
-            type="file"
-            accept={PREVIEW_TYPES.join(",")}
-            className="hidden"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) uploadFile(f);
-            }}
-          />
-
-          {imageUrl ? (
-            <div className="space-y-2">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900">
-                <img src={imageUrl} alt="Fallback preview" className="h-full w-full object-cover object-top" />
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  disabled={isUploading}
-                  onClick={() => inputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-violet-200 dark:border-violet-800/60 bg-violet-50 dark:bg-violet-950/40 px-3 py-1.5 text-[11px] font-semibold text-violet-600 dark:text-violet-400 hover:bg-violet-100 disabled:opacity-50 cursor-pointer"
-                >
-                  {isUploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <UploadCloud className="h-3.5 w-3.5" />}
-                  Replace image
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onImageChange("")}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-red-600 hover:border-red-300 cursor-pointer"
-                >
-                  <X className="h-3.5 w-3.5" />
-                  Remove
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button
-              type="button"
-              disabled={isUploading}
-              onClick={() => inputRef.current?.click()}
-              className="flex w-full flex-col items-center justify-center gap-1.5 py-6 text-slate-500 dark:text-slate-400 cursor-pointer disabled:opacity-50"
-            >
-              {isUploading ? <Loader2 className="h-6 w-6 animate-spin" /> : <UploadCloud className="h-6 w-6" />}
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                {isUploading ? "Uploading..." : "Click to upload or drag & drop a screenshot"}
-              </span>
-              <span className="text-[10px]">PNG, JPG, WEBP or GIF · max 5 MB · best 1280×800</span>
-            </button>
-          )}
-        </div>
-      )}
-
-      {customMissing && (
-        <p className="text-[10px] font-medium text-amber-600 dark:text-amber-400">
-          No image uploaded yet. Until you add one, the automatic screenshot is used instead.
-        </p>
-      )}
-
-      {mode === "auto" && (
-        <div className="space-y-1.5">
-          {autoSrc && !autoFailed ? (
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900">
-              <img
-                key={autoSrc}
-                src={autoSrc}
-                alt="Automatic screenshot preview"
-                onError={() => setAutoFailed(true)}
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-          ) : (
-            <p className="text-[10px] font-medium text-amber-600 dark:text-amber-400">
-              {autoSrc ? "Automatic screenshot is not available for this URL. Visitors will see the info card, or upload a custom image." : "Enter the Live Site URL to see an automatic screenshot."}
-            </p>
-          )}
-          <p className="text-[10px] text-slate-500 dark:text-slate-400">
-            Taken automatically from the Live Site URL. It may take a few seconds the first time.
-          </p>
-        </div>
-      )}
-
-      {mode === "none" && (
-        <p className="text-[10px] text-slate-500 dark:text-slate-400">
-          Visitors will see a clean card with the project name, description and a &ldquo;Visit live site&rdquo; button.
-        </p>
-      )}
-    </div>
-  );
-}
-
 interface FileUploadControlProps {
   label: string;
   value: string;
@@ -873,8 +673,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
   const [projectFormDisplayUrl, setProjectFormDisplayUrl] = useState("");
   const [projectFormCategory, setProjectFormCategory] = useState("Web App");
   const [projectFormStatus, setProjectFormStatus] = useState<"live" | "demo" | "preview">("live");
-  const [projectFormThumbnail, setProjectFormThumbnail] = useState("");
-  const [projectFormPreviewMode, setProjectFormPreviewMode] = useState<"auto" | "custom" | "none">("auto");
 
   // Saves ONLY the tablet showcase to the database right away (no need to hit the big Save button),
   // then tells open landing-page tabs to refresh instantly.
@@ -903,43 +701,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     }
   }
 
-  // Server-side check of whether a URL can be framed inside the tablet
-  async function checkEmbedStatus(url: string): Promise<{ status: "embeddable" | "blocked" | "unreachable"; reason?: string }> {
-    try {
-      const res = await fetch(`/api/embed-check?url=${encodeURIComponent(url)}`);
-      const json = await res.json();
-      if (json.embeddable) return { status: "embeddable" };
-      if (json.reason === "unreachable" || json.reason === "timeout") return { status: "unreachable", reason: json.reason };
-      return { status: "blocked", reason: json.reason };
-    } catch {
-      return { status: "unreachable" };
-    }
-  }
-
-  // Re-check one project (chip click) and save the result
-  const [checkingProjectIds, setCheckingProjectIds] = useState<string[]>([]);
-  async function handleRecheckProject(id: string) {
-    const list: ShowcaseProject[] = tabletConfigData.projects || DEFAULT_TABLET_SHOWCASE_DATA.projects;
-    const target = list.find((p) => p.id === id);
-    if (!target) return;
-    setCheckingProjectIds((c) => [...c, id]);
-    const result = await checkEmbedStatus(target.liveUrl);
-    setCheckingProjectIds((c) => c.filter((x) => x !== id));
-    await persistTabletShowcase(
-      {
-        ...tabletConfigData,
-        projects: list.map((p) =>
-          p.id === id ? { ...p, embedStatus: result.status, embedCheckedAt: new Date().toISOString() } : p
-        ),
-      } as TabletShowcaseConfig,
-      result.status === "embeddable"
-        ? "Site can be embedded live"
-        : result.status === "blocked"
-        ? "Site blocks embedding. The fallback preview will be shown"
-        : "Site is unreachable right now"
-    );
-  }
-
   function handleOpenAddProject() {
     setEditingProjectId(null);
     setProjectFormName("");
@@ -947,8 +708,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     setProjectFormDisplayUrl("");
     setProjectFormCategory("Web App");
     setProjectFormStatus("live");
-    setProjectFormThumbnail("");
-    setProjectFormPreviewMode("auto");
     setShowAddProjectForm(true);
   }
 
@@ -959,8 +718,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     setProjectFormDisplayUrl(project.displayUrl || project.liveUrl);
     setProjectFormCategory(project.category || "Web App");
     setProjectFormStatus(project.status || "live");
-    setProjectFormThumbnail(project.thumbnailUrl || "");
-    setProjectFormPreviewMode(project.previewMode || (project.thumbnailUrl ? "custom" : "auto"));
     setShowAddProjectForm(true);
   }
 
@@ -970,11 +727,9 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     setProjectFormName("");
     setProjectFormLiveUrl("");
     setProjectFormDisplayUrl("");
-    setProjectFormThumbnail("");
-    setProjectFormPreviewMode("auto");
   }
 
-  async function handleSaveProjectForm() {
+  function handleSaveProjectForm() {
     if (!projectFormName.trim()) {
       toast.error("Please enter project name");
       return;
@@ -1001,17 +756,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
     const currentProjects: ShowcaseProject[] = tabletConfigData.projects || DEFAULT_TABLET_SHOWCASE_DATA.projects;
 
-    // Detect right now whether this site allows embedding, and save the answer with the project
-    const embedToast = toast.loading("Checking if the site can be embedded...");
-    const embed = await checkEmbedStatus(formattedUrl);
-    toast.dismiss(embedToast);
-    const embedFields = { embedStatus: embed.status, embedCheckedAt: new Date().toISOString() };
-    if (embed.status === "blocked") {
-      toast.info("This site blocks embedding, so visitors will see the fallback preview.");
-    } else if (embed.status === "unreachable") {
-      toast.warning("Could not reach this site. Fallback preview will be used if it stays offline.");
-    }
-
     if (editingProjectId) {
       const updated = currentProjects.map((p) => {
         if (p.id === editingProjectId) {
@@ -1022,9 +766,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
             displayUrl: display,
             category: projectFormCategory,
             status: projectFormStatus,
-            thumbnailUrl: projectFormThumbnail.trim() || undefined,
-            previewMode: projectFormPreviewMode,
-            ...embedFields,
           };
         }
         return p;
@@ -1045,9 +786,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
         displayUrl: display,
         category: projectFormCategory,
         status: projectFormStatus,
-        thumbnailUrl: projectFormThumbnail.trim() || undefined,
-        previewMode: projectFormPreviewMode,
-        ...embedFields,
         tags: [projectFormCategory],
       };
 
@@ -3581,16 +3319,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         <option value="preview">Preview Stage (Blue Dot)</option>
                       </select>
                     </div>
-
-                    <div className="md:col-span-2">
-                      <PreviewImageUploader
-                        mode={projectFormPreviewMode}
-                        onModeChange={setProjectFormPreviewMode}
-                        imageUrl={projectFormThumbnail}
-                        onImageChange={setProjectFormThumbnail}
-                        liveUrl={projectFormLiveUrl}
-                      />
-                    </div>
                   </div>
 
                   <div className="flex items-center justify-end gap-2 pt-2">
@@ -3686,32 +3414,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                                 Default Active
                               </span>
                             )}
-                            <button
-                              type="button"
-                              onClick={() => handleRecheckProject(project.id)}
-                              disabled={checkingProjectIds.includes(project.id)}
-                              title="Click to re-check whether this site can be embedded"
-                              className={cn(
-                                "px-1.5 py-0.5 rounded text-[10px] font-bold border cursor-pointer disabled:opacity-60",
-                                project.embedStatus === "embeddable"
-                                  ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-900/60"
-                                  : project.embedStatus === "blocked"
-                                  ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-900/60"
-                                  : project.embedStatus === "unreachable"
-                                  ? "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/30 dark:text-red-300 dark:border-red-900/60"
-                                  : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700"
-                              )}
-                            >
-                              {checkingProjectIds.includes(project.id)
-                                ? "Checking..."
-                                : project.embedStatus === "embeddable"
-                                ? "Live embed OK"
-                                : project.embedStatus === "blocked"
-                                ? "Blocked · using preview"
-                                : project.embedStatus === "unreachable"
-                                ? "Unreachable"
-                                : "Not checked · click"}
-                            </button>
                           </div>
                           <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">
                             {project.displayUrl || project.liveUrl}
