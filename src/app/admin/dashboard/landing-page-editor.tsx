@@ -674,33 +674,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
   const [projectFormCategory, setProjectFormCategory] = useState("Web App");
   const [projectFormStatus, setProjectFormStatus] = useState<"live" | "demo" | "preview">("live");
 
-  // Saves ONLY the tablet showcase to the database right away (no need to hit the big Save button),
-  // then tells open landing-page tabs to refresh instantly.
-  async function persistTabletShowcase(nextTablet: TabletShowcaseConfig, successMessage?: string) {
-    setLandingData((prev: any) => ({ ...prev, tabletShowcase: nextTablet }));
-    const toastId = toast.loading("Saving to database...");
-    try {
-      const res = await fetch("/api/landing", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tabletShowcase: nextTablet }),
-      });
-      const json = await res.json();
-      if (!json.success) throw new Error(json.error || "Save failed");
-      toast.success(successMessage || "Saved & live on the website", { id: toastId });
-      try {
-        const ch = new BroadcastChannel("clickpoint-landing-sync");
-        ch.postMessage({ tabletShowcase: nextTablet });
-        ch.close();
-        window.dispatchEvent(
-          new CustomEvent("clickpoint-landing-sync", { detail: { tabletShowcase: nextTablet } })
-        );
-      } catch {}
-    } catch (err: any) {
-      toast.error(err.message || "Could not save project links", { id: toastId });
-    }
-  }
-
   function handleOpenAddProject() {
     setEditingProjectId(null);
     setProjectFormName("");
@@ -771,10 +744,14 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
         return p;
       });
 
-      persistTabletShowcase({
+      setLandingData({
+        ...landingData,
+        tabletShowcase: {
           ...tabletConfigData,
           projects: updated,
-      } as TabletShowcaseConfig);
+        },
+      });
+      toast.success(`Updated project "${projectFormName.trim()}"`);
     } else {
       const newId = projectFormName.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString(36);
       const newProj: ShowcaseProject = {
@@ -789,10 +766,14 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
         tags: [projectFormCategory],
       };
 
-      persistTabletShowcase({
+      setLandingData({
+        ...landingData,
+        tabletShowcase: {
           ...tabletConfigData,
           projects: [...currentProjects, newProj],
-      } as TabletShowcaseConfig);
+        },
+      });
+      toast.success(`Added new showcase project "${projectFormName.trim()}"`);
     }
 
     handleCancelProjectForm();
@@ -809,11 +790,15 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     if (defaultId === id) {
       defaultId = filtered[0]?.id || "";
     }
-    persistTabletShowcase({
+    setLandingData({
+      ...landingData,
+      tabletShowcase: {
         ...tabletConfigData,
         projects: filtered,
         defaultProjectId: defaultId,
-      } as TabletShowcaseConfig);
+      },
+    });
+    toast.info("Removed project link");
   }
 
   function handleMoveProject(index: number, direction: "up" | "down") {
@@ -823,17 +808,24 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     const temp = currentProjects[index];
     currentProjects[index] = currentProjects[targetIndex];
     currentProjects[targetIndex] = temp;
-    persistTabletShowcase({
+    setLandingData({
+      ...landingData,
+      tabletShowcase: {
         ...tabletConfigData,
         projects: currentProjects,
-      } as TabletShowcaseConfig);
+      },
+    });
   }
 
   function handleSetDefaultProject(id: string) {
-    persistTabletShowcase({
+    setLandingData({
+      ...landingData,
+      tabletShowcase: {
         ...tabletConfigData,
         defaultProjectId: id,
-      } as TabletShowcaseConfig);
+      },
+    });
+    toast.success("Default project updated");
   }
 
   // Tech Stack & Categories Input State (Inside TechStack Config)

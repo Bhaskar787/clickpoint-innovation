@@ -111,22 +111,27 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
       ? tabletConfig.projects
       : SHOWCASE_PROJECTS;
 
-  // Active project is tracked by ID and always derived from the current list,
-  // so editing a project's URL in the CMS is reflected immediately (no stale copy).
-  const [activeProjectId, setActiveProjectId] = useState<string>(() => {
-    if (tabletConfig?.defaultProjectId && projectsList.some((p) => p.id === tabletConfig.defaultProjectId)) {
-      return tabletConfig.defaultProjectId;
+  // Active Project State (for the embedded browser & external list)
+  const [activeProject, setActiveProject] = useState<ShowcaseProject>(() => {
+    if (tabletConfig?.defaultProjectId) {
+      const match = projectsList.find((p) => p.id === tabletConfig.defaultProjectId);
+      if (match) return match;
     }
-    return projectsList[0]?.id || SHOWCASE_PROJECTS[0].id;
+    return projectsList[0] || SHOWCASE_PROJECTS[0];
   });
 
-  const activeProject: ShowcaseProject =
-    projectsList.find((p) => p.id === activeProjectId) ||
-    projectsList.find((p) => p.id === tabletConfig?.defaultProjectId) ||
-    projectsList[0] ||
-    SHOWCASE_PROJECTS[0];
-
-  const setActiveProject = (p: ShowcaseProject) => setActiveProjectId(p.id);
+  // Sync active project if projects change in CMS
+  useEffect(() => {
+    if (tabletConfig?.projects && tabletConfig.projects.length > 0) {
+      const exists = tabletConfig.projects.some((p) => p.id === activeProject.id);
+      if (!exists) {
+        const fallback =
+          tabletConfig.projects.find((p) => p.id === tabletConfig.defaultProjectId) ||
+          tabletConfig.projects[0];
+        if (fallback) setActiveProject(fallback);
+      }
+    }
+  }, [tabletConfig, activeProject.id]);
 
   // The embedded browser only starts loading its first site once the visitor starts scrolling,
   // so the "Connecting to Live Project..." state is actually seen inside the tablet.
@@ -164,7 +169,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
   useEffect(() => {
     async function loadDynamicHeroData() {
       try {
-        const landingRes = await fetch("/api/landing", { cache: "no-store" });
+        const landingRes = await fetch("/api/landing");
         const landingJson = await landingRes.json();
         if (landingJson.success && landingJson.data) {
           if (landingJson.data.hero) {
@@ -219,12 +224,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
 
     loadDynamicHeroData();
 
-    // Re-pull the latest config whenever the visitor / admin comes back to this tab
-    const handleVisibility = () => {
-      if (document.visibilityState === "visible") loadDynamicHeroData();
-    };
-    document.addEventListener("visibilitychange", handleVisibility);
-
     // BroadcastChannel sync across tabs for instant admin preview
     const handleBroadcast = (e: MessageEvent) => {
       if (e.data) {
@@ -242,13 +241,19 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
     } catch {}
 
     return () => {
-      document.removeEventListener("visibilitychange", handleVisibility);
       if (channel) {
         channel.removeEventListener("message", handleBroadcast);
         channel.close();
       }
     };
   }, []);
+
+  // Keep active project in sync if projects list is updated
+  useEffect(() => {
+    if (projectsList.length > 0 && !projectsList.some((p) => p.id === activeProject.id)) {
+      setActiveProject(projectsList[0]);
+    }
+  }, [projectsList, activeProject.id]);
 
   const currentHero = heroData || initialData || DEFAULT_LANDING_DATA.hero;
   const imageUrl =
@@ -458,11 +463,47 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           // ════════════════════════════════════════════════════════════════
           .to({}, { duration: 0.5 })
 
-          // Phase 3 (no blank exit): the stage is NOT faded out any more. Previously the tablet,
-          // header and rail were faded to 0 while the section was still pinned, which left a full
-          // empty screen before the next section. Now the pin simply releases at the end of the
-          // hold and the fully visible stage scrolls up while the next section slides in below it.
-          .to({}, { duration: 0.02 });
+          // ════════════════════════════════════════════════════════════════
+          // Phase 3: Smooth Exit Transition to next page section (0.85 -> 1.0)
+          // ════════════════════════════════════════════════════════════════
+          .to(
+            tabletWrapperRef.current,
+            {
+              scale: 0.96,
+              yPercent: -8,
+              autoAlpha: 0,
+              duration: 0.15,
+              ease: "power1.in",
+            },
+            0.85
+          )
+          .to(
+            projectRailRef.current,
+            {
+              autoAlpha: 0,
+              pointerEvents: "none",
+              x: -25,
+              duration: 0.12,
+            },
+            0.85
+          )
+          .to(
+            browserScreenRef.current,
+            {
+              pointerEvents: "none",
+              duration: 0.05,
+            },
+            0.85
+          )
+          .to(
+            explorationHeaderRef.current,
+            {
+              autoAlpha: 0,
+              y: -20,
+              duration: 0.12,
+            },
+            0.85
+          );
 
         // Refresh ScrollTrigger after initial hydration/render settles on hard refresh
         const refresh = () => ScrollTrigger.refresh();
@@ -735,7 +776,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
                     initialUrl={activeProject.liveUrl}
                     activeProjectName={activeProject.name}
                     active={browserActive}
-                    projects={projectsList}
                   />
                 </div>
               </TabletFrame>
@@ -813,7 +853,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               <EmbeddedBrowser
                 initialUrl={activeProject.liveUrl}
                 activeProjectName={activeProject.name}
-                projects={projectsList}
               />
             </TabletFrame>
           </div>

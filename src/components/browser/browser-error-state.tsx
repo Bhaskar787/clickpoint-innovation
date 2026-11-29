@@ -7,20 +7,13 @@ interface BrowserErrorStateProps {
   url: string;
   onRetry: () => void;
   onSelectProject?: (url: string) => void;
-  projects?: { id: string; name: string; liveUrl: string }[];
-  reason?: string;
 }
 
 export function BrowserErrorState({
   url,
   onRetry,
   onSelectProject,
-  projects,
-  reason,
 }: BrowserErrorStateProps) {
-  const altProjects = (projects && projects.length > 0 ? projects : SHOWCASE_PROJECTS)
-    .filter((p) => p.liveUrl !== url)
-    .slice(0, 3);
   const displayHost = (() => {
     try {
       return new URL(url).hostname;
@@ -52,13 +45,7 @@ export function BrowserErrorState({
 
         {/* Clear Security Explanation */}
         <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
-          {reason === "unreachable" || reason === "timeout" ? (
-            <>This website could not be reached right now. It may be offline or the URL may be wrong.</>
-          ) : (
-            <>
-              This website sends <span className="font-semibold text-slate-800 dark:text-slate-300">X-Frame-Options</span> or <span className="font-semibold text-slate-800 dark:text-slate-300">CSP frame-ancestors</span> headers that stop it from being shown inside another page.
-            </>
-          )}
+          This live website utilizes <span className="font-semibold text-slate-800 dark:text-slate-300">X-Frame-Options</span> or <span className="font-semibold text-slate-800 dark:text-slate-300">CSP frame-ancestors</span> security policies that prevent third-party preview embedding.
         </p>
 
         {/* Action Buttons: Try Again & Open in New Tab */}
@@ -90,7 +77,7 @@ export function BrowserErrorState({
               Explore Alternative Projects
             </p>
             <div className="flex flex-wrap items-center justify-center gap-1.5">
-              {altProjects.map((p) => (
+              {SHOWCASE_PROJECTS.slice(0, 3).map((p) => (
                 <button
                   key={p.id}
                   type="button"
