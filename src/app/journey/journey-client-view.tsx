@@ -1,20 +1,14 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Milestone,
   Calendar,
-  MapPin,
   Users,
-  Award,
   Zap,
-  Sparkles,
   ChevronRight,
   ChevronLeft,
-  ArrowRight,
   X,
   Camera,
   CheckCircle2,
@@ -23,8 +17,8 @@ import {
   Bot,
 } from "lucide-react";
 import Navbar from "@/components/layout/navbar";
+import { PageHeader, PageHeaderStats } from "@/components/layout/page-header";
 import Footer from "@/components/layout/footer";
-import { Button } from "@/components/ui/button";
 import QuickEnquiryModal from "@/components/common/quick-enquiry-modal";
 import CtaSection from "@/components/sections/cta-section";
 import { JourneyPageContent, TimelineEra, EventItem } from "@/types";
@@ -147,76 +141,30 @@ export default function JourneyClientView({ initialContent }: JourneyClientViewP
 
   const activeEra = eras[activeEraIndex] || eras[0];
 
+  // Same rule as before: the last three words of the CMS title are highlighted
+  const heroWords: string[] = (hero.title || "").split(" ").filter(Boolean);
+  const heroTitle = hero.title
+    ? { lead: heroWords.slice(0, -3).join(" "), highlight: heroWords.slice(-3).join(" ") }
+    : { lead: "From a 4-person studio to an", highlight: "AI-first partner" };
+
   return (
     <div className="min-h-screen bg-background text-ink dark:text-white transition-colors duration-200">
-      <Navbar />
+      <Navbar transparentOnTop />
 
-      {/* ================= HERO SECTION ================= */}
-      <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-20 overflow-hidden bg-gradient-to-b from-violet-50/70 via-background to-background dark:from-[#090b1c] dark:via-[#0b0e26] dark:to-background border-b border-violet-100 dark:border-slate-800">
-        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px]" />
-          <div className="absolute -top-32 right-[-10%] h-[550px] w-[550px] rounded-full bg-gradient-to-br from-violet-400/30 via-indigo-300/20 to-transparent blur-[120px]" />
-          <div className="absolute top-1/3 left-[-10%] h-[400px] w-[400px] rounded-full bg-gradient-to-tr from-amber-400/20 to-transparent blur-[100px]" />
-        </div>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* LEFT-ALIGNED BREADCRUMB ROUTE */}
-          <div className="mb-6 flex items-center justify-start gap-2 text-xs font-semibold text-ink/60 dark:text-slate-400">
-            <Link href="/" className="hover:text-violet-600 dark:hover:text-violet-300 transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-ink/40 dark:text-slate-600" />
-            <span className="text-violet-600 dark:text-violet-300 font-bold">Our Journey & Events</span>
-          </div>
-
-          {/* CENTER-ALIGNED HERO CONTENT */}
-          <div className="mx-auto max-w-4xl text-center space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xs bg-violet-50 dark:bg-white/[0.04] border border-violet-200/80 dark:border-white/[0.08] text-violet-600 dark:text-violet-300 text-[12px] font-semibold uppercase tracking-[0.06em]">
-              <Milestone className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
-              <span>{hero.badge || "Our Journey & Milestones"}</span>
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-              {hero.title ? (
-                <>
-                  {hero.title.split(" ").slice(0, -3).join(" ")}{" "}
-                  <span className="text-violet-600 dark:text-orange-500">
-                    {hero.title.split(" ").slice(-3).join(" ")}
-                  </span>
-                </>
-              ) : (
-                <>
-                  From a 4-person studio to an{" "}
-                  <span className="text-violet-600 dark:text-orange-500">
-                    AI-first partner
-                  </span>
-                </>
-              )}
-            </h1>
-
-            <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto font-medium pt-1">
-              {hero.subtitle}
-            </p>
-
-            {/* Metrics Counter Bar */}
-            {metricsBar && metricsBar.length > 0 && (
-              <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-md bg-white/70 dark:bg-[#131c31]/80 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] shadow-sm">
-                {metricsBar.map((mb, idx) => (
-                  <div key={idx} className="text-center p-2">
-                    <p className="font-display text-2xl sm:text-3xl font-extrabold text-violet-600 dark:text-violet-400">
-                      {mb.value}
-                    </p>
-                    <p className="text-xs font-semibold text-ink dark:text-white mt-1">{mb.label}</p>
-                    {mb.sublabel && (
-                      <p className="text-[10px] text-ink/60 dark:text-slate-400 font-medium">{mb.sublabel}</p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+      {/* ================= HERO — shared page header ================= */}
+      <PageHeader
+        breadcrumb={[{ label: "Our Journey & Events" }]}
+        badge={hero.badge || "Our Journey & Milestones"}
+        title={heroTitle.lead}
+        highlight={heroTitle.highlight}
+        subtitle={hero.subtitle}
+      >
+        {metricsBar && metricsBar.length > 0 && (
+          <PageHeaderStats
+            items={metricsBar.map((mb) => ({ value: mb.value, label: mb.label, caption: mb.sublabel }))}
+          />
+        )}
+      </PageHeader>
 
       {/* ================= SECTION 1: INTERACTIVE HORIZONTAL TIMELINE ================= */}
       {eras && eras.length > 0 && (
@@ -333,7 +281,7 @@ export default function JourneyClientView({ initialContent }: JourneyClientViewP
                     onClick={() => setActiveEraIndex((prev) => Math.max(0, prev - 1))}
                     disabled={activeEraIndex === 0}
                     aria-label="Previous Era"
-                    className="p-1.5 sm:px-2.5 sm:py-1 rounded-sm border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] text-slate-600 dark:text-slate-300 hover:text-violet-600 hover:border-violet-400 dark:hover:text-violet-400 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center gap-1 font-poppins text-xs font-semibold shadow-xs"
+                    className="p-1.5 sm:px-2.5 sm:py-1 rounded-sm border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] text-slate-600 dark:text-slate-300 hover:text-violet-600 hover:border-violet-400 dark:hover:text-violet-400 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center gap-1 font-poppins text-xs font-semibold shadow-xs"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     <span className="hidden sm:inline">Prev</span>
@@ -343,7 +291,7 @@ export default function JourneyClientView({ initialContent }: JourneyClientViewP
                     onClick={() => setActiveEraIndex((prev) => Math.min(eras.length - 1, prev + 1))}
                     disabled={activeEraIndex === eras.length - 1}
                     aria-label="Next Era"
-                    className="p-1.5 sm:px-2.5 sm:py-1 rounded-sm border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] text-slate-600 dark:text-slate-300 hover:text-violet-600 hover:border-violet-400 dark:hover:text-violet-400 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center gap-1 font-poppins text-xs font-semibold shadow-xs"
+                    className="p-1.5 sm:px-2.5 sm:py-1 rounded-sm border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] text-slate-600 dark:text-slate-300 hover:text-violet-600 hover:border-violet-400 dark:hover:text-violet-400 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center gap-1 font-poppins text-xs font-semibold shadow-xs"
                   >
                     <span className="hidden sm:inline">Next</span>
                     <ChevronRight className="h-4 w-4" />
@@ -374,7 +322,7 @@ export default function JourneyClientView({ initialContent }: JourneyClientViewP
 
                     {/* Active Filled Progress Line (Clean solid line, no glow) */}
                     <div
-                      className="absolute top-0 left-0 h-full bg-gradient-to-r from-violet-600 via-indigo-500 to-violet-500 dark:from-violet-500 dark:via-purple-400 dark:to-violet-400 rounded-full transition-[width] duration-500 ease-out z-1"
+                      className="absolute top-0 left-0 h-full bg-brand-600 dark:bg-brand-400 rounded-full transition-[width] duration-500 ease-out z-1"
                       style={{
                         width: `${(activeEraIndex / Math.max(1, eras.length - 1)) * 100}%`,
                       }}
@@ -427,7 +375,7 @@ export default function JourneyClientView({ initialContent }: JourneyClientViewP
                             </div>
                           ) : (
                             /* Future Unvisited Circle Dot */
-                            <div className="size-7 sm:size-8 rounded-full border-2 border-violet-200/80 dark:border-slate-700 bg-white dark:bg-[#131c31] flex items-center justify-center transition-all duration-200 group-hover:border-violet-400 dark:group-hover:border-slate-500 group-hover:scale-110 shadow-xs">
+                            <div className="size-7 sm:size-8 rounded-full border-2 border-violet-200/80 dark:border-slate-700 bg-white dark:bg-[#0E1426] flex items-center justify-center transition-all duration-200 group-hover:border-violet-400 dark:group-hover:border-slate-500 group-hover:scale-110 shadow-xs">
                               <span className="size-2 sm:size-2.5 rounded-full bg-slate-300 dark:bg-slate-600 group-hover:bg-violet-500 dark:group-hover:bg-slate-400 transition-colors block" />
                             </div>
                           )}
@@ -498,7 +446,7 @@ export default function JourneyClientView({ initialContent }: JourneyClientViewP
                       id={`event-card-${event.id}`}
                       key={event.id}
                       onClick={(e) => handleOpenEvent(e, event)}
-                      className="group relative cursor-pointer overflow-hidden rounded-md bg-white dark:bg-[#131c31] border border-slate-200/80 dark:border-white/[0.08] shadow-sm hover:border-slate-300 dark:hover:border-white/[0.16] hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+                      className="group relative cursor-pointer overflow-hidden rounded-md bg-white dark:bg-[#0E1426] border border-slate-200/80 dark:border-white/[0.08] shadow-sm hover:border-slate-300 dark:hover:border-white/[0.16] hover:-translate-y-0.5 transition-all flex flex-col justify-between"
                     >
                       {/* Cover Photo Frame with subtle hover zoom only on image */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950">
@@ -666,7 +614,7 @@ export default function JourneyClientView({ initialContent }: JourneyClientViewP
                     </div>
 
                     {/* Right Column: Clean Detail Panel (~32% on Desktop, matching Broadway Infosys) */}
-                    <div className="relative md:w-[35%] lg:w-[32%] h-[55%] md:h-full bg-white dark:bg-[#131c31] border-t md:border-t-0 md:border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-hidden">
+                    <div className="relative md:w-[35%] lg:w-[32%] h-[55%] md:h-full bg-white dark:bg-[#0E1426] border-t md:border-t-0 md:border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-hidden">
                       {/* Header with Title, Date and Close Button */}
                       <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 shrink-0 relative pr-14 text-left">
                         <button
@@ -784,7 +732,7 @@ export default function JourneyClientView({ initialContent }: JourneyClientViewP
       </AnimatePresence>
 
       {/* ================= SECTION 3: CORE OPERATING VALUES ================= */}
-      <section className="py-20 lg:py-28 bg-cloud-100/60 dark:bg-[#0f172a]/50 border-t border-violet-100 dark:border-slate-800">
+      <section className="py-20 lg:py-28 bg-cloud-100/60 dark:bg-[#0B1020]/50 border-t border-violet-100 dark:border-slate-800">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3 text-left mb-16">
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-violet-600 dark:text-violet-400">
@@ -803,7 +751,7 @@ export default function JourneyClientView({ initialContent }: JourneyClientViewP
             {(content.ethosSection?.pillars || DEFAULT_JOURNEY_PAGE_DATA.ethosSection?.pillars || []).map((pillar, idx) => {
               const EthosIcon = [Zap, Code2, Users, Bot][idx % 4] || Zap;
               return (
-                <div key={pillar.id || idx} className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-xs">
+                <div key={pillar.id || idx} className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-6 shadow-xs">
                   <div className="flex h-11 w-11 items-center justify-center rounded-sm bg-violet-50 dark:bg-white/[0.04] text-violet-600 dark:text-violet-300 mb-5 border border-violet-100 dark:border-white/[0.08]">
                     <EthosIcon className="h-5 w-5" />
                   </div>

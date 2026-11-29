@@ -143,7 +143,7 @@ export default function Hero({ initialData }: HeroProps = {}) {
   const imageUrl = currentHero.imageUrl || DEFAULT_LANDING_DATA.hero.imageUrl;
 
   return (
-    <section className="relative overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28 transition-colors duration-300 bg-slate-50 dark:bg-[#0b0d22] text-slate-900 dark:text-slate-100">
+    <section className="relative overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28 transition-colors duration-300 bg-slate-50 dark:bg-[#070A18] text-slate-900 dark:text-slate-100">
       
       {/* ================= SPOTLIGHT & GRAPH GRID BACKGROUND ================= */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -274,7 +274,7 @@ export default function Hero({ initialData }: HeroProps = {}) {
                 {ratingStats.avatars.map((client, i) => (
                   <div
                     key={i}
-                    className="inline-block h-8 w-8 rounded-full ring-2 ring-white dark:ring-[#0b0d22] bg-slate-800 overflow-hidden flex items-center justify-center text-white text-[11px] font-bold shrink-0"
+                    className="inline-block h-8 w-8 rounded-full ring-2 ring-white dark:ring-[#070A18] bg-slate-800 overflow-hidden flex items-center justify-center text-white text-[11px] font-bold shrink-0"
                     title={client.name}
                   >
                     {client.avatarUrl ? (

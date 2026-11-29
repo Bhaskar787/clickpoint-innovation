@@ -71,7 +71,7 @@ const INITIAL_DEMO_ELEMENTS: DrawElement[] = [
   {
     id: "demo-loop-1",
     type: "pen",
-    color: "#0f172a",
+    color: "#0B1020",
     width: 3.5,
     points: [
       { x: 180, y: 220 },
@@ -94,7 +94,7 @@ const INITIAL_DEMO_ELEMENTS: DrawElement[] = [
   {
     id: "demo-slash-2",
     type: "pen",
-    color: "#0f172a",
+    color: "#0B1020",
     width: 3.5,
     points: [
       { x: 205, y: 165 },
@@ -106,7 +106,7 @@ const INITIAL_DEMO_ELEMENTS: DrawElement[] = [
   {
     id: "demo-swoop-3",
     type: "pen",
-    color: "#0f172a",
+    color: "#0B1020",
     width: 3.5,
     points: [
       { x: 140, y: 230 },
@@ -584,7 +584,7 @@ export function DrawingCanvas({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-full bg-white dark:bg-[#070b16] select-none overflow-hidden"
+      className="relative w-full h-full bg-white dark:bg-[#05070F] select-none overflow-hidden"
       style={{
         touchAction: "none",
         backgroundImage:

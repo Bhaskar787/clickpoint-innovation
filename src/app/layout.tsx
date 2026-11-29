@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { ThemeProvider, SiteDataProvider } from "@/components/common/theme-provider";
 import { ChatbotWidget } from "@/components/common/chatbot-widget";
 import { Toaster } from "sonner";
 import { getChatbotServerData, getLandingPageData } from "@/server/actions/landing";
 import TopLoader from "@/components/common/top-loader";
+import { WelcomeIntro, WELCOME_INTRO_HEAD_SCRIPT } from "@/components/common/welcome-intro";
+import { InteractionLayer } from "@/components/common/interaction-layer";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
+// Switzer is loaded from Fontshare's own servers (see <head>). Its ITF Free Font License allows
+// self-hosting for our own site but forbids making the font files available through a public
+// repository, so the files are deliberately not committed here.
+const FONTSHARE_CSS = "https://api.fontshare.com/v2/css?f[]=switzer@1,2&display=swap";
 
 export async function generateMetadata(): Promise<Metadata> {
   const landingData = await getLandingPageData();
@@ -47,11 +46,16 @@ export default async function RootLayout({
   const faviconUrl = landingData?.systemSettings?.faviconUrl || "/images/fav3.png";
 
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" href={faviconUrl} />
         <link rel="shortcut icon" href={faviconUrl} />
         <link rel="apple-touch-icon" href={faviconUrl} />
+        <script dangerouslySetInnerHTML={{ __html: WELCOME_INTRO_HEAD_SCRIPT }} />
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href={FONTSHARE_CSS} />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -69,7 +73,8 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="font-poppins font-sans antialiased">
+      <body className="font-sans antialiased">
+        <WelcomeIntro />
         <TopLoader />
         <SiteDataProvider
           navbar={landingData?.navbar}
@@ -81,6 +86,7 @@ export default async function RootLayout({
           <ThemeProvider>
             {children}
             <ChatbotWidget initialData={chatbotData} />
+            <InteractionLayer />
             <Toaster position="top-right" richColors closeButton duration={4000} />
           </ThemeProvider>
         </SiteDataProvider>

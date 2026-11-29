@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { toast } from "sonner";
 import {
   Mail,
@@ -11,10 +10,10 @@ import {
   Send,
   CheckCircle2,
   Loader2,
-  ChevronRight,
   ChevronDown,
 } from "lucide-react";
 import Navbar from "@/components/layout/navbar";
+import { PageHeader } from "@/components/layout/page-header";
 import Footer from "@/components/layout/footer";
 import CtaSection from "@/components/sections/cta-section";
 import { Button } from "@/components/ui/button";
@@ -70,6 +69,12 @@ export default function ContactClientView({ initialContent }: ContactClientViewP
 
   const telHref = `tel:${(contactInfo.phone || "").replace(/[^+\d]/g, "")}`;
   const mailHref = `mailto:${contactInfo.email || ""}`;
+
+  // Same rule as before: the last two words of the CMS title are highlighted.
+  const heroWords: string[] = (hero.title || "").split(" ").filter(Boolean);
+  const heroTitle = heroWords.length
+    ? { lead: heroWords.slice(0, -2).join(" "), highlight: heroWords.slice(-2).join(" ") }
+    : { lead: "Let’s Build Something Amazing", highlight: "Together" };
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -161,52 +166,16 @@ export default function ContactClientView({ initialContent }: ContactClientViewP
 
   return (
     <main className="relative bg-background text-ink">
-      <Navbar />
+      <Navbar transparentOnTop />
 
-      {/* Hero Header */}
-      <section className="overflow-hidden pt-32 pb-8 lg:pt-36">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* LEFT-ALIGNED BREADCRUMB ROUTE */}
-          <div className="mb-6 flex items-center justify-start gap-2 text-xs font-semibold text-ink/60 dark:text-slate-400">
-            <Link href="/" className="hover:text-violet-600 dark:hover:text-violet-300 transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-ink/40 dark:text-slate-600" />
-            <span className="text-violet-600 dark:text-violet-300 font-bold">Contact</span>
-          </div>
-
-          {/* CENTER-ALIGNED HERO CONTENT */}
-          <div className="mx-auto max-w-4xl text-center space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xs bg-violet-50 dark:bg-white/[0.04] border border-violet-200/80 dark:border-white/[0.08] text-violet-600 dark:text-violet-300 text-[12px] font-semibold uppercase tracking-[0.06em] shadow-xs">
-              <Mail className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
-              <span>{hero.badge || "Get In Touch"}</span>
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-              {hero.title ? (
-                <>
-                  {hero.title.split(" ").slice(0, -2).join(" ")}{" "}
-                  <span className="text-violet-600 dark:text-orange-500">
-                    {hero.title.split(" ").slice(-2).join(" ")}
-                  </span>
-                </>
-              ) : (
-                <>
-                  Let’s Build Something Amazing{" "}
-                  <span className="text-violet-600 dark:text-orange-500">
-                    Together
-                  </span>
-                </>
-              )}
-            </h1>
-
-            <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium pt-1">
-              {hero.subtitle}
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* Hero — shared page header */}
+      <PageHeader
+        breadcrumb={[{ label: "Contact" }]}
+        badge={hero.badge || "Get In Touch"}
+        title={heroTitle.lead}
+        highlight={heroTitle.highlight}
+        subtitle={hero.subtitle}
+      />
 
       {/* Main Interactive Contact Section */}
       <section className="py-12 lg:py-16">
@@ -214,7 +183,7 @@ export default function ContactClientView({ initialContent }: ContactClientViewP
           <div className="grid min-w-0 items-start gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             
             {/* Left Column: Interactive Project Inquiry Form */}
-            <div className="min-w-0 w-full rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-5 sm:p-7 lg:p-10 shadow-xs">
+            <div className="min-w-0 w-full rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-5 sm:p-7 lg:p-10 shadow-xs">
               {!formSubmitted ? (
                 <form
                   onSubmit={handleSubmit}
@@ -459,7 +428,7 @@ export default function ContactClientView({ initialContent }: ContactClientViewP
             <div className="sticky top-24 z-10 min-w-0 self-start space-y-8">
               
               {/* Office / HQ Card */}
-              <div className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-5 sm:p-7 shadow-xs transition-all hover:border-slate-300 dark:hover:border-white/[0.16]">
+              <div className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-5 sm:p-7 shadow-xs transition-all hover:border-slate-300 dark:hover:border-white/[0.16]">
                 <div className="flex items-start gap-3 pb-4 border-b border-slate-100 dark:border-slate-800 mb-5 sm:items-center">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-violet-50 dark:bg-slate-800 text-violet-600 dark:text-violet-300 border border-violet-100 dark:border-slate-700 font-bold shadow-xs">
                     <MapPin className="h-5 w-5 text-violet-600 dark:text-violet-300" />
@@ -495,29 +464,29 @@ export default function ContactClientView({ initialContent }: ContactClientViewP
               </div>
 
               {/* Direct Channels Box */}
-              <div className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-gradient-to-br from-[#1b4397] via-[#153880] to-[#0e2764] p-5 sm:p-7 text-white shadow-xs">
+              <div className="surface-night rounded-md border border-white/10 bg-night p-5 sm:p-7 text-white shadow-xs">
                 <h4 className="font-display text-lg font-bold text-white mb-2 break-words">
                   {contactInfo.directChannelsTitle || "Direct Executive Email Channels"}
                 </h4>
-                <p className="text-xs text-violet-200/80 leading-relaxed mb-4 break-words">
+                <p className="text-xs text-white/65 leading-relaxed mb-4 break-words">
                   {contactInfo.directChannelsSubtitle || "For urgent technical RFPs or enterprise partnership inquiries:"}
                 </p>
 
                 <div className="space-y-2 text-xs">
                   <div className="flex flex-col gap-1 py-1.5 border-b border-white/10 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="shrink-0 text-violet-300">Client Inquiries</span>
-                    <a href={mailHref} className="font-mono text-white font-bold hover:underline break-all sm:text-right">
+                    <span className="shrink-0 text-brand-300">Client Inquiries</span>
+                    <a href={mailHref} className="font-mono text-white font-bold hover:text-accent-500 hover:underline break-all sm:text-right">
                       {contactInfo.email}
                     </a>
                   </div>
                   <div className="flex flex-col gap-1 py-1.5 border-b border-white/10 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="shrink-0 text-violet-300">Direct Contact</span>
-                    <a href={telHref} className="font-mono text-white font-bold hover:underline break-all sm:text-right">
+                    <span className="shrink-0 text-brand-300">Direct Contact</span>
+                    <a href={telHref} className="font-mono text-white font-bold hover:text-accent-500 hover:underline break-all sm:text-right">
                       {contactInfo.phone}
                     </a>
                   </div>
                   <div className="flex flex-col gap-1 py-1.5 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="shrink-0 text-violet-300">Working Hours</span>
+                    <span className="shrink-0 text-brand-300">Working Hours</span>
                     <span className="font-mono text-white font-bold break-words sm:text-right">
                       {contactInfo.hours}
                     </span>
@@ -564,7 +533,7 @@ export default function ContactClientView({ initialContent }: ContactClientViewP
           </div>
 
           {/* Landscape Embedded Google Map */}
-          <div className="overflow-hidden rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-1.5 shadow-md">
+          <div className="overflow-hidden rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-1.5 shadow-md">
             <iframe
               src={contactInfo.mapUrl || DEFAULT_CONTACT_PAGE_DATA.contactInfo.mapUrl}
               width="100%"

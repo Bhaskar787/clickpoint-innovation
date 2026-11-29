@@ -54,7 +54,7 @@ const COLLAB_PARTICIPANTS = [
   {
     id: "clickpoint",
     name: "ClickPoint",
-    color: "#f58220", // Brand Warm Amber
+    color: "#FF9B00", // Brand Warm Amber
     cursorAngle: 0,
     initialX: "48%",
     initialY: "90%",
@@ -66,7 +66,7 @@ const COLLAB_PARTICIPANTS = [
 
 export function InteractiveWorkspace() {
   const [activeTool, setActiveTool] = useState<WhiteboardTool>("pen");
-  const [color, setColor] = useState("#0f172a");
+  const [color, setColor] = useState("#0B1020");
   const [strokeWidth, setStrokeWidth] = useState(3.5);
 
   const [canUndo, setCanUndo] = useState(false);
@@ -77,7 +77,7 @@ export function InteractiveWorkspace() {
   const [clearTrigger, setClearTrigger] = useState(0);
 
   return (
-    <div className="relative w-full h-full bg-white dark:bg-[#070b16] select-none overflow-hidden">
+    <div className="relative w-full h-full bg-white dark:bg-[#05070F] select-none overflow-hidden">
       {/* 1. Floating Top Whiteboard Toolbar */}
       <WhiteboardToolbar
         activeTool={activeTool}

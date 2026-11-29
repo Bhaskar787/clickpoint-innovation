@@ -71,12 +71,12 @@ export function SectionNavSidebar({
       pillActive: "bg-violet-600 text-white shadow-sm shadow-violet-600/30",
     },
     blue: {
-      activeBorder: "border-blue-400 dark:border-blue-600",
-      activeBg: "bg-blue-50/90 dark:bg-blue-950/50",
-      activeText: "text-blue-700 dark:text-blue-300",
-      badgeBg: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-      iconActive: "text-blue-600 dark:text-blue-400",
-      pillActive: "bg-blue-600 text-white shadow-sm shadow-blue-600/30",
+      activeBorder: "border-brand-400 dark:border-brand-600",
+      activeBg: "bg-brand-50/90 dark:bg-brand-950/50",
+      activeText: "text-brand-700 dark:text-brand-300",
+      badgeBg: "bg-brand-500/10 text-brand-600 dark:text-brand-400 border-brand-500/20",
+      iconActive: "text-brand-600 dark:text-brand-400",
+      pillActive: "bg-brand-600 text-white shadow-sm shadow-brand-600/30",
     },
     emerald: {
       activeBorder: "border-emerald-400 dark:border-emerald-600",
@@ -92,13 +92,13 @@ export function SectionNavSidebar({
 
   return (
     <div
-      className={`rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-3.5 sm:p-4 shadow-xs space-y-3 ${className}`}
+      className={`rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-3.5 sm:p-4 shadow-xs space-y-3 ${className}`}
     >
       {/* Header with Title and Section Counter */}
       <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-3">
         <div className="flex items-center gap-2">
           <Layers className="h-4 w-4 text-slate-400" />
-          <h4 className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
             {title}
           </h4>
         </div>
@@ -115,7 +115,7 @@ export function SectionNavSidebar({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search S.N. or section..."
-            className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all"
+            className="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070A14] text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all"
           />
           <Search className="h-3.5 w-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
@@ -140,7 +140,7 @@ export function SectionNavSidebar({
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
               }`}
             >
-              <span className="font-mono text-[11px] font-black">{formattedNumber}</span>
+              <span className="font-mono text-[11px] font-semibold">{formattedNumber}</span>
               <span className="truncate max-w-[120px]">{sec.title}</span>
             </button>
           );
@@ -172,7 +172,7 @@ export function SectionNavSidebar({
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   {/* S.N. Badge */}
                   <span
-                    className={`font-mono text-[10px] font-black px-1.5 py-0.5 rounded-md border shrink-0 transition-colors ${
+                    className={`font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-md border shrink-0 transition-colors ${
                       isSelected
                         ? theme.badgeBg
                         : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200/60 dark:border-slate-700/60 group-hover:border-slate-300"

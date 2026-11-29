@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Zap } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
 import { DEFAULT_LANDING_DATA } from "@/data/default-landing-data";
 import { useSiteData } from "@/components/common/theme-provider";
 
+import { MaskReveal } from "@/components/common/mask-reveal";
 const CTA_CACHE_KEY = "clickpoint_cta_cache_v2";
 
 function getCachedCtaData() {
@@ -64,58 +64,54 @@ export default function CtaSection({ initialData }: CtaSectionProps = {}) {
   }, [initialData]);
 
   return (
-    <section className="relative py-20 lg:py-24 transition-colors duration-300">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="surface-night grain relative isolate overflow-hidden py-28 lg:py-40">
+      {/* Oversized faded mark + brand light */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -bottom-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-brand-600/30 blur-[140px]" />
+        <div className="absolute -right-24 top-10 h-72 w-72 rounded-full bg-accent-500/15 blur-[120px]" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/brand/clickpoint-mark.webp"
+          alt=""
+          width={740}
+          height={502}
+          loading="lazy"
+          className="absolute -right-[12%] bottom-[-18%] w-[70vw] max-w-[900px] rotate-[-8deg] opacity-[0.06] lg:w-[52vw]"
+        />
+      </div>
+
+      <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="relative overflow-hidden rounded-lg bg-slate-950 border border-white/[0.10] px-8 py-16 text-center shadow-lg"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Ambient Glowing Spotlights */}
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-violet-600/40 blur-[100px]" />
-          <div className="pointer-events-none absolute -bottom-24 right-0 h-64 w-64 rounded-full bg-orange-500/30 blur-[100px]" />
+          {ctaData.badge && <span className="bracket-label text-white/75">{ctaData.badge}</span>}
 
-          <div className="relative z-10 max-w-[640px] mx-auto">
-            {/* Dynamic Badge */}
-            {ctaData.badge && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xs border border-white/[0.10] bg-white/[0.04] text-violet-300 text-[12px] font-semibold uppercase tracking-[0.06em] mb-6">
-                <span>{ctaData.badge}</span>
-              </div>
-            )}
+          <h2 className="display-lg mt-8 max-w-5xl text-white">
+<MaskReveal>
+            {ctaData.title || "Let's Build Your Next"}{" "}
+            <span className="text-accent-500">{ctaData.titleHighlight || "Breakthrough Product"}</span>
+          </MaskReveal>
+</h2>
 
-            {/* Main Title with Gradient Highlight */}
-            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-white leading-[1.2]">
-              {ctaData.title || "Let's Build Your Next"}{" "}
-              <span className="bg-gradient-to-r from-orange-400 via-amber-400 to-violet-400 bg-clip-text text-transparent">
-                {ctaData.titleHighlight || "Breakthrough Product"}
-              </span>
-            </h2>
-
-            {/* Dynamic Subtitle */}
-            <p className="mt-4 text-[16px] sm:text-[18px] text-slate-300 font-normal leading-relaxed">
+          <div className="mt-12 grid gap-8 border-t border-white/10 pt-10 lg:grid-cols-12 lg:items-center">
+            <p className="max-w-xl text-[16px] leading-relaxed text-white/65 sm:text-[18px] lg:col-span-6">
               {ctaData.subtitle || "Partner with our engineering team to design, build, and launch software systems that outperform."}
             </p>
-
-            {/* Dynamic Action Buttons (44px height, 6px radius, 12px gap) */}
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a href={ctaData.buttonLink || "/contact"} className="w-full sm:w-auto">
-                <Button size="default" className="group w-full sm:w-auto h-11 px-6 rounded-sm font-semibold shadow-sm transition-all">
-                  <span>{ctaData.buttonText || "Schedule Technical Consultation"}</span>
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
+            <div className="flex flex-wrap items-center gap-3 lg:col-span-6 lg:justify-end">
+              <a href={ctaData.buttonLink || "/contact"} className="btn-pill btn-pill-accent">
+                {ctaData.buttonText || "Schedule Technical Consultation"}
+                <span className="btn-pill-icon">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
               </a>
-
-              <a href={ctaData.secondaryButtonLink || "/case-studies"} className="w-full sm:w-auto">
-                <Button
-                  variant="outline"
-                  size="default"
-                  className="w-full sm:w-auto h-11 px-6 rounded-sm font-semibold border-white/[0.18] text-slate-200 hover:bg-white/[0.06]"
-                >
-                  <span>{ctaData.secondaryButtonText || "Explore Case Studies"}</span>
-                </Button>
-              </a>
+              {(ctaData.secondaryButtonText || !ctaData.buttonText) && (
+                <a href={ctaData.secondaryButtonLink || "/case-studies"} className="btn-pill btn-pill-ghost">
+                  {ctaData.secondaryButtonText || "Explore Case Studies"}
+                </a>
+              )}
             </div>
           </div>
         </motion.div>

@@ -41,7 +41,7 @@ interface JobApplication {
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: React.ComponentType<any> }> = {
   PENDING:    { label: "Pending",    color: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 border-amber-200 dark:border-amber-800/50", icon: Clock },
-  REVIEWING:  { label: "Reviewing",  color: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400 border-blue-200 dark:border-blue-800/50",       icon: Eye },
+  REVIEWING:  { label: "Reviewing",  color: "bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-400 border-brand-200 dark:border-brand-800/50",       icon: Eye },
   SHORTLISTED:{ label: "Shortlisted",color: "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400 border-purple-200 dark:border-purple-800/50", icon: Star },
   REJECTED:   { label: "Rejected",   color: "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400 border-rose-200 dark:border-rose-800/50",          icon: XCircle },
   HIRED:      { label: "Hired",      color: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/50", icon: CheckCircle2 },
@@ -429,7 +429,7 @@ export default function JobApplicationsView({ selectedItemId, onClearSelectedIte
                   </span>
                 )}
                 {selectedApp.attemptCount && selectedApp.attemptCount > 1 && (
-                  <span className="px-2 py-0.5 text-[10px] font-extrabold bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 rounded-full border border-blue-200 dark:border-blue-800">
+                  <span className="px-2 py-0.5 text-[10px] font-semibold bg-brand-100 text-brand-800 dark:bg-brand-950/80 dark:text-brand-300 rounded-full border border-brand-200 dark:border-brand-800">
                     Attempt {selectedApp.attemptCount}/3
                   </span>
                 )}
@@ -859,31 +859,26 @@ export default function JobApplicationsView({ selectedItemId, onClearSelectedIte
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="surface-night grain relative isolate overflow-hidden rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-brand-600/40 blur-[90px]" />
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg font-bold text-slate-900 dark:text-white">Job Applications</h1>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 rounded-full border border-emerald-200 dark:border-emerald-800 shadow-2xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Live Sync
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="bracket-label text-white/75">Applicant tracking</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-emerald-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Live sync
             </span>
             {unreadCount > 0 && (
-              <span className="px-2 py-0.5 text-[10px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-400 rounded-full border border-amber-200 dark:border-amber-800">
-                {unreadCount} Unread
-              </span>
+              <span className="rounded-full bg-accent-500 px-3 py-1 text-[11px] font-semibold text-night">{unreadCount} unread</span>
             )}
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Review and manage candidate applications for active positions
-          </p>
+          <h1 className="mt-4 font-display text-[28px] sm:text-[36px] font-medium leading-tight tracking-[-0.035em] text-white">Job applications</h1>
+          <p className="mt-2 text-[14px] text-white/60">Review and manage candidate applications for active positions.</p>
         </div>
 
-        <button
-          onClick={() => fetchApplications(false)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors self-start sm:self-auto"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-          Refresh Data
+        <button onClick={() => fetchApplications(false)} className="btn-pill btn-pill-ghost self-start sm:self-auto">
+          <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
+          Refresh data
         </button>
       </div>
 
@@ -895,7 +890,7 @@ export default function JobApplicationsView({ selectedItemId, onClearSelectedIte
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter by applicant name, email, or title..."
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600"
           />
         </div>
 
@@ -904,7 +899,7 @@ export default function JobApplicationsView({ selectedItemId, onClearSelectedIte
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 appearance-none cursor-pointer"
+            className="w-full pl-9 pr-8 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-600/20 focus:border-brand-600 appearance-none cursor-pointer"
           >
             <option value="ALL">All Statuses</option>
             {Object.entries(STATUS_CONFIG).map(([s, { label }]) => (
@@ -976,7 +971,7 @@ export default function JobApplicationsView({ selectedItemId, onClearSelectedIte
                         <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                           <span>{app.name}</span>
                           {app.attemptCount && app.attemptCount > 1 && (
-                            <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                            <span className="text-[9px] font-semibold uppercase px-1.5 py-0.2 rounded bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
                               Attempt {app.attemptCount}/3
                             </span>
                           )}

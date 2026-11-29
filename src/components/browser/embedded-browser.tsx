@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { BrowserToolbar } from "@/components/browser/browser-toolbar";
 import { BrowserLoadingState } from "@/components/browser/browser-loading-state";
-import { BrowserPreviewFallback, PreviewProject } from "@/components/browser/browser-preview-fallback";
+import { BrowserErrorState } from "@/components/browser/browser-error-state";
 import { BrowserSearchResults } from "@/components/browser/browser-search-results";
 import { cn } from "@/lib/utils";
 
@@ -17,8 +17,6 @@ interface EmbeddedBrowserProps {
    * Flip to true (e.g. when the visitor starts scrolling) to begin loading.
    */
   active?: boolean;
-  /** Projects from the CMS, used for the "alternative projects" shortcuts on the blocked screen */
-  projects?: PreviewProject[];
 }
 
 export function EmbeddedBrowser({
@@ -27,7 +25,6 @@ export function EmbeddedBrowser({
   onUrlChange,
   className,
   active = true,
-  projects,
 }: EmbeddedBrowserProps) {
   // Navigation stack state
   const [historyStack, setHistoryStack] = useState<string[]>([initialUrl]);
@@ -40,7 +37,6 @@ export function EmbeddedBrowser({
   const [isLoading, setIsLoading] = useState(!isSearchMode);
   const [hasError, setHasError] = useState(false);
   const [loadKey, setLoadKey] = useState(0); // Forces iframe refresh
-  const [blockReason, setBlockReason] = useState<string>("");
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -108,50 +104,6 @@ export function EmbeddedBrowser({
       setLoadKey((k) => k + 1);
     }
   }, [initialUrl, currentUrl, historyIndex]);
-
-  // Pre-check whether the site allows being framed. Sites that send X-Frame-Options /
-  // CSP frame-ancestors show Chrome's "refused to connect" page, which an iframe can never
-  // detect on its own. The admin saves the last check result on each project (embedStatus),
-  // so known-blocked sites show the preview instantly with no flash of the broken iframe.
-  useEffect(() => {
-    if (!active || isSearchMode || !/^https?:\/\//.test(currentUrl)) return;
-    let cancelled = false;
-
-    const saved = projects?.find((p: any) => p.liveUrl === currentUrl) as any;
-    const preBlocked = saved?.embedStatus === "blocked" || saved?.embedStatus === "unreachable";
-    if (preBlocked) {
-      setBlockReason(saved.embedStatus === "unreachable" ? "unreachable" : "saved-blocked");
-      setIsLoading(false);
-      setHasError(true);
-    } else {
-      setBlockReason("");
-    }
-
-    (async () => {
-      try {
-        const res = await fetch(`/api/embed-check?url=${encodeURIComponent(currentUrl)}`);
-        const json = await res.json();
-        if (cancelled) return;
-        if (json && json.embeddable === false) {
-          setBlockReason(json.reason || "blocked");
-          setIsLoading(false);
-          setHasError(true);
-        } else if (preBlocked) {
-          // site changed its headers and can be embedded now
-          setBlockReason("");
-          setHasError(false);
-          setIsLoading(true);
-          setLoadKey((k) => k + 1);
-        }
-      } catch {
-        // check failed -> keep whatever we know
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUrl, active, isSearchMode]);
 
   // Notify parent of current URL
   useEffect(() => {
@@ -248,7 +200,7 @@ export function EmbeddedBrowser({
   return (
     <div
       className={cn(
-        "relative flex flex-col w-full h-full bg-white dark:bg-[#070b16] select-none overflow-hidden",
+        "relative flex flex-col w-full h-full bg-white dark:bg-[#05070F] select-none overflow-hidden",
         className
       )}
     >
@@ -284,12 +236,9 @@ export function EmbeddedBrowser({
             onNavigate={handleNavigate}
           />
         ) : hasError ? (
-          /* Fallback: screenshot / custom preview when the site cannot be embedded */
-          <BrowserPreviewFallback
+          /* Error Fallback State (X-Frame-Options or CSP Restrictions) */
+          <BrowserErrorState
             url={currentUrl}
-            project={projects?.find((p) => p.liveUrl === currentUrl)}
-            projects={projects}
-            reason={blockReason}
             onRetry={handleReload}
             onSelectProject={handleNavigate}
           />

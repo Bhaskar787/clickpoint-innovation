@@ -1,5 +1,33 @@
 import type { Config } from "tailwindcss";
 
+const BRAND = {
+  50: "#EEF2FD",
+  100: "#DDE4FA",
+  200: "#BCC9F4",
+  300: "#92A6EC",
+  400: "#6680E0",
+  500: "#3F5DD0",
+  600: "#2239A9", // logo blue
+  700: "#1C2F8E",
+  800: "#182773",
+  900: "#141F5A",
+  950: "#0B1238",
+};
+
+const ACCENT = {
+  50: "#FFF8EB",
+  100: "#FFEFCC",
+  200: "#FFDC94",
+  300: "#FFC65C",
+  400: "#FFB02E",
+  500: "#FF9B00", // logo amber
+  600: "#E08600",
+  700: "#B86A00",
+  800: "#8F5200",
+  900: "#6B3E05",
+  950: "#3D2302",
+};
+
 const config: Config = {
   darkMode: ["class"],
   content: [
@@ -14,7 +42,7 @@ const config: Config = {
         DEFAULT: "1.5rem",
         lg: "2rem",
       },
-      screens: { "2xl": "1200px" },
+      screens: { "2xl": "1280px" },
     },
     extend: {
       colors: {
@@ -25,41 +53,37 @@ const config: Config = {
           DEFAULT: "#15132B",
           soft: "#4A4762",
         },
-        violet: {
-          50: "#F1EFFE",
-          100: "#E2DEFD",
-          200: "#C4BAFB",
-          300: "#A093F7",
-          400: "#8172F2",
-          500: "#6552EA",
-          600: "#5340D6",
-          700: "#4230AD",
-          800: "#332584",
-          900: "#241A5C",
-          950: "#14102F",
+        // ── Brand palette, derived from the Clickpoint logo ──────────────────
+        // Logo blue  #2239A9 → brand-600 · Logo amber #FF9B00 → accent-500.
+        // The legacy `violet`/`indigo`/`purple` and `amber`/`orange`/`ember` names used across
+        // ~3k class names are aliased to these scales so every page inherits the logo colours.
+        brand: BRAND,
+        accent: ACCENT,
+        violet: BRAND,
+        indigo: BRAND,
+        purple: BRAND,
+        amber: ACCENT,
+        orange: ACCENT,
+        ember: ACCENT,
+        // Cinematic dark surfaces (tinted with the logo blue)
+        night: {
+          DEFAULT: "#05070F",
+          900: "#080B17",
+          800: "#0D1222",
+          700: "#151B31",
+          600: "#1F2744",
         },
-        ember: {
-          50: "#FFF3ED",
-          100: "#FFE3D3",
-          200: "#FFC5A6",
-          300: "#FF9E6E",
-          400: "#FF7A3D",
-          500: "#F9611F",
-          600: "#E24A0F",
-          700: "#BB3A0C",
-          800: "#8F2D0C",
-          900: "#69220C",
-        },
+        // Neutral cool whites (were lavender-tinted)
         cloud: {
-          DEFAULT: "#FAF9FF",
-          100: "#F4F2FF",
-          200: "#EAE7FB",
+          DEFAULT: "#F8F9FC",
+          100: "#F2F4F9",
+          200: "#E6E9F2",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "sans-serif"],
-        display: ["var(--font-inter)", "Inter", "sans-serif"],
-        body: ["var(--font-inter)", "Inter", "sans-serif"],
+        sans: ["var(--font-switzer)", "Switzer", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-switzer)", "Switzer", "ui-sans-serif", "system-ui", "sans-serif"],
+        body: ["var(--font-switzer)", "Switzer", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       fontSize: {
         "fluid-2xs": ["clamp(0.6875rem, 0.2vw + 0.65rem, 0.75rem)", { lineHeight: "1.4" }], // 11-12px
@@ -80,6 +104,8 @@ const config: Config = {
         sm: "6px",
         md: "8px",
         lg: "12px",
+        xl: "16px",
+        "2xl": "24px",
         full: "9999px",
       },
       boxShadow: {
@@ -105,12 +131,40 @@ const config: Config = {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-50%)" },
         },
+        // Masked line reveal for display type (parent has overflow-hidden)
+        rise: {
+          "0%": { transform: "translateY(105%)" },
+          "100%": { transform: "translateY(0)" },
+        },
+        "fade-up": {
+          "0%": { opacity: "0", transform: "translateY(16px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "mark-in": {
+          "0%": { opacity: "0", transform: "scale(0.86) rotate(-8deg)" },
+          "100%": { opacity: "1", transform: "scale(1) rotate(0deg)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-14px)" },
+        },
+        "scroll-cue": {
+          "0%": { transform: "translateY(-100%)" },
+          "100%": { transform: "translateY(200%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.25s ease-out",
         "accordion-up": "accordion-up 0.25s ease-out",
         blob: "blob 12s infinite ease-in-out",
         marquee: "marquee 28s linear infinite",
+        rise: "rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "fade-up": "fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "mark-in": "mark-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) both",
+        float: "float 7s ease-in-out infinite",
+        "scroll-cue": "scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite",
+        "spin-slow": "spin 60s linear infinite",
+        "spin-slower": "spin 120s linear infinite reverse",
       },
     },
   },

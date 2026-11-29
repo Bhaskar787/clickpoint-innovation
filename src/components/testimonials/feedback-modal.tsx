@@ -152,7 +152,7 @@ export default function FeedbackModal({ isOpen, onClose, onSuccess }: FeedbackMo
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="relative w-full max-w-lg overflow-hidden rounded-lg border border-slate-200/80 dark:border-white/[0.12] bg-white dark:bg-[#131927] p-6 shadow-2xl space-y-5"
+          className="relative w-full max-w-lg overflow-hidden rounded-lg border border-slate-200/80 dark:border-white/[0.12] bg-white dark:bg-[#10162A] p-6 shadow-2xl space-y-5"
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
@@ -161,7 +161,7 @@ export default function FeedbackModal({ isOpen, onClose, onSuccess }: FeedbackMo
                 <MessageSquarePlus className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                   Give Review / Feedback
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -217,7 +217,7 @@ export default function FeedbackModal({ isOpen, onClose, onSuccess }: FeedbackMo
 
             {/* Avatar Upload / Initial Preview */}
             <div className="flex items-center gap-4">
-              <div className="relative shrink-0 h-14 w-14 rounded-full overflow-hidden border-2 border-violet-500 bg-gradient-to-tr from-violet-600 to-indigo-800 flex items-center justify-center text-white font-extrabold text-lg shadow-xs">
+              <div className="relative shrink-0 h-14 w-14 rounded-full overflow-hidden border-2 border-brand-500 bg-brand-600 flex items-center justify-center text-white font-semibold text-lg shadow-xs">
                 {avatarUrl ? (
                   <Image src={avatarUrl} alt={clientName || "Avatar"} fill className="object-cover" />
                 ) : (
@@ -274,7 +274,7 @@ export default function FeedbackModal({ isOpen, onClose, onSuccess }: FeedbackMo
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="e.g. Ashok Khanal"
-                  className="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
+                  className="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#080B16] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -288,7 +288,7 @@ export default function FeedbackModal({ isOpen, onClose, onSuccess }: FeedbackMo
                   value={clientRole}
                   onChange={(e) => setClientRole(e.target.value)}
                   placeholder="e.g. Founder & CEO"
-                  className="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
+                  className="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#080B16] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -302,7 +302,7 @@ export default function FeedbackModal({ isOpen, onClose, onSuccess }: FeedbackMo
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="e.g. Khataflow Inc."
-                  className="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
+                  className="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#080B16] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -316,7 +316,7 @@ export default function FeedbackModal({ isOpen, onClose, onSuccess }: FeedbackMo
                   value={userEmail}
                   onChange={(e) => setUserEmail(e.target.value)}
                   placeholder="ashok@company.com"
-                  className="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
+                  className="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#080B16] px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -330,7 +330,7 @@ export default function FeedbackModal({ isOpen, onClose, onSuccess }: FeedbackMo
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="Describe your engineering experience, ROI results, and collaboration with Clickpoint Innovation..."
-                  className="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
+                  className="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#080B16] px-3 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
                 />
               </div>
             </div>

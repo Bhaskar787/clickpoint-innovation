@@ -104,7 +104,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
       case "refresh":
         return <RefreshCcw className="w-5 h-5 text-amber-600 dark:text-amber-400" />;
       case "info":
-        return <Info className="w-5 h-5 text-blue-600 dark:text-blue-400" />;
+        return <Info className="w-5 h-5 text-brand-600 dark:text-brand-400" />;
       case "alert":
       default:
         return <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400" />;
@@ -116,7 +116,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
       case "warning":
         return "bg-amber-100 dark:bg-amber-950/60 ring-8 ring-amber-50 dark:ring-amber-950/30";
       case "info":
-        return "bg-blue-100 dark:bg-blue-950/60 ring-8 ring-blue-50 dark:ring-blue-950/30";
+        return "bg-brand-100 dark:bg-brand-950/60 ring-8 ring-brand-50 dark:ring-brand-950/30";
       case "danger":
       default:
         return "bg-rose-100 dark:bg-rose-950/60 ring-8 ring-rose-50 dark:ring-rose-950/30";
@@ -128,7 +128,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
       case "warning":
         return "bg-gradient-to-r from-amber-500 via-amber-600 to-orange-500";
       case "info":
-        return "bg-gradient-to-r from-blue-500 via-indigo-600 to-cyan-500";
+        return "bg-gradient-to-r from-brand-500 via-indigo-600 to-cyan-500";
       case "danger":
       default:
         return "bg-gradient-to-r from-rose-500 via-rose-600 to-red-600";
@@ -140,7 +140,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
       case "warning":
         return "bg-amber-600 hover:bg-amber-700 text-white shadow-lg shadow-amber-600/25";
       case "info":
-        return "bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/25";
+        return "bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/25";
       case "danger":
       default:
         return "bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-600/25";

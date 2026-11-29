@@ -222,21 +222,21 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
     if (isReview) {
       toast.custom(
         (t) => (
-          <div className="w-full max-w-md bg-white dark:bg-[#131927] border-2 border-amber-400 dark:border-amber-500/70 rounded-2xl p-4 shadow-2xl flex items-start gap-3 relative overflow-hidden transition-all animate-in fade-in slide-in-from-top-2">
+          <div className="w-full max-w-md bg-white dark:bg-[#0E1426] border-2 border-amber-400 dark:border-amber-500/70 rounded-2xl p-4 shadow-2xl flex items-start gap-3 relative overflow-hidden transition-all animate-in fade-in slide-in-from-top-2">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500" />
             <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5 font-bold shadow-xs">
               <Star className="h-5 w-5 fill-amber-400 text-amber-500" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                   Client Feedback Review
                 </span>
                 <button onClick={() => toast.dismiss(t)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs p-1">
                   ✕
                 </button>
               </div>
-              <h4 className="text-xs font-black text-slate-900 dark:text-white mt-1 truncate">
+              <h4 className="text-xs font-semibold text-slate-900 dark:text-white mt-1 truncate">
                 {data.clientName || "Client"} {data.rating ? `(${data.rating}★)` : ""}
               </h4>
               <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1 mt-0.5">
@@ -248,7 +248,7 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
                   setActiveTab("testimonials-page");
                   setSelectedNotificationItemId(newItem.id);
                 }}
-                className="mt-2.5 inline-flex items-center gap-1 px-3 py-1 text-[11px] font-extrabold rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white shadow-xs transition-all cursor-pointer"
+                className="mt-2.5 inline-flex items-center gap-1 px-3 py-1 text-[11px] font-semibold rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white shadow-xs transition-all cursor-pointer"
               >
                 <span>View Review →</span>
               </button>
@@ -260,21 +260,21 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
     } else if (isJobApp) {
       toast.custom(
         (t) => (
-          <div className="w-full max-w-md bg-white dark:bg-[#131927] border-2 border-emerald-500 dark:border-emerald-500/70 rounded-2xl p-4 shadow-2xl flex items-start gap-3 relative overflow-hidden transition-all animate-in fade-in slide-in-from-top-2">
+          <div className="w-full max-w-md bg-white dark:bg-[#0E1426] border-2 border-emerald-500 dark:border-emerald-500/70 rounded-2xl p-4 shadow-2xl flex items-start gap-3 relative overflow-hidden transition-all animate-in fade-in slide-in-from-top-2">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-600" />
             <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 font-bold shadow-xs">
               <Briefcase className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                   Candidate Applied
                 </span>
                 <button onClick={() => toast.dismiss(t)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs p-1">
                   ✕
                 </button>
               </div>
-              <h4 className="text-xs font-black text-slate-900 dark:text-white mt-1 truncate">
+              <h4 className="text-xs font-semibold text-slate-900 dark:text-white mt-1 truncate">
                 {data.clientName || "Candidate"}
               </h4>
               <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1 mt-0.5">
@@ -286,7 +286,7 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
                   setActiveTab("job-applied");
                   setSelectedNotificationItemId(newItem.id);
                 }}
-                className="mt-2.5 inline-flex items-center gap-1 px-3 py-1 text-[11px] font-extrabold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs transition-all cursor-pointer"
+                className="mt-2.5 inline-flex items-center gap-1 px-3 py-1 text-[11px] font-semibold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs transition-all cursor-pointer"
               >
                 <span>View Application →</span>
               </button>
@@ -298,21 +298,21 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
     } else {
       toast.custom(
         (t) => (
-          <div className="w-full max-w-md bg-white dark:bg-[#131927] border-2 border-blue-500 dark:border-blue-500/70 rounded-2xl p-4 shadow-2xl flex items-start gap-3 relative overflow-hidden transition-all animate-in fade-in slide-in-from-top-2">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-sky-400" />
-            <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 font-bold shadow-xs">
-              <Mail className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+          <div className="w-full max-w-md bg-white dark:bg-[#0E1426] border-2 border-brand-500 dark:border-brand-500/70 rounded-2xl p-4 shadow-2xl flex items-start gap-3 relative overflow-hidden transition-all animate-in fade-in slide-in-from-top-2">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-500 via-indigo-500 to-sky-400" />
+            <div className="h-10 w-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5 font-bold shadow-xs">
+              <Mail className="h-5 w-5 text-brand-600 dark:text-brand-400" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
                   {data.type === "QUICK_INQUIRY" || data.category === "QUICK_INQUIRY" ? "Quick Lead Inquiry" : "Contact Lead Inquiry"}
                 </span>
                 <button onClick={() => toast.dismiss(t)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs p-1">
                   ✕
                 </button>
               </div>
-              <h4 className="text-xs font-black text-slate-900 dark:text-white mt-1 truncate">
+              <h4 className="text-xs font-semibold text-slate-900 dark:text-white mt-1 truncate">
                 {data.clientName || "Visitor"}
               </h4>
               <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1 mt-0.5">
@@ -324,7 +324,7 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
                   setActiveTab("contact-inquiries");
                   setSelectedNotificationItemId(newItem.id);
                 }}
-                className="mt-2.5 inline-flex items-center gap-1 px-3 py-1 text-[11px] font-extrabold rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-xs transition-all cursor-pointer"
+                className="mt-2.5 inline-flex items-center gap-1 px-3 py-1 text-[11px] font-semibold rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white shadow-xs transition-all cursor-pointer"
               >
                 <span>View Inquiry →</span>
               </button>
@@ -475,7 +475,7 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
   const selectedSection = currentPageConfig?.sections.find((s) => s.id === selectedSectionId);
 
   return (
-    <div className="h-screen w-full overflow-hidden bg-[#f8f9fa] dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 flex transition-colors duration-200">
+    <div className="admin-ui h-screen w-full overflow-hidden bg-cloud dark:bg-[#070A14] text-ink dark:text-slate-100 flex transition-colors duration-200">
       
       {/* 1. SIDEBAR COMPONENT */}
       <AdminSidebar
@@ -515,7 +515,7 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
         />
 
         {/* Dashboard Main Scrollable Content */}
-        <main className="flex-1 overflow-y-auto min-h-0 p-3 sm:p-6 space-y-4 sm:space-y-6 min-w-0 w-full [scrollbar-width:thin] [scrollbar-color:rgba(148,163,184,0.3)_transparent]">
+        <main className="flex-1 overflow-y-auto min-h-0 p-3 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 min-w-0 w-full [scrollbar-width:thin] [scrollbar-color:rgba(148,163,184,0.3)_transparent]">
           
           {/* TAB 1: OVERVIEW DASHBOARD */}
           {activeTab === "dashboard" && (
@@ -549,20 +549,20 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
           {currentPageConfig && activeTab !== "dashboard" && activeTab !== "job-applied" && activeTab !== "system-settings" && (
             <div className="space-y-6">
               {/* Page Title Header */}
-              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="surface-night grain relative isolate overflow-hidden rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-brand-600/40 blur-[90px]" />
+                <div aria-hidden="true" className="pointer-events-none absolute bottom-[-60%] left-1/3 -z-10 h-56 w-56 rounded-full bg-accent-500/15 blur-[90px]" />
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200/50 dark:border-blue-800/40">
-                      Live Section Editor
-                    </span>
-                    <span className="text-xs text-slate-400 font-semibold">
-                      {currentPageConfig.sections.length} Sections Configured
+                  <div className="flex flex-wrap items-center gap-4">
+                    <span className="bracket-label text-white/75">Live section editor</span>
+                    <span className="text-[12px] text-white/45">
+                      {currentPageConfig.sections.length} sections configured
                     </span>
                   </div>
-                  <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1">
+                  <h1 className="mt-4 font-display text-[28px] sm:text-[36px] font-medium leading-tight tracking-[-0.035em] text-white">
                     {currentPageConfig.title}
                   </h1>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 max-w-2xl">
+                  <p className="mt-2 text-[14px] text-white/60 max-w-2xl">
                     {currentPageConfig.subtitle}
                   </p>
                 </div>
@@ -596,11 +596,15 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors w-full sm:w-auto shrink-0 whitespace-nowrap active:scale-95 shadow-xs"
+                    className="btn-pill btn-pill-light w-full justify-between sm:w-auto shrink-0"
                   >
-                    <Eye className="h-3.5 w-3.5 text-blue-500 shrink-0" />
-                    <span>Preview Live Page</span>
-                    <ExternalLink className="h-3 w-3 opacity-60 shrink-0" />
+                    <span className="flex items-center gap-2">
+                      <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      Preview live page
+                    </span>
+                    <span className="btn-pill-icon">
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
                   </a>
                 </div>
               </div>
@@ -654,28 +658,28 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
                       <div
                         key={section.id}
                         onClick={() => setSelectedSectionId(isSelected ? null : section.id)}
-                        className={`rounded-2xl border bg-white dark:bg-[#131927] p-5 shadow-xs transition-all cursor-pointer group flex flex-col justify-between ${
+                        className={`rounded-2xl border bg-white dark:bg-[#0E1426] p-6 transition-all duration-300 cursor-pointer group flex flex-col justify-between hover:-translate-y-0.5 ${
                           isSelected
-                            ? "border-blue-500 ring-2 ring-blue-500/20"
-                            : "border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
+                            ? "border-brand-600 ring-4 ring-brand-600/15"
+                            : "border-ink/10 dark:border-white/10 hover:border-ink/25 dark:hover:border-white/25"
                         }`}
                       >
                         <div>
                           <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-mono font-bold text-slate-400">
+                            <span className="font-display text-[13px] tabular-nums text-ink/35 dark:text-white/35">
                               {section.order}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-ink/45 dark:text-white/45">
                               {section.category}
                             </span>
                           </div>
 
                           <div className="mt-3 flex items-start gap-3">
-                            <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                            <div className="h-11 w-11 rounded-full border border-ink/10 dark:border-white/10 text-brand-600 dark:text-accent-400 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:border-accent-500 group-hover:bg-accent-500 group-hover:text-night">
                               <Icon className="h-5 w-5" />
                             </div>
                             <div>
-                              <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                              <h3 className="text-[16px] font-medium tracking-tight text-ink dark:text-white group-hover:text-brand-600 dark:group-hover:text-accent-400 transition-colors">
                                 {section.name}
                               </h3>
                               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
@@ -685,9 +689,9 @@ export default function AdminDashboardClient({ userEmail }: AdminDashboardClient
                           </div>
                         </div>
 
-                        <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs font-semibold">
+                        <div className="mt-5 pt-4 border-t border-ink/[0.06] dark:border-white/[0.08] flex items-center justify-between text-[12px] font-medium">
                           <span className="text-slate-400">{section.fieldsCount} Fields</span>
-                          <span className="text-blue-600 dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                          <span className="text-brand-600 dark:text-accent-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                             Configure <ChevronRight className="h-3.5 w-3.5" />
                           </span>
                         </div>

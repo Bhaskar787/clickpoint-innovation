@@ -352,9 +352,9 @@ export default function RichTextEditor({
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 overflow-hidden flex flex-col shadow-inner transition-colors">
+    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070A14] text-slate-900 dark:text-slate-100 overflow-hidden flex flex-col shadow-inner transition-colors">
       {/* HEADER MODE SWITCHER (Write vs Live Newspaper Preview) */}
-      <div className="flex items-center justify-between p-3 bg-slate-100 dark:bg-[#131927] border-b border-slate-200 dark:border-slate-800">
+      <div className="flex items-center justify-between p-3 bg-slate-100 dark:bg-[#0E1426] border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -391,14 +391,14 @@ export default function RichTextEditor({
       {activeTab === "write" ? (
         <>
           {/* EXPANDED TOOLBAR CONTROLS */}
-          <div className="flex flex-wrap items-center gap-1.5 p-3 bg-slate-50 dark:bg-[#131927] border-b border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+          <div className="flex flex-wrap items-center gap-1.5 p-3 bg-slate-50 dark:bg-[#0E1426] border-b border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
             {/* Heading Level Dropdown Selector */}
             <div className="flex items-center gap-1 bg-white dark:bg-slate-900 px-2 py-1 rounded-xl border border-slate-200 dark:border-slate-800">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Heading:</span>
               <button
                 type="button"
                 onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-                className={`px-2 py-1 rounded-lg text-xs font-black transition-colors cursor-pointer ${
+                className={`px-2 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   editor.isActive("heading", { level: 1 }) ? "bg-violet-600 text-white" : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
                 }`}
                 title="H1 Main Headline (36px Bold)"
@@ -409,7 +409,7 @@ export default function RichTextEditor({
               <button
                 type="button"
                 onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-                className={`px-2 py-1 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
+                className={`px-2 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   editor.isActive("heading", { level: 2 }) ? "bg-violet-600 text-white" : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
                 }`}
                 title="H2 Section Heading (28px Bold)"
@@ -610,7 +610,7 @@ export default function RichTextEditor({
                   }}
                   className={`px-3 py-1 rounded-lg border transition-all cursor-pointer flex items-center gap-1 text-[11px] ${
                     editor.getAttributes("figure").alignment === "left"
-                      ? "bg-white text-violet-800 border-white shadow-xs font-extrabold"
+                      ? "bg-white text-violet-800 border-white shadow-xs font-semibold"
                       : "bg-violet-800/80 border-violet-500/40 text-white hover:bg-violet-900"
                   }`}
                 >
@@ -626,7 +626,7 @@ export default function RichTextEditor({
                   }}
                   className={`px-3 py-1 rounded-lg border transition-all cursor-pointer flex items-center gap-1 text-[11px] ${
                     !editor.getAttributes("figure").alignment || editor.getAttributes("figure").alignment === "full-width"
-                      ? "bg-white text-violet-800 border-white shadow-xs font-extrabold"
+                      ? "bg-white text-violet-800 border-white shadow-xs font-semibold"
                       : "bg-violet-800/80 border-violet-500/40 text-white hover:bg-violet-900"
                   }`}
                 >
@@ -642,7 +642,7 @@ export default function RichTextEditor({
                   }}
                   className={`px-3 py-1 rounded-lg border transition-all cursor-pointer flex items-center gap-1 text-[11px] ${
                     editor.getAttributes("figure").alignment === "right"
-                      ? "bg-white text-violet-800 border-white shadow-xs font-extrabold"
+                      ? "bg-white text-violet-800 border-white shadow-xs font-semibold"
                       : "bg-violet-800/80 border-violet-500/40 text-white hover:bg-violet-900"
                   }`}
                 >
@@ -666,10 +666,10 @@ export default function RichTextEditor({
           )}
 
           {/* EDITOR CANVAS AREA (LIGHT MODE WHITE / DARK MODE NIGHT) */}
-          <div className="p-4 sm:p-6 min-h-[450px] bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 font-sans leading-relaxed transition-colors">
+          <div className="p-4 sm:p-6 min-h-[450px] bg-white dark:bg-[#070A14] text-slate-900 dark:text-slate-100 font-sans leading-relaxed transition-colors">
             <EditorContent
               editor={editor}
-              className="prose prose-slate dark:prose-invert max-w-none focus:outline-none min-h-[400px] [&_h1]:text-3xl [&_h1]:font-black [&_h1]:text-slate-900 dark:[&_h1]:text-white [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-violet-600 dark:[&_h3]:text-violet-300 [&_video]:w-full [&_video]:rounded-2xl [&_video]:border [&_video]:border-slate-300 dark:[&_video]:border-slate-700 [&_video]:my-6 [&_video]:shadow-lg [&_iframe]:w-full [&_iframe]:rounded-2xl [&_iframe]:aspect-video [&_iframe]:my-6"
+              className="prose prose-slate dark:prose-invert max-w-none focus:outline-none min-h-[400px] [&_h1]:text-3xl [&_h1]:font-semibold [&_h1]:text-slate-900 dark:[&_h1]:text-white [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-violet-600 dark:[&_h3]:text-violet-300 [&_video]:w-full [&_video]:rounded-2xl [&_video]:border [&_video]:border-slate-300 dark:[&_video]:border-slate-700 [&_video]:my-6 [&_video]:shadow-lg [&_iframe]:w-full [&_iframe]:rounded-2xl [&_iframe]:aspect-video [&_iframe]:my-6"
             />
           </div>
         </>
@@ -693,7 +693,7 @@ export default function RichTextEditor({
       {/* MEDIA & PHOTO CAPTION / VIDEO MODAL */}
       {mounted && typeof window !== "undefined" && mediaModalOpen && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-150">
-          <div className="relative w-full max-w-md rounded-2xl bg-white dark:bg-[#131927] border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-2xl text-slate-900 dark:text-white">
+          <div className="relative w-full max-w-md rounded-2xl bg-white dark:bg-[#0E1426] border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-2xl text-slate-900 dark:text-white">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2 font-bold text-sm">
                 {mediaType === "video" ? (

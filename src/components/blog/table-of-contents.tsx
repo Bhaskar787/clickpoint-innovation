@@ -71,7 +71,7 @@ export function BlogTableOfContents({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-[#f8fafc]/90 dark:bg-[#131c31]/90 backdrop-blur-md p-5 shadow-xs",
+        "rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-[#f8fafc]/90 dark:bg-[#0E1426]/90 backdrop-blur-md p-5 shadow-xs",
         className
       )}
     >
@@ -106,8 +106,8 @@ export function BlogTableOfContents({
                     className={cn(
                       "w-2.5 h-2.5 rounded-full transition-all duration-200",
                       isActive
-                        ? "bg-violet-600 dark:bg-[#f58220] ring-4 ring-violet-500/20 dark:ring-[#f58220]/25 scale-110"
-                        : "bg-slate-900 dark:bg-slate-300 group-hover:scale-110 group-hover:bg-violet-600 dark:group-hover:bg-[#f58220]"
+                        ? "bg-violet-600 dark:bg-[#FF9B00] ring-4 ring-violet-500/20 dark:ring-[#FF9B00]/25 scale-110"
+                        : "bg-slate-900 dark:bg-slate-300 group-hover:scale-110 group-hover:bg-violet-600 dark:group-hover:bg-[#FF9B00]"
                     )}
                   />
                 </div>
@@ -119,7 +119,7 @@ export function BlogTableOfContents({
                   className={cn(
                     "text-left text-[13px] leading-snug transition-colors cursor-pointer select-none",
                     isActive
-                      ? "font-bold text-violet-700 dark:text-[#f58220]"
+                      ? "font-bold text-violet-700 dark:text-[#FF9B00]"
                       : "font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white"
                   )}
                 >
@@ -149,7 +149,7 @@ export function MobileTableOfContents({
   if (!headings || headings.length === 0) return null;
 
   return (
-    <div className="lg:hidden mb-8 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-[#f8fafc]/90 dark:bg-[#131c31]/90 p-4 shadow-2xs">
+    <div className="lg:hidden mb-8 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-[#f8fafc]/90 dark:bg-[#0E1426]/90 p-4 shadow-2xs">
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
@@ -157,7 +157,7 @@ export function MobileTableOfContents({
         aria-expanded={isOpen}
       >
         <span className="flex items-center gap-2">
-          <List className="h-4 w-4 text-violet-600 dark:text-[#f58220]" />
+          <List className="h-4 w-4 text-violet-600 dark:text-[#FF9B00]" />
           <span>{title} ({headings.length})</span>
         </span>
         <ChevronDown
@@ -205,7 +205,7 @@ export function ArticleSidebarShare({ postTitle }: { postTitle: string }) {
   };
 
   return (
-    <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-[#f8fafc]/70 dark:bg-[#131c31]/70 backdrop-blur-xs p-5 shadow-2xs">
+    <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-[#f8fafc]/70 dark:bg-[#0E1426]/70 backdrop-blur-xs p-5 shadow-2xs">
       <div className="flex items-center justify-between mb-3.5">
         <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
           <Share2 className="h-3.5 w-3.5" />

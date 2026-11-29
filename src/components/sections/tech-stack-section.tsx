@@ -36,6 +36,7 @@ import {
 } from "@/components/common/icons/tech-icons";
 import { DEFAULT_LANDING_DATA, DEFAULT_TECH_CATEGORIES, DEFAULT_TECH_ITEMS } from "@/data/default-landing-data";
 
+import { MaskReveal } from "@/components/common/mask-reveal";
 // Fallback Built-in Icon Map by ID
 const BUILTIN_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   js: JavaScriptIcon,
@@ -125,59 +126,60 @@ export default function TechStackSection({
 
   if (!techItems || techItems.length < 8) return null;
 
-  return (
-    <section className="relative py-20 lg:py-28 overflow-hidden bg-white dark:bg-[#070814] text-slate-900 dark:text-slate-100 transition-colors duration-300 border-b border-slate-200/60 dark:border-white/[0.08]">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* LEFT-ALIGNED SECTION HEADER */}
-        <div className="text-left max-w-3xl space-y-3">
-          <span className="section-badge text-violet-600 dark:text-violet-400">
-            {techHeader.badge || "Tech Stack & Architecture"}
-          </span>
+  const pill = (active: boolean) =>
+    `rounded-full border px-4 py-2 text-[12px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 cursor-pointer ${
+      active ? "bg-ink text-white border-ink dark:bg-white dark:text-night dark:border-white" : "border-ink/15 text-ink/65 hover:border-ink/40 hover:text-ink dark:border-white/15 dark:text-white/65 dark:hover:border-white/40 dark:hover:text-white"
+    }`;
 
-          <h2 className="section-title text-ink dark:text-white">
+  return (
+    <section className="relative overflow-hidden py-24 lg:py-36">
+      <div className="container">
+        <p className="eyebrow text-ink/60 dark:text-white/60">
+          <span className="h-1.5 w-1.5 bg-accent-500" aria-hidden="true" />
+          {techHeader.badge || "Tech Stack & Architecture"}
+        </p>
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <h2 className="display-md text-ink dark:text-white lg:col-span-7">
+<MaskReveal>
             {techHeader.title || "Built with Modern"}{" "}
-            <span className="text-violet-600 dark:text-[#f58220]">
+            <span className="text-brand-600 dark:text-accent-500">
               {techHeader.titleHighlight || "Battle-Tested Technologies"}
             </span>
-          </h2>
-
-          <p className="section-subtitle">
+          </MaskReveal>
+</h2>
+          <p className="text-[16px] leading-relaxed text-ink/65 dark:text-white/65 lg:col-span-4 lg:col-start-9 lg:self-end">
             {techHeader.subtitle || "We leverage cutting-edge frameworks, cloud platforms, and AI SDKs to build enterprise-grade software."}
           </p>
         </div>
 
-        {/* LEFT-ALIGNED CATEGORY TABS SELECTOR (6px radius) */}
-        <div className="mt-8 flex flex-wrap items-center justify-start gap-2 max-w-5xl">
+        {/* Category filter */}
+        <div className="mt-12 flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter technologies">
           <button
+            role="tab"
+            aria-selected={activeCategory === "ALL" || activeCategory === "all"}
             onClick={() => setActiveCategory("ALL")}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-sm text-[13px] font-medium transition-all cursor-pointer ${
-              activeCategory === "ALL" || activeCategory === "all"
-                ? "bg-violet-600 text-white shadow-sm"
-                : "bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/[0.1] hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/[0.08]"
-            }`}
+            className={pill(activeCategory === "ALL" || activeCategory === "all")}
           >
-            <Layers className="h-3.5 w-3.5 shrink-0" />
-            <span>All Technologies</span>
+            All
           </button>
-
           {categories.filter((cat) => cat.id !== "all" && cat.name !== "All Technologies").map((cat) => (
             <button
               key={cat.id || cat.name}
+              role="tab"
+              aria-selected={activeCategory === cat.name}
               onClick={() => setActiveCategory(cat.name)}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-sm text-[13px] font-medium transition-all cursor-pointer ${
-                activeCategory === cat.name
-                  ? "bg-violet-600 text-white shadow-sm"
-                  : "bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/[0.1] hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/[0.08]"
-              }`}
+              className={pill(activeCategory === cat.name)}
             >
-              <span>{cat.name}</span>
+              {cat.name}
             </button>
           ))}
         </div>
 
-        {/* DYNAMIC TECH STACK TILES (112px square, 6px radius, 16px gap, 32px logo, 14px name) */}
-        <motion.div layout className="mt-10 flex flex-wrap gap-4">
+        {/* Logo wall: hairline grid, grayscale until hovered */}
+        <motion.div
+          layout
+          className="mt-10 grid grid-cols-3 border-l border-t border-ink/10 dark:border-white/10 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8"
+        >
           <AnimatePresence mode="popLayout">
             {filteredTech.map((item) => {
               const BuiltinIcon = BUILTIN_ICONS[item.id] || BUILTIN_ICONS[item.name.toLowerCase().replace(/[^a-z0-9]+/g, "")];
@@ -186,36 +188,31 @@ export default function TechStackSection({
                 <motion.div
                   key={item.id || item.name}
                   layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
-                  className="w-[112px] h-[112px] shrink-0"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  title={`${item.name} (${item.category})`}
+                  className="group relative flex aspect-square flex-col items-center justify-center gap-3 border-b border-r border-ink/10 p-3 text-center transition-colors duration-300 hover:bg-ink/[0.025] dark:border-white/10 dark:hover:bg-white/[0.03]"
                 >
-                  <div
-                    title={`${item.name} (${item.category})`}
-                    className="group relative flex h-[112px] w-[112px] flex-col items-center justify-center rounded-sm border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c0e22] p-2 text-center shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-white/[0.16]"
-                  >
-                    <div className="flex h-8 w-8 items-center justify-center shrink-0">
-                      {item.iconUrl ? (
-                        <img src={item.iconUrl} alt={item.name} className="h-8 w-8 object-contain" />
-                      ) : BuiltinIcon ? (
-                        <BuiltinIcon className="h-8 w-8 text-slate-700 dark:text-slate-300 transition-transform group-hover:scale-105" />
-                      ) : (
-                        <Code2 className="h-6 w-6 text-violet-600" />
-                      )}
-                    </div>
-
-                    <h3 className="mt-2 text-[14px] font-semibold text-slate-900 dark:text-white truncate max-w-full px-1">
-                      {item.name}
-                    </h3>
+                  <div className="flex h-9 w-9 items-center justify-center opacity-60 grayscale transition-all duration-500 group-hover:scale-110 group-hover:opacity-100 group-hover:grayscale-0">
+                    {item.iconUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={item.iconUrl} alt="" className="h-9 w-9 object-contain" />
+                    ) : BuiltinIcon ? (
+                      <BuiltinIcon className="h-9 w-9 text-ink dark:text-white" />
+                    ) : (
+                      <Code2 className="h-7 w-7 text-brand-600" />
+                    )}
                   </div>
+                  <h3 className="max-w-full truncate px-1 text-[12px] font-medium tracking-wide text-ink/60 transition-colors group-hover:text-ink dark:text-white/55 dark:group-hover:text-white">
+                    {item.name}
+                  </h3>
                 </motion.div>
               );
             })}
           </AnimatePresence>
         </motion.div>
-
       </div>
     </section>
   );

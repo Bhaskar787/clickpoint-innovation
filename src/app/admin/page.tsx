@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { User, Key, Eye, EyeOff, Lock, Loader2 } from "lucide-react";
+import Link from "next/link";
+import { Mail, Key, Eye, EyeOff, Lock, Loader2, ArrowUpRight, ArrowLeft, LayoutTemplate, Inbox, MessageSquare } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 
@@ -146,92 +147,134 @@ export default function AdminPage() {
 
   const isLocked = Boolean(lockedUntil && lockedUntil > Date.now());
 
+  const inputClass =
+    "h-12 w-full rounded-xl border border-ink/15 bg-white pl-11 text-[15px] text-ink placeholder:text-ink/35 transition-all focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:text-white";
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f8f9fa] dark:bg-[#0b0f19] px-4 py-12 transition-colors">
-      <div className="w-full max-w-[440px] flex flex-col items-center">
-        
-        {/* Clickpoint Logo Header */}
-        <div className="mb-6 flex items-center justify-center">
+    <main className="grid min-h-screen bg-background lg:grid-cols-[minmax(0,46%)_1fr]">
+      {/* ── Brand panel ─────────────────────────────────────────────── */}
+      <section className="surface-night grain relative isolate hidden flex-col justify-between overflow-hidden p-10 lg:flex xl:p-14">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -right-24 -top-24 h-[420px] w-[420px] animate-blob rounded-full bg-brand-600/35 blur-[120px]" />
+          <div className="absolute -bottom-32 left-10 h-[320px] w-[320px] animate-blob rounded-full bg-accent-500/15 blur-[110px] [animation-delay:-5s]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_70%_60%_at_60%_40%,#000_20%,transparent_100%)]" />
+        </div>
+
+        <Image
+          src="https://res.cloudinary.com/dapi1jlc/image/upload/v1785998195/clickpoint_innovation/c9olq47p41iy7wbkmgxf.png"
+          alt="Clickpoint Innovation"
+          width={1236}
+          height={317}
+          priority
+          className="h-10 w-auto self-start"
+        />
+
+        {/* Orbiting mark */}
+        <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-[360px]">
+          <svg viewBox="0 0 600 600" className="absolute inset-0 h-full w-full">
+            <g className="animate-spin-slow" style={{ transformBox: "view-box", transformOrigin: "300px 300px" }}>
+              <circle cx="300" cy="300" r="290" fill="none" stroke="rgba(146,166,236,0.35)" strokeWidth="1" />
+              <circle cx="300" cy="10" r="5" fill="#FF9B00" />
+            </g>
+            <g className="animate-spin-slower" style={{ transformBox: "view-box", transformOrigin: "300px 300px" }}>
+              <circle cx="300" cy="300" r="230" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1" strokeDasharray="2 10" />
+              <circle cx="530" cy="300" r="3.5" fill="#fff" fillOpacity="0.8" />
+            </g>
+          </svg>
+          <div className="absolute inset-[22%] animate-float">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/brand/clickpoint-mark.webp" alt="" width={740} height={502} className="h-full w-full object-contain drop-shadow-[0_24px_60px_rgba(34,57,169,0.6)]" />
+          </div>
+        </div>
+
+        <div>
+          <span className="bracket-label text-white/75">Content studio</span>
+          <p className="mt-6 max-w-md font-display text-[clamp(2rem,3vw,2.75rem)] font-medium leading-[1.05] tracking-[-0.035em] text-white">
+            Run the whole site <span className="text-accent-500">from one place.</span>
+          </p>
+          <ul className="mt-8 grid gap-3 text-[14px] text-white/65">
+            <li className="flex items-center gap-3"><LayoutTemplate className="h-4 w-4 text-accent-400" aria-hidden="true" />Every page, section and menu — live, no deploys</li>
+            <li className="flex items-center gap-3"><Inbox className="h-4 w-4 text-accent-400" aria-hidden="true" />Client inquiries and job applications in one inbox</li>
+            <li className="flex items-center gap-3"><MessageSquare className="h-4 w-4 text-accent-400" aria-hidden="true" />The Clix chatbot, reviews and FAQs</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* ── Form ────────────────────────────────────────────────────── */}
+      <section className="flex flex-col px-5 py-8 sm:px-10 lg:px-16">
+        <div className="flex items-center justify-between">
           <Image
             src="https://res.cloudinary.com/dapi1jlc/image/upload/v1785998195/clickpoint_innovation/c9olq47p41iy7wbkmgxf.png"
             alt="Clickpoint Innovation"
             width={1236}
             height={317}
             priority
-            className="h-11 w-auto drop-shadow-sm hover:scale-105 transition-transform"
+            className="h-9 w-auto lg:hidden"
           />
+          <Link href="/" className="ml-auto inline-flex items-center gap-2 text-[13px] font-medium text-ink/60 transition-colors hover:text-ink dark:text-white/60 dark:hover:text-white">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to website
+          </Link>
         </div>
 
-        {/* Form Card */}
-        <div className="w-full rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-8 shadow-xl shadow-slate-200/50 dark:shadow-none">
-          
-          {/* Header Title */}
-          <div className="text-center mb-6">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Log In
-            </h1>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Get access to admin account
-            </p>
-          </div>
+        <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center py-12">
+          <p className="eyebrow text-ink/55 dark:text-white/55">
+            <span className="h-1.5 w-1.5 bg-accent-500" aria-hidden="true" />
+            Admin access
+          </p>
+          <h1 className="mt-5 font-display text-[40px] font-medium leading-none tracking-[-0.04em] text-ink dark:text-white">Welcome back</h1>
+          <p className="mt-3 text-[15px] text-ink/60 dark:text-white/60">Sign in to manage Clickpoint&apos;s website content.</p>
 
           {/* Lockout Warning Banner */}
           {isLocked && (
-            <div className="mb-5 p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center gap-2">
-              <Lock className="h-4 w-4 shrink-0" />
-              <span>Too many failed attempts (4/4). Lockout active for {formatRemainingTime(remainingSeconds)}.</span>
+            <div role="alert" className="mt-8 flex items-center gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-[13px] font-medium text-red-700 dark:text-red-400">
+              <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Too many failed attempts (4/4). Locked for {formatRemainingTime(remainingSeconds)}.</span>
             </div>
           )}
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Email Field */}
+          <form onSubmit={handleSubmit} className="mt-10 space-y-5">
             <div>
-              <label htmlFor="email" className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                EMAIL ADDRESS
+              <label htmlFor="email" className="mb-2 block text-[13px] font-medium text-ink/75 dark:text-white/75">
+                Email address
               </label>
               <div className="relative flex items-center">
-                <span className="absolute left-3.5 text-slate-400">
-                  <User className="h-4 w-4" />
-                </span>
+                <Mail className="pointer-events-none absolute left-4 h-4 w-4 text-ink/35 dark:text-white/40" aria-hidden="true" />
                 <input
                   id="email"
                   type="email"
                   autoComplete="username"
                   required
                   disabled={isLocked}
-                  placeholder="name@example.com"
+                  placeholder="name@clickpoint.com.np"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-10 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                  className={`${inputClass} pr-4`}
                 />
               </div>
             </div>
 
-            {/* Password Field */}
             <div>
-              <label htmlFor="password" className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                PASSWORD
+              <label htmlFor="password" className="mb-2 block text-[13px] font-medium text-ink/75 dark:text-white/75">
+                Password
               </label>
               <div className="relative flex items-center">
-                <span className="absolute left-3.5 text-slate-400">
-                  <Key className="h-4 w-4" />
-                </span>
+                <Key className="pointer-events-none absolute left-4 h-4 w-4 text-ink/35 dark:text-white/40" aria-hidden="true" />
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
                   autoComplete="current-password"
                   required
                   disabled={isLocked}
-                  placeholder="Password"
+                  placeholder="••••••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-10 pr-10 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                  className={`${inputClass} pr-12`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                  className="absolute right-2 flex h-9 w-9 items-center justify-center rounded-lg text-ink/45 transition-colors hover:bg-ink/5 hover:text-ink dark:text-white/50 dark:hover:bg-white/5 dark:hover:text-white"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -239,48 +282,44 @@ export default function AdminPage() {
               </div>
             </div>
 
-            {/* Remember Me */}
-            <div className="flex items-center justify-between text-xs pt-1">
-              <label className="flex items-center gap-2 cursor-pointer text-slate-600 dark:text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 dark:border-slate-700 dark:bg-[#0b0f19]"
-                />
-                <span className="text-xs font-medium">Remember me</span>
-              </label>
-            </div>
+            <label className="flex w-fit cursor-pointer items-center gap-2.5 text-[14px] text-ink/70 dark:text-white/70">
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                className="h-4 w-4 rounded border-ink/25 accent-brand-600"
+              />
+              Keep me signed in
+            </label>
 
-            {/* In-form Error Message fallback */}
             {error && !isLocked && (
-              <p role="alert" className="text-xs text-red-600 dark:text-red-400 font-medium">
+              <p role="alert" className="rounded-xl bg-red-500/10 px-4 py-3 text-[13px] font-medium text-red-700 dark:text-red-400">
                 {error}
               </p>
             )}
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={loading || isLocked}
-              className="mt-2 w-full rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-semibold text-sm py-3 transition-all shadow-md shadow-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-            >
+            <button type="submit" disabled={loading || isLocked} className="btn-pill btn-pill-brand mt-2 w-full justify-between disabled:cursor-not-allowed disabled:opacity-50">
               {loading ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin shrink-0" />
-                  <span>Logging in...</span>
-                </>
+                <span className="flex items-center gap-2">
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  Signing in…
+                </span>
               ) : isLocked ? (
                 `Locked (${formatRemainingTime(remainingSeconds)})`
               ) : (
-                "Log In"
+                "Sign in"
               )}
+              <span className="btn-pill-icon">
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </span>
             </button>
           </form>
-
         </div>
 
-      </div>
+        <p className="text-center text-[12px] text-ink/40 dark:text-white/40">
+          Protected area · {MAX_ATTEMPTS} attempts per 15 minutes
+        </p>
+      </section>
     </main>
   );
 }

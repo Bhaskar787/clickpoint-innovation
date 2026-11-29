@@ -368,10 +368,10 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 15 }}
         transition={{ duration: 0.2 }}
-        className="relative w-full max-w-xl my-auto rounded-3xl bg-white dark:bg-[#131c31] shadow-2xl border border-violet-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]"
+        className="relative w-full max-w-xl my-auto rounded-3xl bg-white dark:bg-[#0E1426] shadow-2xl border border-violet-100 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]"
       >
         {/* BRANDED HEADER BANNER */}
-        <div className="relative bg-gradient-to-r from-violet-950 via-slate-900 to-indigo-950 p-4 sm:p-5 text-white shrink-0 overflow-hidden border-b border-violet-800/40">
+        <div className="surface-night grain relative p-4 sm:p-5 text-white shrink-0 overflow-hidden border-b border-white/10">
           <div className="absolute -top-10 -right-10 w-36 h-36 bg-violet-600/20 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-indigo-600/20 rounded-full blur-2xl pointer-events-none" />
 
@@ -387,10 +387,10 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                 </div>
               ) : (
                 <div className="bg-white/10 text-white px-2.5 py-1.5 rounded-xl border border-white/20 backdrop-blur-md flex flex-col items-center leading-none shrink-0">
-                  <span className="font-mono text-[9px] font-black uppercase tracking-widest text-violet-300">
+                  <span className="font-mono text-[9px] font-semibold uppercase tracking-widest text-violet-300">
                     {navbarLogo?.brandName || "CLICKPOINT"}
                   </span>
-                  <span className="text-xs font-black tracking-tight text-white mt-0.5">
+                  <span className="text-xs font-semibold tracking-tight text-white mt-0.5">
                     IS HIRING
                   </span>
                 </div>
@@ -424,10 +424,10 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
             <>
               {/* Job Info Heading */}
               <div className="border-b border-violet-100 dark:border-slate-800 pb-3">
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+                <span className="text-[10px] font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
                   {job.category?.name || "Clickpoint Innovation Opportunity"}
                 </span>
-                <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-0.5">
+                <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white mt-0.5">
                   {job.title}
                 </h2>
                 {job.summary && (
@@ -450,7 +450,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your full name"
-                    className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
+                    className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#080B16] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
                   />
                 </div>
 
@@ -482,7 +482,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                     }}
                     onBlur={(e) => checkExistingEmail(e.target.value)}
                     placeholder="name@domain.com"
-                    className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
+                    className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#080B16] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
                   />
 
                   {/* Inline Existing Application Banner */}
@@ -503,7 +503,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                                 <span className="text-xs font-bold text-emerald-950 dark:text-emerald-100">
                                   Hired Employee &mdash; Applications Locked
                                 </span>
-                                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-200 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200">
+                                <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-emerald-200 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200">
                                   HIRED
                                 </span>
                               </div>
@@ -532,7 +532,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                                   <p className="font-bold text-slate-900 dark:text-white">
                                     Resubmission Available (Attempt {(existingApplication.attemptCount || 1) + 1} of 3)
                                   </p>
-                                  <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300">
+                                  <span className="text-[10px] font-semibold uppercase px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300">
                                     Previous: REJECTED
                                   </span>
                                 </div>
@@ -555,7 +555,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                                   <p className="font-bold text-rose-950 dark:text-rose-100">
                                     Maximum Submission Attempts Reached (3 of 3)
                                   </p>
-                                  <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-rose-200 dark:bg-rose-900 text-rose-800 dark:text-rose-200">
+                                  <span className="text-[10px] font-semibold uppercase px-1.5 py-0.2 rounded bg-rose-200 dark:bg-rose-900 text-rose-800 dark:text-rose-200">
                                     REJECTED (3/3)
                                   </span>
                                 </div>
@@ -597,7 +597,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                                 <span className="text-xs font-bold text-slate-900 dark:text-white">
                                   Existing Application Detected
                                 </span>
-                                <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-violet-200 dark:bg-violet-900 text-violet-800 dark:text-violet-200">
+                                <span className="text-[10px] font-semibold uppercase px-1.5 py-0.2 rounded bg-violet-200 dark:bg-violet-900 text-violet-800 dark:text-violet-200">
                                   {existingApplication.status}
                                 </span>
                               </div>
@@ -639,7 +639,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+977 98XXXXXXXX"
-                    className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
+                    className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#080B16] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
                   />
                 </div>
 
@@ -654,7 +654,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="e.g. Pulchowk, Lalitpur or Kathmandu, Nepal"
-                    className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
+                    className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#080B16] px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
                   />
                 </div>
 
@@ -669,7 +669,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                       value={linkedIn}
                       onChange={(e) => setLinkedIn(e.target.value)}
                       placeholder="https://linkedin.com/in/username"
-                      className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-9 pr-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
+                      className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#080B16] pl-9 pr-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
                     />
                     <Linkedin className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
@@ -686,7 +686,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                       value={portfolio}
                       onChange={(e) => setPortfolio(e.target.value)}
                       placeholder="https://yourportfolio.com or GitHub profile"
-                      className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-9 pr-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
+                      className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#080B16] pl-9 pr-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20"
                     />
                     <Globe className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
@@ -706,7 +706,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                         onClick={() => setCoverLetterMode("write")}
                         className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                           coverLetterMode === "write"
-                            ? "bg-white dark:bg-[#131c31] text-violet-600 dark:text-violet-300 shadow-xs"
+                            ? "bg-white dark:bg-[#0E1426] text-violet-600 dark:text-violet-300 shadow-xs"
                             : "text-slate-500 hover:text-slate-800 dark:hover:text-white"
                         }`}
                       >
@@ -719,7 +719,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                         onClick={() => setCoverLetterMode("upload")}
                         className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                           coverLetterMode === "upload"
-                            ? "bg-white dark:bg-[#131c31] text-violet-600 dark:text-violet-300 shadow-xs"
+                            ? "bg-white dark:bg-[#0E1426] text-violet-600 dark:text-violet-300 shadow-xs"
                             : "text-slate-500 hover:text-slate-800 dark:hover:text-white"
                         }`}
                       >
@@ -735,7 +735,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                       value={coverLetterText}
                       onChange={(e) => setCoverLetterText(e.target.value)}
                       placeholder="Write or paste your cover letter, technical background, and why you're excited about this role..."
-                      className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20 leading-relaxed"
+                      className="w-full rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#080B16] px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500/20 leading-relaxed"
                     />
                   ) : (
                     <div className="rounded-xl border border-dashed border-violet-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 p-3 text-center space-y-2">
@@ -802,7 +802,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                     </div>
                   ) : null}
 
-                  <div className={`flex items-center gap-2 rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] p-1.5 ${existingResumeOnDb && !resumeFile ? "hidden" : ""}`}>
+                  <div className={`flex items-center gap-2 rounded-xl border border-violet-200 dark:border-slate-700 bg-white dark:bg-[#080B16] p-1.5 ${existingResumeOnDb && !resumeFile ? "hidden" : ""}`}>
                     <input
                       type="file"
                       ref={resumeInputRef}
@@ -855,7 +855,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                       <button
                         type="submit"
                         disabled={isSubmitDisabled}
-                        className={`w-full py-3 px-4 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
+                        className={`w-full py-3 px-4 rounded-xl text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
                           isHired
                             ? "bg-emerald-700/80 cursor-not-allowed shadow-none"
                             : isMaxAttempts
@@ -863,9 +863,9 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                             : isDuplicatePending
                             ? "bg-slate-400 dark:bg-slate-700 cursor-not-allowed shadow-none"
                             : canResubmitApplication
-                            ? "bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-blue-600/30"
+                            ? "bg-brand-600 hover:bg-brand-700 shadow-brand-600/30"
                             : isSwitchMode
-                            ? "bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 shadow-violet-600/30"
+                            ? "bg-brand-600 hover:bg-brand-700 shadow-brand-600/30"
                             : "bg-violet-600 hover:bg-violet-700 shadow-violet-600/20"
                         }`}
                       >
@@ -924,7 +924,7 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                 <CheckCircle2 className="h-8 w-8" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                   {resubmitAttempt
                     ? `Application Resubmitted Successfully! (Attempt ${resubmitAttempt} of 3)`
                     : isSwitchMode
@@ -970,14 +970,14 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                   initial={{ scale: 0.95, y: 10 }}
                   animate={{ scale: 1, y: 0 }}
                   exit={{ scale: 0.95, y: 10 }}
-                  className="w-full max-w-md rounded-2xl bg-white dark:bg-[#131c31] border border-violet-200 dark:border-slate-700 shadow-2xl p-5 space-y-4"
+                  className="w-full max-w-md rounded-2xl bg-white dark:bg-[#0E1426] border border-violet-200 dark:border-slate-700 shadow-2xl p-5 space-y-4"
                 >
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-xl bg-violet-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-violet-600/30">
                       <ArrowRightLeft className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white leading-tight">
                         Switch Job Application Position?
                       </h3>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -995,13 +995,13 @@ export default function JobApplyModal({ job, isOpen, onClose }: JobApplyModalPro
                     </div>
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="text-slate-500">Current Status:</span>
-                      <span className="font-extrabold uppercase px-1.5 py-0.5 rounded text-[9px] bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+                      <span className="font-semibold uppercase px-1.5 py-0.5 rounded text-[9px] bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
                         {existingApplication.status}
                       </span>
                     </div>
                     <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px]">
                       <span className="text-violet-600 dark:text-violet-400 font-bold">New Position:</span>
-                      <span className="font-extrabold text-violet-700 dark:text-violet-300 truncate max-w-[200px]">
+                      <span className="font-semibold text-violet-700 dark:text-violet-300 truncate max-w-[200px]">
                         {job.title}
                       </span>
                     </div>

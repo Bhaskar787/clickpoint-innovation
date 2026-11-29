@@ -744,7 +744,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] p-4 sm:p-8 space-y-3">
-        <Loader2 className="h-6 w-6 sm:h-8 sm:w-8 text-blue-600 animate-spin" />
+        <Loader2 className="h-6 w-6 sm:h-8 sm:w-8 text-brand-600 animate-spin" />
         <p className="text-xs sm:text-sm font-semibold text-slate-500 text-center">
           Loading Journey Page content records...
         </p>
@@ -775,7 +775,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
         {/* Right Column: Active Section Editor Workspace */}
         <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
           {/* Active Section Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
                 {activeSectionId === "journey-events" && selectedFolderId !== null ? (
@@ -788,21 +788,21 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                       <ArrowLeft className="h-3.5 w-3.5" />
                       <span>Back to Folders</span>
                     </button>
-                    <span className="font-mono text-xs font-black text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
+                    <span className="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
                       #03 Studio
                     </span>
                     <FolderOpen className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" />
-                    <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                    <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate">
                       {formData.events.find((e) => e.id === selectedFolderId)?.title || "Photos Studio"}
                     </h3>
                   </>
                 ) : (
                   <>
-                    <span className="font-mono text-xs font-black text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
+                    <span className="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
                       #{currentSectionMeta.number}
                     </span>
                     <SectionIcon className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" />
-                    <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                    <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate">
                       {currentSectionMeta.title}
                     </h3>
                   </>
@@ -856,7 +856,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="px-4 py-2 sm:px-5 sm:py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 sm:px-5 sm:py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                 <span>Save All Changes</span>
@@ -866,9 +866,9 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
 
           {/* SECTION 1: HERO & METRICS BAR */}
           {activeSectionId === "journey-hero" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
               #01
             </span>
             <h3 className="text-xs sm:text-sm font-bold">
@@ -890,7 +890,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     hero: { ...formData.hero, badge: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -907,7 +907,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     hero: { ...formData.hero, title: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -924,21 +924,21 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     hero: { ...formData.hero, subtitle: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
               />
             </div>
           </div>
 
           {/* Hero Counter Metrics Bar */}
           <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-            <h4 className="text-[10px] sm:text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+            <h4 className="text-[10px] sm:text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
               Top Stats Counter Metrics Bar (4 Counter Cards)
             </h4>
             <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
               {formData.metricsBar.map((mb, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 space-y-2"
+                  className="p-3 rounded-xl bg-slate-50 dark:bg-[#070A14] border border-slate-200 dark:border-slate-800 space-y-2"
                 >
                   <input
                     type="text"
@@ -949,7 +949,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                       updated[idx].value = e.target.value;
                       setFormData({ ...formData, metricsBar: updated });
                     }}
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs text-violet-600 font-extrabold"
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs text-violet-600 font-semibold"
                   />
                   <input
                     type="text"
@@ -982,9 +982,9 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
 
       {/* SECTION LANDING TIMELINE HEADER (BOX #06) */}
       {activeSectionId === "landing-timeline" && (
-        <div className="rounded-xl sm:rounded-2xl border border-blue-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
+        <div className="rounded-xl sm:rounded-2xl border border-brand-200/80 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
               #06
             </span>
             <h3 className="text-xs sm:text-sm font-bold">
@@ -1012,7 +1012,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     landingTimelineHeader: { ...currentHeader, badge: e.target.value },
                   });
                 }}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -1035,7 +1035,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     landingTimelineHeader: { ...currentHeader, title: e.target.value },
                   });
                 }}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -1061,7 +1061,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     landingTimelineHeader: { ...currentHeader, subtitle: e.target.value },
                   });
                 }}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
               />
             </div>
 
@@ -1087,7 +1087,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     landingTimelineHeader: { ...currentHeader, ctaText: e.target.value },
                   });
                 }}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
           </div>
@@ -1096,11 +1096,11 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
 
       {/* SECTION 2: HISTORICAL ERA NODES MANAGER - TABULAR DIRECTORY & EDIT MODAL */}
       {activeSectionId === "journey-eras" && (
-        <div className="rounded-xl sm:rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-5 shadow-xs">
+        <div className="rounded-xl sm:rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-5 shadow-xs">
           {/* Header Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-violet-100 dark:border-slate-800">
             <div className="flex items-center gap-2.5">
-              <span className="font-mono text-[10px] sm:text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2.5 py-1 rounded-md">
+              <span className="font-mono text-[10px] sm:text-xs font-semibold text-violet-600 bg-violet-500/10 px-2.5 py-1 rounded-md">
                 #02
               </span>
               <div>
@@ -1115,7 +1115,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-violet-800/40">
+              <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-violet-800/40">
                 {formData.eras?.length || 0} Eras Configured
               </span>
               <button
@@ -1147,7 +1147,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                 placeholder="Filter eras by year, title, subtitle, or story..."
                 value={eraSearchQuery}
                 onChange={(e) => setEraSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
               />
               {eraSearchQuery && (
                 <button
@@ -1218,10 +1218,10 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
             }
 
             return (
-              <div className="overflow-x-auto rounded-xl sm:rounded-2xl border border-violet-100 dark:border-slate-800 bg-white dark:bg-[#0f1422]">
+              <div className="overflow-x-auto rounded-xl sm:rounded-2xl border border-violet-100 dark:border-slate-800 bg-white dark:bg-[#0B1020]">
                 <table className="w-full text-left border-collapse min-w-[820px]">
                   <thead>
-                    <tr className="bg-slate-50 dark:bg-[#0b0f19] border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <tr className="bg-slate-50 dark:bg-[#070A14] border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       <th className="py-3 px-3 w-16 text-center">Order</th>
                       <th className="py-3 px-4">Era Milestone & Photo</th>
                       <th className="py-3 px-4">Display Year & Range</th>
@@ -1239,7 +1239,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                       return (
                         <tr
                           key={era.id || originalIdx}
-                          className="bg-white dark:bg-[#131927] hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group"
+                          className="bg-white dark:bg-[#0E1426] hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group"
                         >
                           {/* Order with Up/Down buttons */}
                           <td className="py-3.5 px-3 text-center">
@@ -1290,7 +1290,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                                 </div>
                               )}
                               <div className="min-w-0 max-w-[220px]">
-                                <span className="font-extrabold text-slate-900 dark:text-white block truncate">
+                                <span className="font-semibold text-slate-900 dark:text-white block truncate">
                                   {era.title || "Untitled Era"}
                                 </span>
                                 <span className="text-[11px] text-slate-500 dark:text-slate-400 block truncate">
@@ -1303,7 +1303,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                           {/* Year Badge & Range */}
                           <td className="py-3.5 px-4">
                             <div className="space-y-1">
-                              <span className="inline-block px-2.5 py-0.5 rounded-md text-xs font-black bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-violet-800/60 font-mono">
+                              <span className="inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300 border border-violet-200/60 dark:border-violet-800/60 font-mono">
                                 {era.displayYear || "N/A"}
                               </span>
                               <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-medium">
@@ -1323,7 +1323,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
                                     title={st.sublabel || st.label}
                                   >
-                                    <span className="font-extrabold text-violet-600 dark:text-violet-400">
+                                    <span className="font-semibold text-violet-600 dark:text-violet-400">
                                       {st.value}
                                     </span>
                                     {st.sublabel && (
@@ -1397,7 +1397,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
           {/* Interactive Era Edit / Add Popup Modal */}
           {mounted && typeof window !== "undefined" && editingEra && createPortal(
             <div className="fixed inset-0 z-[9999] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-150">
-              <div className="bg-white dark:bg-[#131927] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-3xl w-full my-6 flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+              <div className="bg-white dark:bg-[#0E1426] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-3xl w-full my-6 flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                 {/* Modal Header */}
                 <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50/60 dark:bg-slate-900/50">
                   <div className="flex items-center gap-3">
@@ -1405,7 +1405,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                       <Calendar className="h-5 w-5" />
                     </div>
                     <div>
-                      <h4 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                      <h4 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
                         {editingEra.isNew ? "Add Timeline Era Milestone" : "Edit Timeline Era Milestone"}
                       </h4>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1448,10 +1448,10 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
 
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono text-xs font-black px-2.5 py-0.5 rounded-md bg-violet-600 text-white">
+                        <span className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-violet-600 text-white">
                           {editingEra.era.displayYear || "Year"}
                         </span>
-                        <span className="font-extrabold text-sm text-slate-900 dark:text-white truncate">
+                        <span className="font-semibold text-sm text-slate-900 dark:text-white truncate">
                           {editingEra.era.title || "Era Milestone Title"}
                         </span>
                         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-900 text-violet-700 dark:text-violet-300">
@@ -1494,7 +1494,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                             era: { ...editingEra.era, yearRange: e.target.value },
                           })
                         }
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                       />
                     </div>
 
@@ -1512,7 +1512,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                             era: { ...editingEra.era, displayYear: e.target.value },
                           })
                         }
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold font-mono"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold font-mono"
                       />
                     </div>
 
@@ -1530,7 +1530,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                             era: { ...editingEra.era, title: e.target.value },
                           })
                         }
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                       />
                     </div>
 
@@ -1548,7 +1548,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                             era: { ...editingEra.era, subtitle: e.target.value },
                           })
                         }
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                       />
                     </div>
                   </div>
@@ -1570,7 +1570,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                           })
                         }
                         placeholder="https://images.unsplash.com/... or Cloudinary URL"
-                        className="w-full sm:flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
+                        className="w-full sm:flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
                       />
                       <label className="shrink-0 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-xs">
                         {uploadingField === "era-modal-photo" ? (
@@ -1608,9 +1608,9 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                         return (
                           <div
                             key={stIdx}
-                            className="p-3 rounded-xl bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 space-y-2 shadow-2xs"
+                            className="p-3 rounded-xl bg-white dark:bg-[#070A14] border border-slate-200 dark:border-slate-800 space-y-2 shadow-2xs"
                           >
-                            <span className="text-[10px] font-extrabold text-violet-600 dark:text-violet-400 uppercase">
+                            <span className="text-[10px] font-semibold text-violet-600 dark:text-violet-400 uppercase">
                               Metric #{stIdx + 1}
                             </span>
                             <div>
@@ -1630,7 +1630,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                                     era: { ...editingEra.era, stats: updatedStats },
                                   });
                                 }}
-                                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-2.5 py-1.5 text-xs text-violet-600 dark:text-violet-300 font-extrabold"
+                                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-2.5 py-1.5 text-xs text-violet-600 dark:text-violet-300 font-semibold"
                               />
                             </div>
                             <div>
@@ -1654,7 +1654,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                                     era: { ...editingEra.era, stats: updatedStats },
                                   });
                                 }}
-                                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-2.5 py-1.5 text-[11px] text-slate-700 dark:text-slate-300 font-semibold"
+                                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-2.5 py-1.5 text-[11px] text-slate-700 dark:text-slate-300 font-semibold"
                               />
                             </div>
                           </div>
@@ -1686,7 +1686,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                           },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed font-medium"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed font-medium"
                     />
                   </div>
 
@@ -1706,7 +1706,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                             era: { ...editingEra.era, quoteText: e.target.value },
                           })
                         }
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
                       />
                     </div>
 
@@ -1724,7 +1724,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                             era: { ...editingEra.era, quoteAuthor: e.target.value },
                           })
                         }
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                       />
                     </div>
                   </div>
@@ -1763,11 +1763,11 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
       {activeSectionId === "journey-events" && (
         selectedFolderId === null ? (
           /* ================= VIEW 1: ALL GALLERY FOLDERS OVERVIEW PAGE ================= */
-          <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-5 sm:space-y-6 shadow-xs">
+          <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-5 sm:space-y-6 shadow-xs">
             {/* Header & Quick Stats */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+                <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
                   #03
                 </span>
                 <h3 className="text-xs sm:text-sm font-bold flex items-center gap-2">
@@ -1790,7 +1790,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                 <button
                   type="button"
                   onClick={handleOpenCreateFolder}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer ml-1"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer ml-1"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Create Folder</span>
@@ -1799,8 +1799,8 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
             </div>
 
             {/* Public Gallery Section Header Settings (Badge, Title, Subtitle) */}
-            <div className="p-4 rounded-xl border border-violet-100 dark:border-slate-800 bg-violet-50/30 dark:bg-[#0b0f19] space-y-3">
-              <h4 className="text-[10px] sm:text-xs font-extrabold text-violet-700 dark:text-violet-400 flex items-center gap-1.5 uppercase tracking-wider">
+            <div className="p-4 rounded-xl border border-violet-100 dark:border-slate-800 bg-violet-50/30 dark:bg-[#070A14] space-y-3">
+              <h4 className="text-[10px] sm:text-xs font-semibold text-violet-700 dark:text-violet-400 flex items-center gap-1.5 uppercase tracking-wider">
                 <Camera className="h-3.5 w-3.5 text-violet-600 shrink-0" />
                 Public Gallery Section Header Settings
               </h4>
@@ -1856,7 +1856,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                         eventsSection: { ...current, highlightText: e.target.value },
                       });
                     }}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-amber-600 dark:text-amber-400 font-extrabold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-amber-600 dark:text-amber-400 font-semibold"
                   />
                 </div>
               </div>
@@ -1905,7 +1905,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     return (
                       <div
                         key={evt.id || idx}
-                        className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#131927] overflow-hidden shadow-xs hover:border-violet-400 dark:hover:border-violet-600 hover:shadow-md transition-all group flex flex-col"
+                        className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0E1426] overflow-hidden shadow-xs hover:border-violet-400 dark:hover:border-violet-600 hover:shadow-md transition-all group flex flex-col"
                       >
                         {/* Cover Image & Count Badge */}
                         <div
@@ -1922,9 +1922,9 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
 
                           {/* Top Tag & Photos Counter */}
                           <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between pointer-events-none z-20">
-                            <span className="px-2.5 py-1 rounded-md bg-violet-600 text-white backdrop-blur-md text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 shadow-md border border-violet-400/40">
+                            <span className="px-2.5 py-1 rounded-md bg-violet-600 text-white backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1.5 shadow-md border border-violet-400/40">
                               <Folder className="h-3 w-3 text-white fill-white/20" />
-                              <span className="text-white font-black">Folder</span>
+                              <span className="text-white font-semibold">Folder</span>
                             </span>
                             <span className="px-2.5 py-1 rounded-md bg-black/85 backdrop-blur-md text-[11px] font-bold text-white flex items-center gap-1.5 shadow-md border border-white/20">
                               <Camera className="h-3 w-3 text-cyan-400" />
@@ -1934,9 +1934,9 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
 
                           {/* Hover Overlay Hint */}
                           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/55 backdrop-blur-[2px] z-10">
-                            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold shadow-2xl border border-white/30 transition-transform group-hover:scale-105">
+                            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-2xl border border-white/30 transition-transform group-hover:scale-105">
                               <FolderOpen className="h-4 w-4 text-white" />
-                              <span className="text-white font-extrabold">Open Photos Studio</span>
+                              <span className="text-white font-semibold">Open Photos Studio</span>
                             </span>
                           </div>
                         </div>
@@ -2010,7 +2010,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
             const currentFolder = formData.events.find((e) => e.id === selectedFolderId);
             if (!currentFolder) {
               return (
-                <div className="p-8 text-center bg-white dark:bg-[#131927] rounded-xl border border-slate-200 dark:border-slate-800">
+                <div className="p-8 text-center bg-white dark:bg-[#0E1426] rounded-xl border border-slate-200 dark:border-slate-800">
                   <p className="text-sm font-bold text-slate-700 dark:text-slate-300">Folder not found.</p>
                   <button
                     type="button"
@@ -2031,7 +2031,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
             return (
               <div className="space-y-5 animate-in fade-in duration-200">
                 {/* 1. Studio Top Navigation Bar */}
-                <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+                <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
@@ -2048,7 +2048,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                          <h4 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
                             {currentFolder.title}
                           </h4>
                           <span className="px-2.5 py-0.5 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 text-[11px] font-bold">
@@ -2084,14 +2084,14 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                 </div>
 
                 {/* 2. Cover Photo & Story Details Banner Card */}
-                <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center gap-5 shadow-xs">
+                <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center gap-5 shadow-xs">
                   <div className="relative w-full sm:w-56 h-36 rounded-[4px] overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0 border border-slate-200 dark:border-slate-700">
                     <img
                       src={currentFolder.imageUrl || photos[0] || ""}
                       alt={currentFolder.title}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-[4px] bg-black/80 backdrop-blur-md text-[10px] font-black uppercase tracking-wider text-emerald-400 shadow-xs flex items-center gap-1">
+                    <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-[4px] bg-black/80 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-emerald-400 shadow-xs flex items-center gap-1">
                       <Check className="h-3 w-3" />
                       Cover Photo
                     </span>
@@ -2099,11 +2099,11 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
 
                   <div className="flex-1 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h5 className="text-base font-extrabold text-slate-900 dark:text-white">
+                      <h5 className="text-base font-semibold text-slate-900 dark:text-white">
                         {currentFolder.title}
                       </h5>
                       {currentFolder.keyMetric && (
-                        <span className="px-2.5 py-0.5 rounded-[4px] bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
+                        <span className="px-2.5 py-0.5 rounded-[4px] bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
                           {currentFolder.keyMetric}
                         </span>
                       )}
@@ -2137,10 +2137,10 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                 </div>
 
                 {/* 3. DEDICATED SEPARATE ADD IMAGE SECTION CARD */}
-                <div className="rounded-xl sm:rounded-2xl border border-violet-200/90 dark:border-violet-900/60 bg-white dark:bg-[#131927] p-5 sm:p-6 space-y-4 shadow-xs">
+                <div className="rounded-xl sm:rounded-2xl border border-violet-200/90 dark:border-violet-900/60 bg-white dark:bg-[#0E1426] p-5 sm:p-6 space-y-4 shadow-xs">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h5 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                      <h5 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                         <Upload className="h-4 w-4 text-violet-600 dark:text-violet-400" />
                         <span>Add Pictures to this Gallery Folder</span>
                       </h5>
@@ -2226,9 +2226,9 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                 </div>
 
                 {/* 4. GALLERY PHOTOS ROSTER CARD */}
-                <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 sm:p-6 space-y-4 shadow-xs">
+                <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 sm:p-6 space-y-4 shadow-xs">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-                    <h5 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h5 className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                       <LayoutGrid className="h-4 w-4 text-violet-600" />
                       <span>All Photos in this Album ({photos.length})</span>
                     </h5>
@@ -2266,7 +2266,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                               {/* Cover Badge */}
                               {isCover ? (
                                 <div className="absolute top-1.5 left-1.5">
-                                  <span className="px-1.5 py-0.5 rounded-[4px] bg-emerald-600 text-[10px] font-black uppercase text-white shadow-xs flex items-center gap-1">
+                                  <span className="px-1.5 py-0.5 rounded-[4px] bg-emerald-600 text-[10px] font-semibold uppercase text-white shadow-xs flex items-center gap-1">
                                     <Check className="h-2.5 w-2.5" />
                                     Cover
                                   </span>
@@ -2323,7 +2323,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
           {/* MODAL: CREATE FOLDER OR EDIT COVER & STORY */}
           {mounted && typeof window !== "undefined" && editingCoverEvent && createPortal(
             <div className="fixed inset-0 z-[9999] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-150">
-              <div className="bg-white dark:bg-[#131927] rounded-[4px] border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full my-8 flex flex-col max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+              <div className="bg-white dark:bg-[#0E1426] rounded-[4px] border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full my-8 flex flex-col max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                 {/* Modal Header */}
                 <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50/50 dark:bg-slate-900/50">
                   <div className="flex items-center gap-2.5">
@@ -2331,7 +2331,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                       <Folder className="h-5 w-5" />
                     </div>
                     <div>
-                      <h4 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                      <h4 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
                         {editingCoverEvent.isNew ? "Create New Gallery Folder" : "Edit Cover & Story Details"}
                       </h4>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -2558,9 +2558,9 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
 
       {/* SECTION ENGINEERING ETHOS (4 PILLARS) */}
       {activeSectionId === "journey-ethos" && (
-        <div className="rounded-xl sm:rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
+        <div className="rounded-xl sm:rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-xs">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
               #04
             </span>
             <h3 className="text-xs sm:text-sm font-bold flex items-center gap-2">
@@ -2584,7 +2584,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     ethosSection: { ...current, badge: e.target.value },
                   });
                 }}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -2602,7 +2602,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     ethosSection: { ...current, title: e.target.value },
                   });
                 }}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -2620,21 +2620,21 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     ethosSection: { ...current, highlightText: e.target.value },
                   });
                 }}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold text-violet-600"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold text-violet-600"
               />
             </div>
           </div>
 
           {/* 4 Pillars Manager */}
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-4">
-            <h4 className="text-[10px] sm:text-xs font-extrabold text-violet-600 dark:text-violet-400 uppercase tracking-wider">
+            <h4 className="text-[10px] sm:text-xs font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-wider">
               The 4 Operating Pillars Cards
             </h4>
 
             <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
               {(formData.ethosSection?.pillars || DEFAULT_JOURNEY_PAGE_DATA.ethosSection?.pillars || []).map((pillar, idx) => (
-                <div key={pillar.id || idx} className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 space-y-2">
-                  <span className="font-mono text-[10px] font-extrabold text-violet-600 bg-violet-100 dark:bg-violet-950 px-2 py-0.5 rounded inline-block">
+                <div key={pillar.id || idx} className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-[#070A14] border border-slate-200 dark:border-slate-800 space-y-2">
+                  <span className="font-mono text-[10px] font-semibold text-violet-600 bg-violet-100 dark:bg-violet-950 px-2 py-0.5 rounded inline-block">
                     Pillar #{idx + 1}
                   </span>
                   <div>
@@ -2680,9 +2680,9 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
 
       {/* SECTION 5: CALL TO ACTION */}
       {activeSectionId === "journey-cta" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 shadow-xs">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 shadow-xs">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
               #05
             </span>
             <h3 className="text-xs sm:text-sm font-bold">
@@ -2704,7 +2704,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     ctaSection: { ...formData.ctaSection, title: e.target.value } as any,
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
@@ -2721,7 +2721,7 @@ export default function JourneyEditor({ sectionId, onCloseSection }: JourneyEdit
                     ctaSection: { ...formData.ctaSection, buttonText: e.target.value } as any,
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
           </div>

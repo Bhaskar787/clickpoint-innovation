@@ -82,7 +82,7 @@ const NavigationMenuViewport = React.forwardRef<
   <div className="absolute left-1/2 -translate-x-1/2 top-full flex justify-center pt-2">
     <NavigationMenuPrimitive.Viewport
       className={cn(
-        "origin-top-center relative h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-2xl border border-violet-100/80 dark:border-slate-800 bg-white/95 dark:bg-[#131c31] backdrop-blur-xl shadow-2xl shadow-violet-950/15 transition-all duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 md:w-[var(--radix-navigation-menu-viewport-width)]",
+        "origin-top-center relative h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-2xl border border-violet-100/80 dark:border-slate-800 bg-white/95 dark:bg-[#0E1426] backdrop-blur-xl shadow-2xl shadow-violet-950/15 transition-all duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 md:w-[var(--radix-navigation-menu-viewport-width)]",
         className
       )}
       ref={ref}

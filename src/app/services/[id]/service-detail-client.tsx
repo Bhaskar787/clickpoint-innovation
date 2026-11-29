@@ -3,23 +3,16 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
-  ChevronRight,
-  Zap,
   Cpu,
-  Layers,
   Code2,
-  Workflow,
-  ShieldCheck,
-  TrendingUp,
 } from "lucide-react";
 import Navbar from "@/components/layout/navbar";
+import { PageHeader, PageHeaderStats } from "@/components/layout/page-header";
 import Footer from "@/components/layout/footer";
 import CtaSection from "@/components/sections/cta-section";
-import { Button } from "@/components/ui/button";
 import { SERVICES_DATA } from "@/data/landing-data";
-import { ServiceIcon } from "@/components/ui/industry-icon";
 
 interface ServiceDetailClientProps {
   initialService: any;
@@ -84,93 +77,44 @@ export default function ServiceDetailClient({ initialService, serviceId }: Servi
 
   return (
     <main className="relative overflow-x-hidden bg-background text-ink">
-      <Navbar />
+      <Navbar transparentOnTop />
 
       {/* ========================================================================= */}
-      {/* SEQUENCE STEP 1: HERO BANNER & KEY PERFORMANCE METRICS */}
+      {/* SEQUENCE STEP 1: HERO HEADER & KEY PERFORMANCE METRICS (shared page header) */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden pt-36 pb-20 lg:pt-44 lg:pb-24">
-        {/* Background Glows */}
-        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px]" />
-          <div className="absolute -top-32 right-[-10%] h-[550px] w-[550px] rounded-full bg-gradient-to-br from-violet-400/30 via-violet-300/20 to-transparent blur-[120px]" />
-          <div className="absolute top-1/3 left-[-10%] h-[400px] w-[400px] rounded-full bg-gradient-to-tr from-ember-300/20 to-transparent blur-[100px]" />
+      <PageHeader
+        breadcrumb={[{ label: "Services", href: "/services" }, { label: service.title }]}
+        badge={service.heroBadge || service.subtitle || "Custom Engineering Pod"}
+        title={service.title}
+        subtitle={service.desc}
+      >
+        {/* Dynamic Action Buttons */}
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href={service.ctaPrimaryRoute || "/contact"} className="btn-pill btn-pill-light">
+            {service.ctaPrimaryText || "Request Service Audit"}
+            <span className="btn-pill-icon">
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </Link>
+          <Link href={service.ctaSecondaryRoute || "/services"} className="btn-pill btn-pill-ghost">
+            {service.ctaSecondaryText || "All Services"}
+          </Link>
         </div>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb Navigation */}
-          <div className="mb-6 flex items-center justify-start gap-2 text-xs font-semibold text-ink/60 dark:text-slate-400">
-            <Link href="/" className="hover:text-violet-600 dark:hover:text-violet-300 transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-ink/40 dark:text-slate-600" />
-            <Link href="/services" className="hover:text-violet-600 dark:hover:text-violet-300 transition-colors">
-              Services
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-ink/40 dark:text-slate-600" />
-            <span className="text-violet-600 dark:text-violet-300 font-bold">{service.title}</span>
+        {/* Key Performance Metrics */}
+        {service.keyMetrics && service.keyMetrics.length > 0 && (
+          <div className="mt-14">
+            <PageHeaderStats
+              items={service.keyMetrics.map((met: any) => ({ value: met.value, label: met.label }))}
+            />
           </div>
-
-          <div className="mx-auto max-w-4xl text-center">
-            {/* Hero Tag Badge */}
-            <div className="mb-4 inline-flex items-center gap-2 rounded-xs border border-violet-200/80 dark:border-white/[0.08] bg-violet-50/80 dark:bg-white/[0.04] px-3 py-1 text-[12px] font-semibold text-violet-600 dark:text-violet-300">
-              <ServiceIcon
-                icon={service.icon}
-                iconName={service.iconName}
-                serviceId={service.id}
-                className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300"
-              />
-              <span>{service.heroBadge || service.subtitle || "Custom Engineering Pod"}</span>
-            </div>
-
-            {/* Main Service Title */}
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink dark:text-white sm:text-5xl lg:text-6xl">
-              {service.title}
-            </h1>
-
-            {/* Subtitle Description */}
-            <p className="mt-6 text-base leading-relaxed text-ink/70 dark:text-slate-300 sm:text-lg">
-              {service.desc}
-            </p>
-
-            {/* Key Performance Metrics Glass Banner */}
-            {service.keyMetrics && service.keyMetrics.length > 0 && (
-              <div className="mt-12 grid grid-cols-2 gap-4 rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-[#131c31]/90 p-6 sm:grid-cols-3 shadow-sm backdrop-blur-xl">
-                {service.keyMetrics.map((met: any, idx: number) => (
-                  <div key={idx} className="p-2 text-center">
-                    <p className="font-display text-3xl font-black text-violet-600 dark:text-violet-400">
-                      {met.value}
-                    </p>
-                    <p className="mt-1 text-xs font-semibold text-ink/70 dark:text-slate-300">
-                      {met.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Dynamic Action Buttons */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              <Link href={service.ctaPrimaryRoute || "/contact"}>
-                <Button className="group h-11 px-6 rounded-sm font-semibold text-xs bg-violet-600 hover:bg-violet-700 text-white shadow-xs">
-                  <span>{service.ctaPrimaryText || "Request Service Audit"}</span>
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </Link>
-              <Link href={service.ctaSecondaryRoute || "/services"}>
-                <Button variant="outline" className="h-11 px-6 rounded-sm font-semibold text-xs border border-slate-300 dark:border-white/[0.18] bg-white dark:bg-[#131c31] text-ink dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.04]">
-                  <span>{service.ctaSecondaryText || "All Services"}</span>
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+        )}
+      </PageHeader>
 
       {/* ========================================================================= */}
       {/* SEQUENCE STEP 2: DETAILED OVERVIEW NARRATIVE & PRIMARY FOCUS AREAS */}
       {/* ========================================================================= */}
-      <section className="py-16 lg:py-24 bg-cloud-100/60 dark:bg-[#0b1120]/40 border-y border-violet-100 dark:border-slate-800">
+      <section className="py-16 lg:py-24 bg-cloud-100/60 dark:bg-[#070A14]/40 border-y border-violet-100 dark:border-slate-800">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
@@ -216,7 +160,7 @@ export default function ServiceDetailClient({ initialService, serviceId }: Servi
                   />
                 </div>
               ) : (
-                <div className="group relative overflow-hidden rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 sm:p-8 shadow-sm">
+                <div className="group relative overflow-hidden rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-6 sm:p-8 shadow-sm">
                   <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-violet-100 dark:bg-white/[0.06] text-violet-600 dark:text-violet-300">
                     <Cpu className="h-5 w-5" />
                   </div>
@@ -265,7 +209,7 @@ export default function ServiceDetailClient({ initialService, serviceId }: Servi
               {service.features.map((feat: any, idx: number) => (
                 <div
                   key={idx}
-                  className="group rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-sm transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:-translate-y-0.5"
+                  className="group rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-6 shadow-sm transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:-translate-y-0.5"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-xs bg-violet-100 dark:bg-white/[0.06] text-violet-700 dark:text-violet-300 font-bold text-xs">
                     {idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`}
@@ -285,7 +229,7 @@ export default function ServiceDetailClient({ initialService, serviceId }: Servi
       {/* SEQUENCE STEP 4: EXECUTION BLUEPRINT & 4-STEP AGILE DELIVERY WORKFLOW */}
       {/* ========================================================================= */}
       {service.workflow && service.workflow.length > 0 && (
-        <section className="py-20 lg:py-28 bg-cloud-100/50 dark:bg-[#0b1120]/40 border-t border-violet-100 dark:border-slate-800">
+        <section className="py-20 lg:py-28 bg-cloud-100/50 dark:bg-[#070A14]/40 border-t border-violet-100 dark:border-slate-800">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-14 max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400">
@@ -300,7 +244,7 @@ export default function ServiceDetailClient({ initialService, serviceId }: Servi
               {service.workflow.map((wf: any, idx: number) => (
                 <div
                   key={idx}
-                  className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-sm transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16]"
+                  className="rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-6 shadow-sm transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16]"
                 >
                   <span className="font-mono text-2xl font-black text-violet-600 dark:text-violet-400">
                     {wf.step}
@@ -322,7 +266,7 @@ export default function ServiceDetailClient({ initialService, serviceId }: Servi
       {/* SEQUENCE STEP 5: TECH STACK BADGES GRID */}
       {/* ========================================================================= */}
       {service.techStack && service.techStack.length > 0 && (
-        <section className="py-16 bg-white dark:bg-[#131c31] border-t border-slate-100 dark:border-slate-800">
+        <section className="py-16 bg-white dark:bg-[#0E1426] border-t border-slate-100 dark:border-slate-800">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-6">
               Technologies & Infrastructure Stack

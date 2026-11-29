@@ -68,206 +68,6 @@ import { ShowcaseProject } from "@/data/showcase-projects";
 import { SERVICES_DATA, INDUSTRIES_DATA } from "@/data/landing-data";
 import { IndustryIcon, ServiceIcon } from "@/components/ui/industry-icon";
 
-interface PreviewImageUploaderProps {
-  mode: "auto" | "custom" | "none";
-  onModeChange: (m: "auto" | "custom" | "none") => void;
-  imageUrl: string;
-  onImageChange: (url: string) => void;
-  liveUrl: string;
-}
-
-const PREVIEW_MAX_BYTES = 5 * 1024 * 1024;
-const PREVIEW_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
-
-/** Fallback screenshot picker: custom upload / automatic screenshot / info card only. */
-function PreviewImageUploader({ mode, onModeChange, imageUrl, onImageChange, liveUrl }: PreviewImageUploaderProps) {
-  const [isUploading, setIsUploading] = useState(false);
-  const [dragOver, setDragOver] = useState(false);
-  const [autoFailed, setAutoFailed] = useState(false);
-  const inputRef = useRef<HTMLInputElement | null>(null);
-
-  const normalizedLive = /^https?:\/\//.test(liveUrl.trim()) ? liveUrl.trim() : liveUrl.trim() ? `https://${liveUrl.trim()}` : "";
-  const autoSrc = normalizedLive ? `https://image.thum.io/get/width/1280/crop/900/noanimate/${normalizedLive}` : "";
-
-  async function uploadFile(file: File) {
-    if (!PREVIEW_TYPES.includes(file.type)) {
-      toast.error("Please choose a PNG, JPG, WEBP or GIF image");
-      return;
-    }
-    if (file.size > PREVIEW_MAX_BYTES) {
-      toast.error("Image is too large. Maximum size is 5 MB");
-      return;
-    }
-    setIsUploading(true);
-    const toastId = toast.loading("Uploading preview image...");
-    try {
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("folder", "showcase");
-      if (imageUrl) fd.append("previousUrl", imageUrl); // old file is cleaned up on replace
-      const res = await fetch("/api/upload", { method: "POST", body: fd });
-      const data = await res.json();
-      if (data.success && data.url) {
-        onImageChange(data.url);
-        onModeChange("custom");
-        toast.success("Preview image uploaded. Click Update Project to save.", { id: toastId });
-      } else {
-        toast.error(data.error || "Upload failed", { id: toastId });
-      }
-    } catch (err: any) {
-      toast.error(err.message || "Upload failed", { id: toastId });
-    } finally {
-      setIsUploading(false);
-      if (inputRef.current) inputRef.current.value = "";
-    }
-  }
-
-  const modes: { id: "auto" | "custom" | "none"; title: string; desc: string }[] = [
-    { id: "auto", title: "Auto screenshot", desc: "Captured from the live URL" },
-    { id: "custom", title: "Custom image", desc: "Upload your own" },
-    { id: "none", title: "Info card", desc: "No image, text only" },
-  ];
-
-  const customMissing = mode === "custom" && !imageUrl;
-
-  return (
-    <div className="space-y-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300">
-          Fallback Preview (shown inside the tablet when the site blocks embedding)
-        </label>
-      </div>
-
-      <div className="grid grid-cols-3 gap-2">
-        {modes.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            onClick={() => onModeChange(m.id)}
-            className={`rounded-xl border px-3 py-2 text-left transition-colors cursor-pointer ${
-              mode === m.id
-                ? "border-violet-500 bg-violet-50 dark:bg-violet-950/40 ring-1 ring-violet-500/30"
-                : "border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900"
-            }`}
-          >
-            <p className={`text-[11px] font-bold ${mode === m.id ? "text-violet-700 dark:text-violet-300" : "text-slate-800 dark:text-slate-200"}`}>
-              {m.title}
-            </p>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400">{m.desc}</p>
-          </button>
-        ))}
-      </div>
-
-      {mode === "custom" && (
-        <div
-          onDragOver={(e) => {
-            e.preventDefault();
-            setDragOver(true);
-          }}
-          onDragLeave={() => setDragOver(false)}
-          onDrop={(e) => {
-            e.preventDefault();
-            setDragOver(false);
-            const f = e.dataTransfer.files?.[0];
-            if (f) uploadFile(f);
-          }}
-          className={`rounded-xl border-2 border-dashed p-3 transition-colors ${
-            dragOver
-              ? "border-violet-500 bg-violet-50 dark:bg-violet-950/40"
-              : "border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19]"
-          }`}
-        >
-          <input
-            ref={inputRef}
-            type="file"
-            accept={PREVIEW_TYPES.join(",")}
-            className="hidden"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) uploadFile(f);
-            }}
-          />
-
-          {imageUrl ? (
-            <div className="space-y-2">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900">
-                <img src={imageUrl} alt="Fallback preview" className="h-full w-full object-cover object-top" />
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  disabled={isUploading}
-                  onClick={() => inputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-violet-200 dark:border-violet-800/60 bg-violet-50 dark:bg-violet-950/40 px-3 py-1.5 text-[11px] font-semibold text-violet-600 dark:text-violet-400 hover:bg-violet-100 disabled:opacity-50 cursor-pointer"
-                >
-                  {isUploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <UploadCloud className="h-3.5 w-3.5" />}
-                  Replace image
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onImageChange("")}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-red-600 hover:border-red-300 cursor-pointer"
-                >
-                  <X className="h-3.5 w-3.5" />
-                  Remove
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button
-              type="button"
-              disabled={isUploading}
-              onClick={() => inputRef.current?.click()}
-              className="flex w-full flex-col items-center justify-center gap-1.5 py-6 text-slate-500 dark:text-slate-400 cursor-pointer disabled:opacity-50"
-            >
-              {isUploading ? <Loader2 className="h-6 w-6 animate-spin" /> : <UploadCloud className="h-6 w-6" />}
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                {isUploading ? "Uploading..." : "Click to upload or drag & drop a screenshot"}
-              </span>
-              <span className="text-[10px]">PNG, JPG, WEBP or GIF · max 5 MB · best 1280×800</span>
-            </button>
-          )}
-        </div>
-      )}
-
-      {customMissing && (
-        <p className="text-[10px] font-medium text-amber-600 dark:text-amber-400">
-          No image uploaded yet. Until you add one, the automatic screenshot is used instead.
-        </p>
-      )}
-
-      {mode === "auto" && (
-        <div className="space-y-1.5">
-          {autoSrc && !autoFailed ? (
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900">
-              <img
-                key={autoSrc}
-                src={autoSrc}
-                alt="Automatic screenshot preview"
-                onError={() => setAutoFailed(true)}
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-          ) : (
-            <p className="text-[10px] font-medium text-amber-600 dark:text-amber-400">
-              {autoSrc ? "Automatic screenshot is not available for this URL. Visitors will see the info card, or upload a custom image." : "Enter the Live Site URL to see an automatic screenshot."}
-            </p>
-          )}
-          <p className="text-[10px] text-slate-500 dark:text-slate-400">
-            Taken automatically from the Live Site URL. It may take a few seconds the first time.
-          </p>
-        </div>
-      )}
-
-      {mode === "none" && (
-        <p className="text-[10px] text-slate-500 dark:text-slate-400">
-          Visitors will see a clean card with the project name, description and a &ldquo;Visit live site&rdquo; button.
-        </p>
-      )}
-    </div>
-  );
-}
-
 interface FileUploadControlProps {
   label: string;
   value: string;
@@ -339,7 +139,7 @@ function FileUploadControl({
             placeholder={placeholder || "Image URL or file path..."}
             value={value || ""}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 font-mono"
+            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 font-mono"
           />
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
             <ImageIcon className="h-3.5 w-3.5" />
@@ -873,72 +673,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
   const [projectFormDisplayUrl, setProjectFormDisplayUrl] = useState("");
   const [projectFormCategory, setProjectFormCategory] = useState("Web App");
   const [projectFormStatus, setProjectFormStatus] = useState<"live" | "demo" | "preview">("live");
-  const [projectFormThumbnail, setProjectFormThumbnail] = useState("");
-  const [projectFormPreviewMode, setProjectFormPreviewMode] = useState<"auto" | "custom" | "none">("auto");
-
-  // Saves ONLY the tablet showcase to the database right away (no need to hit the big Save button),
-  // then tells open landing-page tabs to refresh instantly.
-  async function persistTabletShowcase(nextTablet: TabletShowcaseConfig, successMessage?: string) {
-    setLandingData((prev: any) => ({ ...prev, tabletShowcase: nextTablet }));
-    const toastId = toast.loading("Saving to database...");
-    try {
-      const res = await fetch("/api/landing", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tabletShowcase: nextTablet }),
-      });
-      const json = await res.json();
-      if (!json.success) throw new Error(json.error || "Save failed");
-      toast.success(successMessage || "Saved & live on the website", { id: toastId });
-      try {
-        const ch = new BroadcastChannel("clickpoint-landing-sync");
-        ch.postMessage({ tabletShowcase: nextTablet });
-        ch.close();
-        window.dispatchEvent(
-          new CustomEvent("clickpoint-landing-sync", { detail: { tabletShowcase: nextTablet } })
-        );
-      } catch {}
-    } catch (err: any) {
-      toast.error(err.message || "Could not save project links", { id: toastId });
-    }
-  }
-
-  // Server-side check of whether a URL can be framed inside the tablet
-  async function checkEmbedStatus(url: string): Promise<{ status: "embeddable" | "blocked" | "unreachable"; reason?: string }> {
-    try {
-      const res = await fetch(`/api/embed-check?url=${encodeURIComponent(url)}`);
-      const json = await res.json();
-      if (json.embeddable) return { status: "embeddable" };
-      if (json.reason === "unreachable" || json.reason === "timeout") return { status: "unreachable", reason: json.reason };
-      return { status: "blocked", reason: json.reason };
-    } catch {
-      return { status: "unreachable" };
-    }
-  }
-
-  // Re-check one project (chip click) and save the result
-  const [checkingProjectIds, setCheckingProjectIds] = useState<string[]>([]);
-  async function handleRecheckProject(id: string) {
-    const list: ShowcaseProject[] = tabletConfigData.projects || DEFAULT_TABLET_SHOWCASE_DATA.projects;
-    const target = list.find((p) => p.id === id);
-    if (!target) return;
-    setCheckingProjectIds((c) => [...c, id]);
-    const result = await checkEmbedStatus(target.liveUrl);
-    setCheckingProjectIds((c) => c.filter((x) => x !== id));
-    await persistTabletShowcase(
-      {
-        ...tabletConfigData,
-        projects: list.map((p) =>
-          p.id === id ? { ...p, embedStatus: result.status, embedCheckedAt: new Date().toISOString() } : p
-        ),
-      } as TabletShowcaseConfig,
-      result.status === "embeddable"
-        ? "Site can be embedded live"
-        : result.status === "blocked"
-        ? "Site blocks embedding. The fallback preview will be shown"
-        : "Site is unreachable right now"
-    );
-  }
 
   function handleOpenAddProject() {
     setEditingProjectId(null);
@@ -947,8 +681,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     setProjectFormDisplayUrl("");
     setProjectFormCategory("Web App");
     setProjectFormStatus("live");
-    setProjectFormThumbnail("");
-    setProjectFormPreviewMode("auto");
     setShowAddProjectForm(true);
   }
 
@@ -959,8 +691,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     setProjectFormDisplayUrl(project.displayUrl || project.liveUrl);
     setProjectFormCategory(project.category || "Web App");
     setProjectFormStatus(project.status || "live");
-    setProjectFormThumbnail(project.thumbnailUrl || "");
-    setProjectFormPreviewMode(project.previewMode || (project.thumbnailUrl ? "custom" : "auto"));
     setShowAddProjectForm(true);
   }
 
@@ -970,11 +700,9 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     setProjectFormName("");
     setProjectFormLiveUrl("");
     setProjectFormDisplayUrl("");
-    setProjectFormThumbnail("");
-    setProjectFormPreviewMode("auto");
   }
 
-  async function handleSaveProjectForm() {
+  function handleSaveProjectForm() {
     if (!projectFormName.trim()) {
       toast.error("Please enter project name");
       return;
@@ -1001,17 +729,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
     const currentProjects: ShowcaseProject[] = tabletConfigData.projects || DEFAULT_TABLET_SHOWCASE_DATA.projects;
 
-    // Detect right now whether this site allows embedding, and save the answer with the project
-    const embedToast = toast.loading("Checking if the site can be embedded...");
-    const embed = await checkEmbedStatus(formattedUrl);
-    toast.dismiss(embedToast);
-    const embedFields = { embedStatus: embed.status, embedCheckedAt: new Date().toISOString() };
-    if (embed.status === "blocked") {
-      toast.info("This site blocks embedding, so visitors will see the fallback preview.");
-    } else if (embed.status === "unreachable") {
-      toast.warning("Could not reach this site. Fallback preview will be used if it stays offline.");
-    }
-
     if (editingProjectId) {
       const updated = currentProjects.map((p) => {
         if (p.id === editingProjectId) {
@@ -1022,18 +739,19 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
             displayUrl: display,
             category: projectFormCategory,
             status: projectFormStatus,
-            thumbnailUrl: projectFormThumbnail.trim() || undefined,
-            previewMode: projectFormPreviewMode,
-            ...embedFields,
           };
         }
         return p;
       });
 
-      persistTabletShowcase({
+      setLandingData({
+        ...landingData,
+        tabletShowcase: {
           ...tabletConfigData,
           projects: updated,
-      } as TabletShowcaseConfig);
+        },
+      });
+      toast.success(`Updated project "${projectFormName.trim()}"`);
     } else {
       const newId = projectFormName.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString(36);
       const newProj: ShowcaseProject = {
@@ -1045,16 +763,17 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
         displayUrl: display,
         category: projectFormCategory,
         status: projectFormStatus,
-        thumbnailUrl: projectFormThumbnail.trim() || undefined,
-        previewMode: projectFormPreviewMode,
-        ...embedFields,
         tags: [projectFormCategory],
       };
 
-      persistTabletShowcase({
+      setLandingData({
+        ...landingData,
+        tabletShowcase: {
           ...tabletConfigData,
           projects: [...currentProjects, newProj],
-      } as TabletShowcaseConfig);
+        },
+      });
+      toast.success(`Added new showcase project "${projectFormName.trim()}"`);
     }
 
     handleCancelProjectForm();
@@ -1071,11 +790,15 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     if (defaultId === id) {
       defaultId = filtered[0]?.id || "";
     }
-    persistTabletShowcase({
+    setLandingData({
+      ...landingData,
+      tabletShowcase: {
         ...tabletConfigData,
         projects: filtered,
         defaultProjectId: defaultId,
-      } as TabletShowcaseConfig);
+      },
+    });
+    toast.info("Removed project link");
   }
 
   function handleMoveProject(index: number, direction: "up" | "down") {
@@ -1085,17 +808,24 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     const temp = currentProjects[index];
     currentProjects[index] = currentProjects[targetIndex];
     currentProjects[targetIndex] = temp;
-    persistTabletShowcase({
+    setLandingData({
+      ...landingData,
+      tabletShowcase: {
         ...tabletConfigData,
         projects: currentProjects,
-      } as TabletShowcaseConfig);
+      },
+    });
   }
 
   function handleSetDefaultProject(id: string) {
-    persistTabletShowcase({
+    setLandingData({
+      ...landingData,
+      tabletShowcase: {
         ...tabletConfigData,
         defaultProjectId: id,
-      } as TabletShowcaseConfig);
+      },
+    });
+    toast.success("Default project updated");
   }
 
   // Tech Stack & Categories Input State (Inside TechStack Config)
@@ -1306,7 +1036,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
           {/* Right Detail Column: Active Section Editor Workspace */}
           <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
             {/* TOP DEDICATED SECTION HEADER BAR */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                 <button
                   type="button"
@@ -1325,11 +1055,11 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-mono text-xs font-black text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
+                    <span className="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20 shrink-0">
                       #{currentSectionMeta.number}
                     </span>
                     <SectionIcon className="h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" />
-                    <h2 className="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                    <h2 className="text-xs sm:text-sm md:text-base font-semibold text-slate-900 dark:text-white truncate">
                       {currentSectionMeta.title}
                     </h2>
                   </div>
@@ -1354,7 +1084,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                   <button
                     type="button"
                     onClick={() => setViewMode("split")}
-                    className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-[#131927] text-violet-600 dark:text-violet-400 shadow-xs cursor-pointer"
+                    className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-[#0E1426] text-violet-600 dark:text-violet-400 shadow-xs cursor-pointer"
                   >
                     <Layers className="h-3.5 w-3.5" />
                     <span className="hidden xs:inline sm:inline">Split</span>
@@ -1377,9 +1107,9 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
         {activeSectionId === "navbar" && (
           <div className="space-y-6">
             {/* 01.A: BRAND LOGO & IDENTITY */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
               <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                   01.A
                 </span>
                 <h3 className="text-sm font-bold">Brand Logo & Identity</h3>
@@ -1403,7 +1133,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       })
                     }
                     placeholder="Click Point Innovations"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                   />
                 </div>
 
@@ -1428,10 +1158,10 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
             </div>
 
             {/* 01.B: DYNAMIC NAVIGATION MENU TITLES & DIRECT ROUTES */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                  <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                     01.B
                   </span>
                   <h3 className="text-sm font-bold">Dynamic Navigation Menu Titles & Direct Routes</h3>
@@ -1470,7 +1200,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         })
                       }
                       placeholder="Services"
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
                     />
                   </div>
 
@@ -1495,7 +1225,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         })
                       }
                       placeholder="Industries"
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
                     />
                   </div>
 
@@ -1520,7 +1250,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         })
                       }
                       placeholder="Company"
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
                     />
                   </div>
                 </div>
@@ -1533,7 +1263,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Journey Link */}
-                  <div className="p-3 rounded-lg bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 space-y-2">
+                  <div className="p-3 rounded-lg bg-white dark:bg-[#070A14] border border-slate-200 dark:border-slate-800 space-y-2">
                     <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                       <Milestone className="h-3.5 w-3.5 text-violet-600" />
                       Our Journey Nav Item
@@ -1581,7 +1311,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                   </div>
 
                   {/* Contact Link */}
-                  <div className="p-3 rounded-lg bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 space-y-2">
+                  <div className="p-3 rounded-lg bg-white dark:bg-[#070A14] border border-slate-200 dark:border-slate-800 space-y-2">
                     <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                       <ExternalLink className="h-3.5 w-3.5 text-violet-600" />
                       Contact Nav Item
@@ -1634,11 +1364,11 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
 
             {/* COMPANY DROPDOWN LINKS & REDIRECT TARGET URLS */}
-            <div className="rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-gradient-to-b from-white via-violet-50/20 to-white dark:from-[#131927] dark:to-[#131927] p-6 space-y-5 shadow-xs">
+            <div className="rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-gradient-to-b from-white via-violet-50/20 to-white dark:from-[#0E1426] dark:to-[#0E1426] p-6 space-y-5 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-violet-100 dark:border-slate-800">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                       01.C
                     </span>
                     <h3 className="text-sm font-bold flex items-center gap-2">
@@ -1661,21 +1391,21 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     placeholder="Title (e.g. Press Release)..."
                     value={newCompanyTitle}
                     onChange={(e) => setNewCompanyTitle(e.target.value)}
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
                   />
                   <input
                     type="text"
                     placeholder="Description (e.g. Media kit)..."
                     value={newCompanyDesc}
                     onChange={(e) => setNewCompanyDesc(e.target.value)}
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-medium"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-medium"
                   />
                   <input
                     type="text"
                     placeholder="Redirect URL (e.g. /press)..."
                     value={newCompanyHref}
                     onChange={(e) => setNewCompanyHref(e.target.value)}
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
                   />
                   <div className="flex items-center gap-2">
                     <input
@@ -1683,7 +1413,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       placeholder="Badge (e.g. New)..."
                       value={newCompanyBadge}
                       onChange={(e) => setNewCompanyBadge(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
                     />
                     <button
                       type="button"
@@ -1702,7 +1432,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 {(navbarData.companyLinks || DEFAULT_COMPANY_NAV_LINKS).map((item: CompanyNavItem, idx: number) => (
                   <div
                     key={item.id || idx}
-                    className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 shadow-2xs group"
+                    className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white dark:bg-[#070A14] border border-slate-200 dark:border-slate-800 shadow-2xs group"
                   >
                     <div className="flex items-center gap-3 flex-1">
                       <span className="font-mono text-xs font-bold text-slate-400 w-6 shrink-0">
@@ -1778,10 +1508,10 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
             </div>
 
             {/* 01.D: NAVBAR ACTION CTA BUTTON SETTINGS */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                  <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                     01.D
                   </span>
                   <h3 className="text-sm font-bold">Navbar Right Action Button (CTA)</h3>
@@ -1812,7 +1542,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       })
                     }
                     placeholder="Quick Enquiry"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-extrabold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -1935,7 +1665,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         })
                       }
                       placeholder="/contact or https://calendly.com/your-team"
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
                     />
                   </div>
 
@@ -2018,7 +1748,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     "p-3 rounded-xl border flex items-center gap-2.5 text-xs",
                     navbarData.cta?.openModalOnClick !== false
                       ? "bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300"
-                      : "bg-blue-50/60 dark:bg-blue-950/20 border-blue-200 dark:border-blue-800/60 text-blue-800 dark:text-blue-300"
+                      : "bg-brand-50/60 dark:bg-brand-950/20 border-brand-200 dark:border-brand-800/60 text-brand-800 dark:text-brand-300"
                   )}
                 >
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -2039,10 +1769,10 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
             </div>
 
             {/* 01.E: SERVICES MEGA MENU SHOWCASE & AI SPRINT CARD */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-6">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                  <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                     01.E
                   </span>
                   <h3 className="text-sm font-bold">Services Mega Menu & AI Sprint Featured Card</h3>
@@ -2056,7 +1786,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-xs font-black uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
                       <Boxes className="h-4 w-4" />
                       Showcase Services in Navbar (Max 6 to Fit Dropdown)
                     </h4>
@@ -2113,7 +1843,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
                   <span>Currently Selected:</span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                       (navbarData.services?.selectedServiceIds || []).length === 6
                         ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-300/60 dark:border-emerald-800"
                         : (navbarData.services?.selectedServiceIds || []).length > 0
@@ -2144,10 +1874,10 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         key={srv.id}
                         className={`flex items-start gap-3 p-3 rounded-xl border transition-all ${
                           isLimitReached
-                            ? "opacity-50 cursor-not-allowed border-slate-200 dark:border-slate-800/60 bg-slate-100/40 dark:bg-[#0b0f19]/40"
+                            ? "opacity-50 cursor-not-allowed border-slate-200 dark:border-slate-800/60 bg-slate-100/40 dark:bg-[#070A14]/40"
                             : isChecked
                             ? "border-violet-500/60 bg-violet-50/50 dark:bg-violet-950/20 cursor-pointer"
-                            : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19] cursor-pointer hover:border-slate-300 dark:hover:border-slate-700"
+                            : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14] cursor-pointer hover:border-slate-300 dark:hover:border-slate-700"
                         }`}
                         title={
                           isLimitReached
@@ -2227,7 +1957,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
               <div className="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
                 <div className="flex items-center gap-2">
                   <Zap className="h-4 w-4 text-amber-500" />
-                  <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">
                     Featured Right Card Configuration (e.g. AI Acceleration Sprint)
                   </h4>
                 </div>
@@ -2258,7 +1988,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         })
                       }
                       placeholder="AI ACCELERATION SPRINT"
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                     />
                   </div>
 
@@ -2287,7 +2017,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         })
                       }
                       placeholder="Enterprise AI Copilot & Autonomous Pods"
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                     />
                   </div>
 
@@ -2317,7 +2047,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         })
                       }
                       placeholder="Dedicated senior engineering pods building production LLM apps..."
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] p-3 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] p-3 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -2380,7 +2110,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                               },
                             });
                           }}
-                          className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
+                          className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                         />
                         <button
                           type="button"
@@ -2438,7 +2168,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         })
                       }
                       placeholder="Schedule Consultation"
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                     />
                   </div>
 
@@ -2465,7 +2195,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                     >
                       <option value="modal">Open Quick Enquiry Modal</option>
                       <option value="link">Direct URL Navigation</option>
@@ -2498,7 +2228,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           })
                         }
                         placeholder="/contact"
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
                       />
                     </div>
                   )}
@@ -2530,7 +2260,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         })
                       }
                       placeholder="Explore All Services →"
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -2560,7 +2290,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         })
                       }
                       placeholder="/services"
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
                     />
                   </div>
                 </div>
@@ -2568,10 +2298,10 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
             </div>
 
             {/* 01.F: PORTFOLIO / INDUSTRIES SHOWCASE & SUBHEADER */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-6">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                  <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                     01.F
                   </span>
                   <h3 className="text-sm font-bold">Portfolio / Industries Mega Menu Showcase</h3>
@@ -2604,7 +2334,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       })
                     }
                     placeholder="PROVEN INDUSTRY PORTFOLIO & SECTOR EXPERTISE"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                   />
                 </div>
 
@@ -2629,7 +2359,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       })
                     }
                     placeholder="View All Case Studies"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                   />
                 </div>
 
@@ -2654,7 +2384,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       })
                     }
                     placeholder="/case-studies"
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
                   />
                 </div>
               </div>
@@ -2663,7 +2393,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
               <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-xs font-black uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
                       <Building className="h-4 w-4" />
                       Showcase Industries in Navbar (Max 6 to Fit Dropdown)
                     </h4>
@@ -2720,7 +2450,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
                   <span>Currently Selected:</span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                       (navbarData.industries?.selectedIndustryIds || []).length === 6
                         ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-300/60 dark:border-emerald-800"
                         : (navbarData.industries?.selectedIndustryIds || []).length > 0
@@ -2751,10 +2481,10 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         key={ind.id}
                         className={`flex items-start gap-3 p-3 rounded-xl border transition-all ${
                           isLimitReached
-                            ? "opacity-50 cursor-not-allowed border-slate-200 dark:border-slate-800/60 bg-slate-100/40 dark:bg-[#0b0f19]/40"
+                            ? "opacity-50 cursor-not-allowed border-slate-200 dark:border-slate-800/60 bg-slate-100/40 dark:bg-[#070A14]/40"
                             : isChecked
                             ? "border-violet-500/60 bg-violet-50/50 dark:bg-violet-950/20 cursor-pointer"
-                            : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19] cursor-pointer hover:border-slate-300 dark:hover:border-slate-700"
+                            : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14] cursor-pointer hover:border-slate-300 dark:hover:border-slate-700"
                         }`}
                         title={
                           isLimitReached
@@ -2836,9 +2566,9 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
         {/* SECTION 02: HERO SECTION CONTENT */}
         {activeSectionId === "hero" && (
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                 02
               </span>
               <h3 className="text-sm font-bold">Hero Section Copy & Action Buttons</h3>
@@ -2858,7 +2588,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       hero: { ...landingData.hero, badge: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                 />
               </div>
 
@@ -2875,7 +2605,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       hero: { ...landingData.hero, badgeSubtext: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                 />
               </div>
 
@@ -2892,7 +2622,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       hero: { ...landingData.hero, title: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                 />
               </div>
 
@@ -2909,7 +2639,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       hero: { ...landingData.hero, titleHighlight: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-amber-500 font-extrabold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-amber-500 font-semibold"
                 />
               </div>
 
@@ -2926,7 +2656,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       hero: { ...landingData.hero, subtitle: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] p-3 text-xs text-slate-900 dark:text-white font-medium"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] p-3 text-xs text-slate-900 dark:text-white font-medium"
                 />
               </div>
 
@@ -2935,7 +2665,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-violet-600" />
-                    <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">
                       Hero Key Value Pillars (Checkmark Badges)
                     </h4>
                   </div>
@@ -2951,7 +2681,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     placeholder="Enter new value pillar (e.g. SOC2 Type II Certified)..."
                     value={newPillarText}
                     onChange={(e) => setNewPillarText(e.target.value)}
-                    className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold text-slate-900 dark:text-white"
+                    className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold text-slate-900 dark:text-white"
                   />
                   <button
                     type="button"
@@ -2968,7 +2698,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                   {(landingData.hero?.pillars || DEFAULT_LANDING_DATA.hero.pillars).map((pillar: string, idx: number) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800"
+                      className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white dark:bg-[#070A14] border border-slate-200 dark:border-slate-800"
                     >
                       <div className="flex items-center gap-2 flex-1 min-w-0">
                         <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
@@ -3026,7 +2756,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       hero: { ...landingData.hero, primaryCtaText: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                 />
               </div>
 
@@ -3043,7 +2773,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       hero: { ...landingData.hero, primaryCtaLink: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
                 />
               </div>
 
@@ -3060,7 +2790,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       hero: { ...landingData.hero, secondaryCtaText: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                 />
               </div>
 
@@ -3077,7 +2807,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       hero: { ...landingData.hero, secondaryCtaLink: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
                 />
               </div>
 
@@ -3085,7 +2815,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
               <div className="md:col-span-2 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
                 <div className="flex items-center gap-2">
                   <Calculator className="h-4 w-4 text-violet-600" />
-                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                     Instant Development Estimator Configurator
                   </h4>
                 </div>
@@ -3104,7 +2834,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           hero: { ...landingData.hero, estimatorTitle: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs font-bold"
                     />
                   </div>
 
@@ -3123,7 +2853,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                             hero: { ...landingData.hero, estimatorMvpTitle: e.target.value },
                           })
                         }
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs font-bold"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs font-bold"
                       />
                       <input
                         type="number"
@@ -3135,7 +2865,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                             hero: { ...landingData.hero, estimatorMvpWeeks: Number(e.target.value) },
                           })
                         }
-                        className="w-16 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2 py-1.5 text-xs font-bold font-mono text-center"
+                        className="w-16 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2 py-1.5 text-xs font-bold font-mono text-center"
                       />
                     </div>
                   </div>
@@ -3155,7 +2885,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                             hero: { ...landingData.hero, estimatorScaleTitle: e.target.value },
                           })
                         }
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs font-bold"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs font-bold"
                       />
                       <input
                         type="number"
@@ -3167,7 +2897,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                             hero: { ...landingData.hero, estimatorScaleWeeks: Number(e.target.value) },
                           })
                         }
-                        className="w-16 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2 py-1.5 text-xs font-bold font-mono text-center"
+                        className="w-16 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2 py-1.5 text-xs font-bold font-mono text-center"
                       />
                     </div>
                   </div>
@@ -3178,7 +2908,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
               <div className="md:col-span-2 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
                 <div className="flex items-center gap-2">
                   <ImageIcon className="h-4 w-4 text-violet-600" />
-                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                     Hero Right Media Showcase & Image Configurator
                   </h4>
                 </div>
@@ -3197,7 +2927,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           hero: { ...landingData.hero, showcaseTitle: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-mono font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-mono font-bold"
                     />
                   </div>
 
@@ -3215,7 +2945,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           hero: { ...landingData.hero, showcaseBadgeTopLeftLabel: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                     />
                   </div>
 
@@ -3233,7 +2963,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           hero: { ...landingData.hero, showcaseBadgeTopLeft: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                     />
                   </div>
 
@@ -3251,7 +2981,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           hero: { ...landingData.hero, showcaseBadgeBottomRightLabel: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                     />
                   </div>
 
@@ -3269,7 +2999,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           hero: { ...landingData.hero, showcaseBadgeBottomRight: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                     />
                   </div>
 
@@ -3303,7 +3033,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       hero: { ...landingData.hero, socialProofText: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
                 />
               </div>
             </div>
@@ -3314,10 +3044,10 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
         {activeSectionId === "tabletShowcase" && (
           <div className="space-y-6">
             {/* 1. Header & Text Content Configuration */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                  <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                     02.B
                   </span>
                   <h3 className="text-sm font-bold">Interactive iPad Browser Header & Settings</h3>
@@ -3353,7 +3083,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         tabletShowcase: { ...tabletConfigData, badge: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                   />
                 </div>
 
@@ -3369,7 +3099,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         tabletShowcase: { ...tabletConfigData, badgeIcon: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold cursor-pointer"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold cursor-pointer"
                   >
                     <option value="sparkles">Sparkles (Default)</option>
                     <option value="globe">Globe (Worldwide)</option>
@@ -3400,7 +3130,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         tabletShowcase: { ...tabletConfigData, title: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                   />
                 </div>
 
@@ -3418,7 +3148,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         tabletShowcase: { ...tabletConfigData, titleHighlight: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-amber-500 font-extrabold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-amber-500 font-semibold"
                   />
                 </div>
 
@@ -3436,7 +3166,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         tabletShowcase: { ...tabletConfigData, subtitle: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] p-3 text-xs text-slate-900 dark:text-white font-medium"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] p-3 text-xs text-slate-900 dark:text-white font-medium"
                   />
                 </div>
 
@@ -3454,7 +3184,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         tabletShowcase: { ...tabletConfigData, projectsTitle: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                   />
                 </div>
 
@@ -3465,7 +3195,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                   <select
                     value={tabletConfigData.defaultProjectId || (tabletConfigData.projects?.[0]?.id || "")}
                     onChange={(e) => handleSetDefaultProject(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold cursor-pointer"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold cursor-pointer"
                   >
                     {(tabletConfigData.projects || []).map((p: ShowcaseProject) => (
                       <option key={p.id} value={p.id}>
@@ -3478,7 +3208,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
             </div>
 
             {/* 2. Deployed Projects Link Manager (Full CRUD) */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
                   <Globe className="h-4 w-4 text-violet-600" />
@@ -3524,7 +3254,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         placeholder="e.g. Bhaskar Budha Portfolio"
                         value={projectFormName}
                         onChange={(e) => setProjectFormName(e.target.value)}
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-bold text-slate-900 dark:text-white"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs font-bold text-slate-900 dark:text-white"
                       />
                     </div>
 
@@ -3537,7 +3267,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         placeholder="e.g. AI Portfolio, Enterprise, Community Portal"
                         value={projectFormCategory}
                         onChange={(e) => setProjectFormCategory(e.target.value)}
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs text-slate-900 dark:text-white"
                       />
                     </div>
 
@@ -3550,7 +3280,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         placeholder="https://example.com"
                         value={projectFormLiveUrl}
                         onChange={(e) => setProjectFormLiveUrl(e.target.value)}
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
                       />
                     </div>
 
@@ -3563,7 +3293,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         placeholder="e.g. example.com"
                         value={projectFormDisplayUrl}
                         onChange={(e) => setProjectFormDisplayUrl(e.target.value)}
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-mono text-slate-700 dark:text-slate-300"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs font-mono text-slate-700 dark:text-slate-300"
                       />
                     </div>
 
@@ -3574,22 +3304,12 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       <select
                         value={projectFormStatus}
                         onChange={(e) => setProjectFormStatus(e.target.value as "live" | "demo" | "preview")}
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-semibold cursor-pointer"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-2 text-xs font-semibold cursor-pointer"
                       >
                         <option value="live">Live Production (Green Dot)</option>
                         <option value="demo">Demo Sandbox (Amber Dot)</option>
                         <option value="preview">Preview Stage (Blue Dot)</option>
                       </select>
-                    </div>
-
-                    <div className="md:col-span-2">
-                      <PreviewImageUploader
-                        mode={projectFormPreviewMode}
-                        onModeChange={setProjectFormPreviewMode}
-                        imageUrl={projectFormThumbnail}
-                        onImageChange={setProjectFormThumbnail}
-                        liveUrl={projectFormLiveUrl}
-                      />
                     </div>
                   </div>
 
@@ -3625,7 +3345,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         "flex items-center justify-between p-3.5 rounded-xl border transition-all duration-150",
                         isDefault
                           ? "border-violet-300 dark:border-violet-900/60 bg-violet-50/40 dark:bg-violet-950/20"
-                          : "border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-[#0f1422]"
+                          : "border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-[#0B1020]"
                       )}
                     >
                       <div className="flex items-center gap-3 min-w-0">
@@ -3658,7 +3378,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                             project.status === "demo"
                               ? "bg-amber-400"
                               : project.status === "preview"
-                              ? "bg-blue-400"
+                              ? "bg-brand-400"
                               : "bg-emerald-400 animate-pulse"
                           )}
                           title={
@@ -3686,32 +3406,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                                 Default Active
                               </span>
                             )}
-                            <button
-                              type="button"
-                              onClick={() => handleRecheckProject(project.id)}
-                              disabled={checkingProjectIds.includes(project.id)}
-                              title="Click to re-check whether this site can be embedded"
-                              className={cn(
-                                "px-1.5 py-0.5 rounded text-[10px] font-bold border cursor-pointer disabled:opacity-60",
-                                project.embedStatus === "embeddable"
-                                  ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-900/60"
-                                  : project.embedStatus === "blocked"
-                                  ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-900/60"
-                                  : project.embedStatus === "unreachable"
-                                  ? "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/30 dark:text-red-300 dark:border-red-900/60"
-                                  : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700"
-                              )}
-                            >
-                              {checkingProjectIds.includes(project.id)
-                                ? "Checking..."
-                                : project.embedStatus === "embeddable"
-                                ? "Live embed OK"
-                                : project.embedStatus === "blocked"
-                                ? "Blocked · using preview"
-                                : project.embedStatus === "unreachable"
-                                ? "Unreachable"
-                                : "Not checked · click"}
-                            </button>
                           </div>
                           <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">
                             {project.displayUrl || project.liveUrl}
@@ -3772,9 +3466,9 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
         {activeSectionId === "stats" && (
           <div className="space-y-6">
             {/* HEADER COPY CONFIGURATOR */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
               <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                   03.A
                 </span>
                 <h3 className="text-sm font-bold">Stats Section Header Copy</h3>
@@ -3794,7 +3488,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         statsHeader: { ...landingData.statsHeader, badge: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                   />
                 </div>
 
@@ -3811,7 +3505,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         statsHeader: { ...landingData.statsHeader, title: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                   />
                 </div>
 
@@ -3828,7 +3522,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         statsHeader: { ...landingData.statsHeader, titleHighlight: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-amber-500 font-extrabold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-amber-500 font-semibold"
                   />
                 </div>
 
@@ -3845,17 +3539,17 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         statsHeader: { ...landingData.statsHeader, subtitle: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] p-3 text-xs font-medium"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] p-3 text-xs font-medium"
                   />
                 </div>
               </div>
             </div>
 
             {/* STAT METRICS CONFIGURATOR (FULL CRUD) */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                  <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                     03.B
                   </span>
                   <h3 className="text-sm font-bold flex items-center gap-2">
@@ -3875,7 +3569,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     placeholder="Value (e.g. 89)..."
                     value={newStatValue}
                     onChange={(e) => setNewStatValue(e.target.value)}
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                   />
 
                   <input
@@ -3883,7 +3577,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     placeholder="Suffix (e.g. %, +)..."
                     value={newStatSuffix}
                     onChange={(e) => setNewStatSuffix(e.target.value)}
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                   />
 
                   <input
@@ -3891,7 +3585,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     placeholder="Label (e.g. Growth in business value)..."
                     value={newStatLabel}
                     onChange={(e) => setNewStatLabel(e.target.value)}
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-medium"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-medium"
                   />
                 </div>
 
@@ -3910,7 +3604,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 {(landingData.stats || DEFAULT_STATS_DATA).map((item: any, idx: number) => (
                   <div
                     key={item.id || idx}
-                    className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 shadow-2xs group"
+                    className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white dark:bg-[#070A14] border border-slate-200 dark:border-slate-800 shadow-2xs group"
                   >
                     <div className="flex items-center gap-3 flex-1 min-w-0">
                       <span className="font-mono text-xs font-bold text-slate-400 w-6 shrink-0">
@@ -3989,9 +3683,9 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
         {/* SECTION 08: TESTIMONIALS SECTION — MANAGED VIA DEDICATED TESTIMONIALS PAGE EDITOR */}
         {activeSectionId === "testimonials" && (
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-4">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-4">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                 #08
               </span>
               <h3 className="text-sm font-bold">Testimonials Section Copy Configuration</h3>
@@ -4014,9 +3708,9 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
         {activeSectionId === "techstack" && (
           <div className="space-y-6">
             {/* HEADER COPY CONFIGURATOR */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
               <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                   05.A
                 </span>
                 <h3 className="text-sm font-bold">Tech Stack Section Header Copy</h3>
@@ -4036,7 +3730,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         techStackHeader: { ...landingData.techStackHeader, badge: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                   />
                 </div>
 
@@ -4053,7 +3747,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         techStackHeader: { ...landingData.techStackHeader, title: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                   />
                 </div>
 
@@ -4070,7 +3764,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         techStackHeader: { ...landingData.techStackHeader, titleHighlight: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-amber-500 font-extrabold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-amber-500 font-semibold"
                   />
                 </div>
 
@@ -4087,17 +3781,17 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         techStackHeader: { ...landingData.techStackHeader, subtitle: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] p-3 text-xs font-medium"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] p-3 text-xs font-medium"
                   />
                 </div>
               </div>
             </div>
 
             {/* TECH CATEGORIES CONFIGURATOR (FULL CRUD) */}
-            <div className="rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-gradient-to-b from-white via-violet-50/20 to-white dark:from-[#131927] dark:to-[#131927] p-6 space-y-4">
+            <div className="rounded-2xl border border-violet-200/80 dark:border-slate-800 bg-gradient-to-b from-white via-violet-50/20 to-white dark:from-[#0E1426] dark:to-[#0E1426] p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                  <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                     05.B
                   </span>
                   <h3 className="text-sm font-bold flex items-center gap-2">
@@ -4114,7 +3808,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                   placeholder="Create new Tech Category (e.g. AI & LLM Infra)..."
                   value={newCategoryName}
                   onChange={(e) => setNewCategoryName(e.target.value)}
-                  className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                  className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                 />
                 <button
                   type="button"
@@ -4131,7 +3825,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 {(landingData.techCategories || DEFAULT_TECH_CATEGORIES).map((cat: any) => (
                   <div
                     key={cat.id || cat.name}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 text-xs font-bold"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-[#070A14] border border-slate-200 dark:border-slate-800 text-xs font-bold"
                   >
                     <span>{cat.name}</span>
                     {cat.id !== "all" && cat.name !== "All Technologies" && (
@@ -4150,10 +3844,10 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
             </div>
 
             {/* TECH STACK ITEMS CONFIGURATOR (FULL CRUD WITH CLOUDINARY LOGO UPLOAD) */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+            <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                  <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                     05.C
                   </span>
                   <h3 className="text-sm font-bold flex items-center gap-2">
@@ -4173,13 +3867,13 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     placeholder="Tech Name (e.g. OpenAI GPT-4o)..."
                     value={newTechName}
                     onChange={(e) => setNewTechName(e.target.value)}
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                   />
 
                   <select
                     value={newTechCategory}
                     onChange={(e) => setNewTechCategory(e.target.value)}
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-bold"
                   >
                     {(landingData.techCategories || DEFAULT_TECH_CATEGORIES)
                       .filter((c: any) => c.id !== "all" && c.name !== "All Technologies")
@@ -4195,7 +3889,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     placeholder="Tagline / Subtext (e.g. LLM RAG Pipeline)..."
                     value={newTechTagline}
                     onChange={(e) => setNewTechTagline(e.target.value)}
-                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-medium"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs font-medium"
                   />
                 </div>
 
@@ -4225,7 +3919,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 {(landingData.techItems || DEFAULT_TECH_ITEMS).map((item: any, idx: number) => (
                   <div
                     key={item.id || idx}
-                    className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white dark:bg-[#0b0f19] border border-slate-200 dark:border-slate-800 shadow-2xs group"
+                    className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white dark:bg-[#070A14] border border-slate-200 dark:border-slate-800 shadow-2xs group"
                   >
                     <div className="flex items-center gap-3 flex-1 min-w-0">
                       <span className="font-mono text-xs font-bold text-slate-400 w-6 shrink-0">
@@ -4320,9 +4014,9 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
         {/* SECTION 11: CALL TO ACTION (CTA) BANNER CONFIGURATOR */}
         {activeSectionId === "cta" && (
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                 11
               </span>
               <h3 className="text-sm font-bold">Universal Call to Action (CTA) Banner Configurator</h3>
@@ -4345,7 +4039,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       ctaBanner: { ...landingData.ctaBanner, badge: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                 />
               </div>
 
@@ -4362,7 +4056,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       ctaBanner: { ...landingData.ctaBanner, title: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                 />
               </div>
 
@@ -4379,7 +4073,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       ctaBanner: { ...landingData.ctaBanner, titleHighlight: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-amber-500 font-extrabold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-amber-500 font-semibold"
                 />
               </div>
 
@@ -4396,7 +4090,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       ctaBanner: { ...landingData.ctaBanner, subtitle: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] p-3 text-xs text-slate-900 dark:text-white font-medium"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] p-3 text-xs text-slate-900 dark:text-white font-medium"
                 />
               </div>
 
@@ -4413,7 +4107,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       ctaBanner: { ...landingData.ctaBanner, buttonText: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                 />
               </div>
 
@@ -4430,7 +4124,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       ctaBanner: { ...landingData.ctaBanner, buttonLink: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
                 />
               </div>
 
@@ -4447,7 +4141,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       ctaBanner: { ...landingData.ctaBanner, secondaryButtonText: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                 />
               </div>
 
@@ -4464,7 +4158,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       ctaBanner: { ...landingData.ctaBanner, secondaryButtonLink: e.target.value },
                     })
                   }
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-violet-600 dark:text-violet-400 font-mono font-bold"
                 />
               </div>
             </div>
@@ -4473,10 +4167,10 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
         {/* SECTION #12: FOOTER NAVIGATION, BRAND CREDITS & ROUTE CONFIGURATION */}
         {activeSectionId === "footer" && (
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-6">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-6">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                   #12
                 </span>
                 <h3 className="text-sm font-bold">Footer Navigation, Brand Credits & Routes Configuration</h3>
@@ -4488,7 +4182,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
             {/* Brand Logo & Slogan */}
             <div className="space-y-4 pt-2">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
                 <Globe className="h-4 w-4" /> 1. Brand Logo & Tagline Description
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -4522,7 +4216,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         footerData: { ...landingData.footerData, logoText: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                   />
                 </div>
 
@@ -4540,7 +4234,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         footerData: { ...landingData.footerData, description: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] p-3 text-xs text-slate-900 dark:text-white font-medium"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] p-3 text-xs text-slate-900 dark:text-white font-medium"
                   />
                 </div>
               </div>
@@ -4548,7 +4242,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
             {/* Social Media Links */}
             <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
                 2. Social Media Handle URLs
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
@@ -4568,7 +4262,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       });
                     }}
                     placeholder="https://linkedin.com/company/..."
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
                   />
                 </div>
 
@@ -4588,7 +4282,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       });
                     }}
                     placeholder="https://x.com/..."
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
                   />
                 </div>
 
@@ -4608,7 +4302,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       });
                     }}
                     placeholder="https://instagram.com/..."
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
                   />
                 </div>
 
@@ -4628,7 +4322,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       });
                     }}
                     placeholder="https://youtube.com/..."
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-mono"
                   />
                 </div>
               </div>
@@ -4637,7 +4331,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
             {/* Dynamic Navigation Columns Editor */}
             <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
                   3. Footer Navigation Columns & Redirect Routes
                 </h4>
                 <button
@@ -4659,7 +4353,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {(landingData.footer?.columns || landingData.footerData?.columns || DEFAULT_FOOTER_DATA.columns).map((col: any, colIdx: number) => (
-                  <div key={colIdx} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19] space-y-3">
+                  <div key={colIdx} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14] space-y-3">
                     <div className="flex items-center justify-between">
                       <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                         Column #{colIdx + 1} Title
@@ -4693,12 +4387,12 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           footerData: { ...landingData.footerData, columns: cols },
                         });
                       }}
-                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131927] px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
+                      className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0E1426] px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
                     />
 
                     <div className="pt-2 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-extrabold uppercase text-slate-500">Links ({col.links?.length || 0})</span>
+                        <span className="text-[11px] font-semibold uppercase text-slate-500">Links ({col.links?.length || 0})</span>
                         <button
                           type="button"
                           onClick={() => {
@@ -4719,7 +4413,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
                       <div className="space-y-2 max-h-[220px] overflow-y-auto pr-1">
                         {Array.isArray(col.links) && col.links.map((link: any, linkIdx: number) => (
-                          <div key={linkIdx} className="p-2 rounded-lg bg-white dark:bg-[#131927] border border-slate-200 dark:border-slate-800 space-y-1.5 relative group">
+                          <div key={linkIdx} className="p-2 rounded-lg bg-white dark:bg-[#0E1426] border border-slate-200 dark:border-slate-800 space-y-1.5 relative group">
                             <button
                               type="button"
                               onClick={() => {
@@ -4776,7 +4470,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
             {/* Bottom Copyright & Legal Links */}
             <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
                 4. Copyright Notice & Bottom Utility Links
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -4794,7 +4488,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         footerData: { ...landingData.footerData, copyrightText: e.target.value },
                       })
                     }
-                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
                   />
                 </div>
 
@@ -4818,7 +4512,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                             });
                           }}
                           placeholder="Label"
-                          className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
+                          className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white"
                         />
                         <input
                           type="text"
@@ -4833,7 +4527,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                             });
                           }}
                           placeholder="Href Route"
-                          className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs font-mono text-violet-600 dark:text-violet-400"
+                          className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs font-mono text-violet-600 dark:text-violet-400"
                         />
                       </div>
                     ))}
@@ -4846,10 +4540,10 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
         {/* GENERIC SECTION FORM EDITOR FOR SECTIONS #03 TO #10 */}
         {["services", "industries", "timeline", "blog", "testimonials", "faqs", "stats"].includes(activeSectionId) && (
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+          <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-6 space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                <span className="font-mono text-xs font-semibold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
                   #{currentSectionMeta.number}
                 </span>
                 <h3 className="text-sm font-bold">{currentSectionMeta.title} Copy Configuration</h3>
@@ -4901,7 +4595,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     }
                     setLandingData(updateObj);
                   }}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                 />
               </div>
 
@@ -4939,7 +4633,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     }
                     setLandingData(updateObj);
                   }}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
                 />
               </div>
 
@@ -4977,7 +4671,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     }
                     setLandingData(updateObj);
                   }}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-amber-500 font-extrabold"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-amber-500 font-semibold"
                 />
               </div>
 
@@ -5015,7 +4709,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     }
                     setLandingData(updateObj);
                   }}
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] p-3 text-xs text-slate-900 dark:text-white font-medium"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] p-3 text-xs text-slate-900 dark:text-white font-medium"
                 />
               </div>
 
@@ -5023,7 +4717,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 <div className="md:col-span-2 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
                         <HelpCircle className="h-4 w-4" />
                         Landing Page Manual FAQ Selector ({availableFaqs.length} Available)
                       </h4>
@@ -5065,7 +4759,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
                   <div className="text-xs font-bold text-slate-600 dark:text-slate-300">
                     Currently Selected:{" "}
-                    <span className="text-violet-600 dark:text-violet-400 font-extrabold">
+                    <span className="text-violet-600 dark:text-violet-400 font-semibold">
                       {(landingData.faqHeader?.selectedFaqIds || landingData.faqsHeader?.selectedFaqIds || []).length} FAQs
                     </span>
                   </div>
@@ -5084,7 +4778,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
                             isChecked
                               ? "border-violet-500/60 bg-violet-50/50 dark:bg-violet-950/20"
-                              : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19]"
+                              : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14]"
                           }`}
                         >
                           <input
@@ -5125,7 +4819,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 <div className="md:col-span-2 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
                         <Boxes className="h-4 w-4" />
                         Landing Page Manual Services Selector ({availableServices.length} Available)
                       </h4>
@@ -5165,7 +4859,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
                   <div className="text-xs font-bold text-slate-600 dark:text-slate-300">
                     Currently Selected:{" "}
-                    <span className="text-violet-600 dark:text-violet-400 font-extrabold">
+                    <span className="text-violet-600 dark:text-violet-400 font-semibold">
                       {(landingData.servicesHeader?.selectedServiceIds || []).length} Services
                     </span>
                   </div>
@@ -5181,7 +4875,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
                             isChecked
                               ? "border-violet-500/60 bg-violet-50/50 dark:bg-violet-950/20"
-                              : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19]"
+                              : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14]"
                           }`}
                         >
                           <input
@@ -5231,7 +4925,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 <div className="md:col-span-2 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
                         <Building className="h-4 w-4" />
                         Landing Page Manual Industries Selector ({availableIndustries.length} Available)
                       </h4>
@@ -5271,7 +4965,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
                   <div className="text-xs font-bold text-slate-600 dark:text-slate-300">
                     Currently Selected:{" "}
-                    <span className="text-violet-600 dark:text-violet-400 font-extrabold">
+                    <span className="text-violet-600 dark:text-violet-400 font-semibold">
                       {(landingData.industriesHeader?.selectedIndustryIds || []).length} Industries
                     </span>
                   </div>
@@ -5287,7 +4981,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
                             isChecked
                               ? "border-violet-500/60 bg-violet-50/50 dark:bg-violet-950/20"
-                              : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19]"
+                              : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14]"
                           }`}
                         >
                           <input
@@ -5353,7 +5047,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 <div className="md:col-span-2 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
                         <Star className="h-4 w-4 text-amber-400 fill-amber-400" />
                         Landing Page Manual Testimonials Selector ({availableTestimonials.length} Available)
                       </h4>
@@ -5393,7 +5087,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
                   <div className="text-xs font-bold text-slate-600 dark:text-slate-300">
                     Currently Selected:{" "}
-                    <span className="text-violet-600 dark:text-violet-400 font-extrabold">
+                    <span className="text-violet-600 dark:text-violet-400 font-semibold">
                       {(landingData.testimonialsHeader?.selectedTestimonialIds || []).length} Testimonials
                     </span>
                   </div>
@@ -5409,7 +5103,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
                             isChecked
                               ? "border-violet-500/60 bg-violet-50/50 dark:bg-violet-950/20"
-                              : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19]"
+                              : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14]"
                           }`}
                         >
                           <input
@@ -5428,7 +5122,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           />
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                              <span className="text-xs font-semibold text-slate-900 dark:text-white">
                                 {t.name}
                               </span>
                               <span className="text-[10px] text-slate-500">
@@ -5451,7 +5145,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 <div className="md:col-span-2 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-2">
                         <BookOpen className="h-4 w-4" />
                         Landing Page Manual Blog Selector ({availableBlogPosts.length} Available)
                       </h4>
@@ -5491,7 +5185,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
                   <div className="text-xs font-bold text-slate-600 dark:text-slate-300">
                     Currently Selected:{" "}
-                    <span className="text-violet-600 dark:text-violet-400 font-extrabold">
+                    <span className="text-violet-600 dark:text-violet-400 font-semibold">
                       {(landingData.blogHeader?.selectedBlogIds || []).length} Articles
                     </span>
                   </div>
@@ -5509,7 +5203,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                           className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
                             isChecked
                               ? "border-violet-500/60 bg-violet-50/50 dark:bg-violet-950/20"
-                              : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#0b0f19]"
+                              : "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#070A14]"
                           }`}
                         >
                           <input
@@ -5565,11 +5259,11 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
   return (
     <div className="w-full min-w-0 max-w-full overflow-hidden space-y-6 text-slate-900 dark:text-white">
       {/* TOP HEADER CONTROLS */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <Layout className="h-5 w-5 text-violet-600 dark:text-violet-400" />
-            <h2 className="text-base font-extrabold tracking-tight">
+            <h2 className="text-base font-semibold tracking-tight">
               Landing Page Overview (12 Section Configure Boxes)
             </h2>
           </div>
@@ -5584,7 +5278,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
             <button
               type="button"
               onClick={() => setViewMode("grid")}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-[#131927] text-violet-600 dark:text-violet-400 shadow-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white dark:bg-[#0E1426] text-violet-600 dark:text-violet-400 shadow-xs cursor-pointer"
             >
               <Grid className="h-3.5 w-3.5" />
               <span>Grid View</span>
@@ -5628,12 +5322,12 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
           return (
             <div
               key={sec.id}
-              className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-600/10"
+              className="group relative flex flex-col justify-between rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-violet-400 hover:shadow-xl hover:shadow-violet-600/10"
             >
               <div>
                 {/* Header Badge & Number */}
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="font-mono text-xs font-black text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20">
+                  <span className="font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20">
                     #{sec.number}
                   </span>
 
@@ -5671,7 +5365,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     setActiveSectionId(sec.id);
                     setViewMode("split");
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" />
                   <span>Configure Box</span>

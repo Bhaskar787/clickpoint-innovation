@@ -3,16 +3,17 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-[14px] font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[14px] font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-violet-600 text-white hover:bg-violet-700 shadow-sm dark:bg-violet-600 dark:text-white dark:hover:bg-violet-500",
+          "bg-brand-600 text-white hover:bg-brand-700 shadow-sm dark:bg-brand-500 dark:text-white dark:hover:bg-brand-400",
         primary:
-          "bg-violet-600 text-white hover:bg-violet-700 shadow-sm dark:bg-violet-600 dark:text-white dark:hover:bg-violet-500",
+          "bg-brand-600 text-white hover:bg-brand-700 shadow-sm dark:bg-brand-500 dark:text-white dark:hover:bg-brand-400",
+        // Logo amber needs dark text: white on #FF9B00 is only 2.1:1
         ember:
-          "bg-[#f58220] text-white hover:bg-[#e07318] shadow-sm dark:bg-[#f58220] dark:text-white dark:hover:bg-[#e07318]",
+          "bg-accent-500 text-night hover:bg-accent-400 shadow-sm",
         outline:
           "border border-slate-300 dark:border-white/[0.18] text-slate-800 dark:text-slate-200 bg-transparent hover:bg-slate-100/80 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white",
         ghost:

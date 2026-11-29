@@ -137,7 +137,7 @@ function FileUploadControl({
             placeholder={placeholder || "File path or URL..."}
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400"
+            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] pl-9 pr-8 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400"
           />
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
             {mediaType === "video" ? <Video className="h-3.5 w-3.5" /> : <ImageIcon className="h-3.5 w-3.5" />}
@@ -170,7 +170,7 @@ function FileUploadControl({
           type="button"
           disabled={isUploading}
           onClick={() => fileInputRef.current?.click()}
-          className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-blue-200 dark:border-blue-800/60 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 text-xs font-semibold hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors shrink-0 disabled:opacity-50"
+          className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-brand-200 dark:border-brand-800/60 bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400 text-xs font-semibold hover:bg-brand-100 dark:hover:bg-brand-900/60 transition-colors shrink-0 disabled:opacity-50"
         >
           {isUploading ? (
             <>
@@ -254,7 +254,7 @@ function LinkedInSkillSection({ skills, onChange }: LinkedInSkillSectionProps) {
   ];
 
   return (
-    <div className="p-3.5 rounded-xl border border-blue-100 dark:border-blue-900/40 bg-blue-50/40 dark:bg-blue-950/20 space-y-3">
+    <div className="p-3.5 rounded-xl border border-brand-100 dark:border-brand-900/40 bg-brand-50/40 dark:bg-brand-950/20 space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
         <div className="flex items-center gap-1.5">
           <span className="text-xs font-bold text-slate-900 dark:text-white">
@@ -269,7 +269,7 @@ function LinkedInSkillSection({ skills, onChange }: LinkedInSkillSectionProps) {
         {skills.map((skill) => (
           <span
             key={skill}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-white dark:bg-[#0b0f19] text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shadow-xs group hover:border-blue-400 transition-all"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-white dark:bg-[#070A14] text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 shadow-xs group hover:border-brand-400 transition-all"
           >
             <CheckCircle2 className="h-3 w-3 text-[#0a66c2] shrink-0" />
             <span className="truncate max-w-[120px] sm:max-w-none">{skill}</span>
@@ -297,7 +297,7 @@ function LinkedInSkillSection({ skills, onChange }: LinkedInSkillSectionProps) {
           value={newSkillInput}
           onChange={(e) => setNewSkillInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400"
+          className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400"
         />
         <button
           type="button"
@@ -320,7 +320,7 @@ function LinkedInSkillSection({ skills, onChange }: LinkedInSkillSectionProps) {
               onChange([...skills, sugg]);
               toast.success(`Added skill "${sugg}"`);
             }}
-            className="text-[10px] font-semibold text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 transition-colors"
+            className="text-[10px] font-semibold text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-900/40 hover:text-brand-600 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 transition-colors"
           >
             + {sugg}
           </button>
@@ -766,8 +766,8 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] gap-3 bg-white dark:bg-[#131927] rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-8">
-        <Loader2 className="h-6 w-6 sm:h-8 sm:w-8 text-blue-600 animate-spin" />
+      <div className="flex flex-col items-center justify-center min-h-[300px] sm:min-h-[400px] gap-3 bg-white dark:bg-[#0E1426] rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-8">
+        <Loader2 className="h-6 w-6 sm:h-8 sm:w-8 text-brand-600 animate-spin" />
         <p className="text-xs sm:text-sm font-semibold text-slate-500 text-center">Loading About Page data from database...</p>
       </div>
     );
@@ -795,14 +795,14 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
         {/* Right Column: Active Section Editor Workspace */}
         <div className="lg:col-span-8 xl:col-span-9 min-w-0 space-y-5">
           {/* Active Section Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1426] border border-ink/10 dark:border-white/10 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-black text-blue-600 dark:text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-md border border-blue-500/20 shrink-0">
+                <span className="font-mono text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-500/10 px-2 py-0.5 rounded-md border border-brand-500/20 shrink-0">
                   #{currentSectionMeta.number}
                 </span>
-                <SectionIcon className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                <h2 className="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <SectionIcon className="h-4 w-4 text-brand-600 dark:text-brand-400 shrink-0" />
+                <h2 className="text-xs sm:text-sm md:text-base font-semibold text-slate-900 dark:text-white truncate">
                   {currentSectionMeta.title}
                 </h2>
               </div>
@@ -825,7 +825,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/20 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs shadow-md shadow-brand-500/20 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 {isSaving ? (
                   <>
@@ -844,9 +844,9 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
 
           {/* SECTION 1: ABOUT HERO BANNER + STAT METRICS GRID */}
           {activeSectionId === "about-hero" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
               #01
             </span>
             <h3 className="text-xs sm:text-sm font-bold">About Hero Banner Badges, Titles & Stat Metrics</h3>
@@ -855,14 +855,14 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Tag className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Tag className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Hero Badge Tag
               </label>
               <input
                 type="text"
                 value={formData.hero.badge}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, badge: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
@@ -878,14 +878,14 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
 
             <div className="md:col-span-2">
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Type className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Type className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Hero Main Title
               </label>
               <input
                 type="text"
                 value={formData.hero.title}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, title: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -897,33 +897,33 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                 rows={3}
                 value={formData.hero.subtitle}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, subtitle: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <MousePointerClick className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <MousePointerClick className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Primary Button Label
               </label>
               <input
                 type="text"
                 value={formData.hero.primaryBtnText}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, primaryBtnText: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <MousePointerClick className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <MousePointerClick className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Secondary Button Label
               </label>
               <input
                 type="text"
                 value={formData.hero.secondaryBtnText}
                 onChange={(e) => setFormData({ ...formData, hero: { ...formData.hero, secondaryBtnText: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
           </div>
@@ -932,7 +932,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
           <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-blue-600 shrink-0" />
+                <TrendingUp className="h-4 w-4 text-brand-600 shrink-0" />
                 <h4 className="text-xs font-bold">
                   Glassmorphic Stat Metrics ({formData.stats.length})
                 </h4>
@@ -950,7 +950,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                   setFormData({ ...formData, stats: [...formData.stats, newStat] });
                   toast.success("Added new stat metric!");
                 }}
-                className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs"
+                className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 transition-colors shadow-xs"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Stat Metric</span>
@@ -964,7 +964,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                   className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 space-y-2 relative"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase text-blue-600">Stat #{stIdx + 1}</span>
+                    <span className="text-[10px] font-bold uppercase text-brand-600">Stat #{stIdx + 1}</span>
                     {formData.stats.length > 1 && (
                       <button
                         type="button"
@@ -993,7 +993,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                           updated[stIdx].value = e.target.value;
                           setFormData({ ...formData, stats: updated });
                         }}
-                        className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2 py-1 text-xs font-extrabold text-blue-600 dark:text-blue-400"
+                        className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2 py-1 text-xs font-semibold text-brand-600 dark:text-brand-400"
                       />
                     </div>
 
@@ -1007,7 +1007,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                           updated[stIdx].suffix = e.target.value;
                           setFormData({ ...formData, stats: updated });
                         }}
-                        className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2 py-1 text-xs font-bold text-amber-500"
+                        className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2 py-1 text-xs font-bold text-amber-500"
                       />
                     </div>
                   </div>
@@ -1022,7 +1022,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                         updated[stIdx].label = e.target.value;
                         setFormData({ ...formData, stats: updated });
                       }}
-                      className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2 py-1 text-[11px] text-slate-900 dark:text-white"
+                      className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2 py-1 text-[11px] text-slate-900 dark:text-white"
                     />
                   </div>
                 </div>
@@ -1034,9 +1034,9 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
 
       {/* SECTION 2: STORY & MISSION BADGES & TITLES */}
       {activeSectionId === "about-mission" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
               #02
             </span>
             <h3 className="text-xs sm:text-sm font-bold">
@@ -1047,27 +1047,27 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Tag className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Tag className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Mission Tag Badge
               </label>
               <input
                 type="text"
                 value={formData.mission.tag}
                 onChange={(e) => setFormData({ ...formData, mission: { ...formData.mission, tag: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Type className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Type className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Mission Section Title
               </label>
               <input
                 type="text"
                 value={formData.mission.heading}
                 onChange={(e) => setFormData({ ...formData, mission: { ...formData.mission, heading: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -1079,7 +1079,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                 rows={2}
                 value={formData.mission.paragraph1}
                 onChange={(e) => setFormData({ ...formData, mission: { ...formData.mission, paragraph1: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
@@ -1091,7 +1091,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                 rows={3}
                 value={formData.mission.paragraph2}
                 onChange={(e) => setFormData({ ...formData, mission: { ...formData.mission, paragraph2: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -1100,7 +1100,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
           <div className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-brand-600 shrink-0" />
                 <h4 className="text-xs font-bold">
                   Dynamic Feature Bullet Points ({formData.mission.bullets.length})
                 </h4>
@@ -1118,7 +1118,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                   });
                   toast.success("Added new bullet point!");
                 }}
-                className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs"
+                className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 transition-colors shadow-xs"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Bullet</span>
@@ -1128,7 +1128,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
             <div className="space-y-2">
               {formData.mission.bullets.map((bullet, bIdx) => (
                 <div key={bIdx} className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-blue-600 shrink-0" />
+                  <span className="h-2 w-2 rounded-full bg-brand-600 shrink-0" />
                   <input
                     type="text"
                     value={bullet}
@@ -1140,7 +1140,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                         mission: { ...formData.mission, bullets: updated },
                       });
                     }}
-                    className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
+                    className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                   />
                   {formData.mission.bullets.length > 1 && (
                     <button
@@ -1167,7 +1167,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
           {/* DYNAMIC GLOBAL PODS VISUAL CARD CONFIGURATION */}
           <div className="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 space-y-3">
             <div className="flex items-center gap-2">
-              <Globe2 className="h-4 w-4 text-blue-600 shrink-0" />
+              <Globe2 className="h-4 w-4 text-brand-600 shrink-0" />
               <h4 className="text-xs font-bold">
                 Global Engineering Pods Card Headline & Stat Badges
               </h4>
@@ -1182,7 +1182,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                   type="text"
                   value={formData.mission.cardTitle}
                   onChange={(e) => setFormData({ ...formData, mission: { ...formData.mission, cardTitle: e.target.value } })}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
+                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -1194,7 +1194,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                   type="text"
                   value={formData.mission.cardDesc}
                   onChange={(e) => setFormData({ ...formData, mission: { ...formData.mission, cardDesc: e.target.value } })}
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
+                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -1208,14 +1208,14 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                     placeholder="Label"
                     value={formData.mission.statBox1Label}
                     onChange={(e) => setFormData({ ...formData, mission: { ...formData.mission, statBox1Label: e.target.value } })}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1 text-xs text-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1 text-xs text-slate-900 dark:text-white"
                   />
                   <input
                     type="text"
                     placeholder="Value"
                     value={formData.mission.statBox1Value}
                     onChange={(e) => setFormData({ ...formData, mission: { ...formData.mission, statBox1Value: e.target.value } })}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1 text-xs text-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1 text-xs text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -1230,14 +1230,14 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                     placeholder="Label"
                     value={formData.mission.statBox2Label}
                     onChange={(e) => setFormData({ ...formData, mission: { ...formData.mission, statBox2Label: e.target.value } })}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1 text-xs text-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1 text-xs text-slate-900 dark:text-white"
                   />
                   <input
                     type="text"
                     placeholder="Value"
                     value={formData.mission.statBox2Value}
                     onChange={(e) => setFormData({ ...formData, mission: { ...formData.mission, statBox2Value: e.target.value } })}
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-2.5 py-1 text-xs text-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-2.5 py-1 text-xs text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -1248,10 +1248,10 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
 
       {/* SECTION 3: CORE VALUES BADGES & TITLES */}
       {activeSectionId === "about-stats" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+              <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
                 #03
               </span>
               <h3 className="text-xs sm:text-sm font-bold">Core Values Badges & Section Titles</h3>
@@ -1274,7 +1274,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                 });
                 toast.success("Added new core value!");
               }}
-              className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs"
+              className="w-full sm:w-auto flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 transition-colors shadow-xs"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add Core Value</span>
@@ -1284,27 +1284,27 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Tag className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Tag className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Core Values Tag Badge
               </label>
               <input
                 type="text"
                 value={formData.values.tag}
                 onChange={(e) => setFormData({ ...formData, values: { ...formData.values, tag: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Type className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Type className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Core Values Section Title
               </label>
               <input
                 type="text"
                 value={formData.values.title}
                 onChange={(e) => setFormData({ ...formData, values: { ...formData.values, title: e.target.value } })}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
           </div>
@@ -1313,7 +1313,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
             {formData.values.items.map((val, idx) => (
               <div key={val.id} className="p-3.5 sm:p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase text-blue-600">Value #{idx + 1}</span>
+                  <span className="text-[10px] font-bold uppercase text-brand-600">Value #{idx + 1}</span>
                   {formData.values.items.length > 1 && (
                     <button
                       type="button"
@@ -1344,7 +1344,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                       updated[idx].title = e.target.value;
                       setFormData({ ...formData, values: { ...formData.values, items: updated } });
                     }}
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-semibold"
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white font-semibold"
                   />
                 </div>
 
@@ -1358,7 +1358,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                       updated[idx].description = e.target.value;
                       setFormData({ ...formData, values: { ...formData.values, items: updated } });
                     }}
-                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -1369,11 +1369,11 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
 
       {/* SECTION 4: LEADERSHIP TEAM BADGES & TITLES + TABULAR DIRECTORY & EDIT MODAL */}
       {activeSectionId === "about-team" && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-5">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-5">
           {/* Header Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2.5">
-              <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2.5 py-1 rounded-md">
+              <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2.5 py-1 rounded-md">
                 #04
               </span>
               <div>
@@ -1387,13 +1387,13 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40">
+              <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 border border-brand-200/60 dark:border-brand-800/40">
                 {formData.leadership?.team?.length || 0} Members Configured
               </span>
               <button
                 type="button"
                 onClick={handleOpenAddMember}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors shadow-xs cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Member</span>
@@ -1405,7 +1405,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Tag className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Tag className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Leadership Tag Badge
               </label>
               <input
@@ -1417,13 +1417,13 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                     leadership: { ...formData.leadership, tag: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Type className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Type className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Leadership Main Title
               </label>
               <input
@@ -1435,7 +1435,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                     leadership: { ...formData.leadership, title: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -1452,7 +1452,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                     leadership: { ...formData.leadership, subtitle: e.target.value },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-1.5 text-xs text-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -1475,7 +1475,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                 placeholder="Filter by name, role, skill..."
                 value={memberSearchQuery}
                 onChange={(e) => setMemberSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f19] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070A14] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
               />
               {memberSearchQuery && (
                 <button
@@ -1526,7 +1526,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                     <button
                       type="button"
                       onClick={handleOpenAddMember}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors shadow-xs"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add First Member</span>
@@ -1537,10 +1537,10 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
             }
 
             return (
-              <div className="overflow-x-auto rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0f1422]">
+              <div className="overflow-x-auto rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0B1020]">
                 <table className="w-full text-left border-collapse min-w-[760px]">
                   <thead>
-                    <tr className="bg-slate-50 dark:bg-[#0b0f19] border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <tr className="bg-slate-50 dark:bg-[#070A14] border-b border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       <th className="py-3 px-3 w-16 text-center">Order</th>
                       <th className="py-3 px-4">Member Profile</th>
                       <th className="py-3 px-4">Role / Title</th>
@@ -1560,7 +1560,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                       return (
                         <tr
                           key={member.id}
-                          className="bg-white dark:bg-[#131927] hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group"
+                          className="bg-white dark:bg-[#0E1426] hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group"
                         >
                           {/* Order with Up/Down buttons */}
                           <td className="py-3.5 px-3 text-center">
@@ -1573,7 +1573,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                                   type="button"
                                   disabled={isFirst}
                                   onClick={() => handleMoveMember(originalIdx, "up")}
-                                  className="p-0.5 text-slate-400 hover:text-blue-600 disabled:opacity-20 disabled:hover:text-slate-400 cursor-pointer"
+                                  className="p-0.5 text-slate-400 hover:text-brand-600 disabled:opacity-20 disabled:hover:text-slate-400 cursor-pointer"
                                   title="Move up"
                                 >
                                   <ChevronUp className="h-3 w-3" />
@@ -1582,7 +1582,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                                   type="button"
                                   disabled={isLast}
                                   onClick={() => handleMoveMember(originalIdx, "down")}
-                                  className="p-0.5 text-slate-400 hover:text-blue-600 disabled:opacity-20 disabled:hover:text-slate-400 cursor-pointer"
+                                  className="p-0.5 text-slate-400 hover:text-brand-600 disabled:opacity-20 disabled:hover:text-slate-400 cursor-pointer"
                                   title="Move down"
                                 >
                                   <ChevronDown className="h-3 w-3" />
@@ -1606,12 +1606,12 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                                   />
                                 </div>
                               ) : (
-                                <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white font-extrabold text-xs flex items-center justify-center shadow-xs shrink-0">
+                                <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-600 to-violet-600 text-white font-semibold text-xs flex items-center justify-center shadow-xs shrink-0">
                                   {computedInitials}
                                 </div>
                               )}
                               <div className="min-w-0">
-                                <span className="font-extrabold text-slate-900 dark:text-white block truncate">
+                                <span className="font-semibold text-slate-900 dark:text-white block truncate">
                                   {member.name || "Unnamed Member"}
                                 </span>
                                 <span className="text-[10px] font-semibold text-slate-400 block truncate">
@@ -1623,7 +1623,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
 
                           {/* Role / Title */}
                           <td className="py-3.5 px-4">
-                            <span className="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/40 truncate max-w-[200px]">
+                            <span className="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200/60 dark:border-brand-800/40 truncate max-w-[200px]">
                               {member.role || "No Title"}
                             </span>
                           </td>
@@ -1650,7 +1650,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                                 </span>
                               ))}
                               {(member.expertise || []).length > 2 && (
-                                <span className="px-1.5 py-0.5 rounded text-[10px] font-extrabold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900">
+                                <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-900">
                                   +{member.expertise!.length - 2}
                                 </span>
                               )}
@@ -1667,7 +1667,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                                 href={member.linkedinUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center justify-center h-7 w-7 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-[#0a66c2] hover:bg-[#0a66c2] hover:text-white transition-colors"
+                                className="inline-flex items-center justify-center h-7 w-7 rounded-lg bg-brand-50 dark:bg-brand-950/50 text-[#0a66c2] hover:bg-[#0a66c2] hover:text-white transition-colors"
                                 title="View LinkedIn Profile"
                               >
                                 <Linkedin className="h-3.5 w-3.5" />
@@ -1683,7 +1683,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                               <button
                                 type="button"
                                 onClick={() => handleOpenEditMember(member, originalIdx)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-600 dark:text-blue-400 text-xs font-bold transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-brand-600 dark:text-brand-400 text-xs font-bold transition-colors cursor-pointer"
                                 title="Edit Member Profile"
                               >
                                 <Pencil className="h-3 w-3" />
@@ -1712,15 +1712,15 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
           {/* Interactive Member Edit / Add Popup Modal */}
           {mounted && typeof window !== "undefined" && editingMember && createPortal(
             <div className="fixed inset-0 z-[9999] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-150">
-              <div className="bg-white dark:bg-[#131927] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full my-6 flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+              <div className="bg-white dark:bg-[#0E1426] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full my-6 flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                 {/* Modal Header */}
                 <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0 bg-slate-50/60 dark:bg-slate-900/50">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400">
+                    <div className="p-2.5 rounded-xl bg-brand-100 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400">
                       <Users className="h-5 w-5" />
                     </div>
                     <div>
-                      <h4 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                      <h4 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
                         {editingMember.isNew ? "Add Leadership Member" : "Edit Leadership Member"}
                       </h4>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1743,9 +1743,9 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                 {/* Modal Body */}
                 <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs">
                   {/* Live Card Preview Box */}
-                  <div className="rounded-xl border border-blue-100 dark:border-blue-900/40 bg-blue-50/30 dark:bg-blue-950/20 p-3.5 flex items-center gap-3.5">
+                  <div className="rounded-xl border border-brand-100 dark:border-brand-900/40 bg-brand-50/30 dark:bg-brand-950/20 p-3.5 flex items-center gap-3.5">
                     {editingMember.member.imageUrl && editingMember.member.imageUrl.trim() !== "" ? (
-                      <div className="relative h-12 w-12 rounded-xl overflow-hidden border-2 border-blue-500 shadow-sm shrink-0 bg-slate-900">
+                      <div className="relative h-12 w-12 rounded-xl overflow-hidden border-2 border-brand-500 shadow-sm shrink-0 bg-slate-900">
                         <img
                           src={editingMember.member.imageUrl}
                           alt={editingMember.member.name}
@@ -1756,20 +1756,20 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                         />
                       </div>
                     ) : (
-                      <div className="h-12 w-12 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm shrink-0">
+                      <div className="h-12 w-12 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-600 to-violet-600 text-white font-semibold text-sm flex items-center justify-center shadow-sm shrink-0">
                         {getInitials(editingMember.member.name)}
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-extrabold text-sm text-slate-900 dark:text-white truncate">
+                        <span className="font-semibold text-sm text-slate-900 dark:text-white truncate">
                           {editingMember.member.name || "Member Name"}
                         </span>
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300">
                           Live Preview
                         </span>
                       </div>
-                      <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 truncate">
+                      <p className="text-xs font-semibold text-brand-600 dark:text-brand-400 truncate">
                         {editingMember.member.role || "Title / Designation"}
                       </p>
                     </div>
@@ -1791,7 +1791,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                             member: { ...editingMember.member, name: e.target.value },
                           })
                         }
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                       />
                     </div>
 
@@ -1809,7 +1809,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                             member: { ...editingMember.member, role: e.target.value },
                           })
                         }
-                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
                       />
                     </div>
                   </div>
@@ -1846,7 +1846,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                           member: { ...editingMember.member, linkedinUrl: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -1870,7 +1870,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                           member: { ...editingMember.member, bio: e.target.value },
                         })
                       }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white leading-relaxed"
                     />
                   </div>
 
@@ -1899,7 +1899,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                   <button
                     type="button"
                     onClick={handleSaveMember}
-                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
                   >
                     <Check className="h-4 w-4" />
                     <span>{editingMember.isNew ? "Add Team Member" : "Save Changes"}</span>
@@ -1914,9 +1914,9 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
 
       {/* SECTION 5: TIMELINE JOURNEY SECTION HEADER (ABOUT PAGE ONLY) */}
       {(activeSectionId === "about-journey" || activeSectionId === "05") && (
-        <div className="rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-6 space-y-4">
+        <div className="rounded-xl sm:rounded-2xl border border-ink/10 dark:border-white/10 bg-white dark:bg-[#0E1426] p-4 sm:p-6 space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-mono text-[10px] sm:text-xs font-extrabold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded">
+            <span className="font-mono text-[10px] sm:text-xs font-semibold text-brand-600 bg-brand-500/10 px-2 py-0.5 rounded">
               #05
             </span>
             <h3 className="text-xs sm:text-sm font-bold">
@@ -1931,7 +1931,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Tag className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Tag className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Badge Tag (e.g. Our Journey)
               </label>
               <input
@@ -1947,13 +1947,13 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                     },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                <Type className="h-3.5 w-3.5 text-blue-500 shrink-0" />
+                <Type className="h-3.5 w-3.5 text-brand-500 shrink-0" />
                 Main Title (e.g. From a 4-person studio to an AI-first partner)
               </label>
               <input
@@ -1969,7 +1969,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                     },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
               />
             </div>
 
@@ -1990,7 +1990,7 @@ export default function AboutPageEditor({ sectionId, onCloseSection }: AboutPage
                     },
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070A14] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
               />
             </div>
           </div>

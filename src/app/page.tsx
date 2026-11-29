@@ -1,18 +1,16 @@
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
-import ScrollTabletExperience from "@/components/sections/scroll-tablet-experience";
+import HeroCinematic from "@/components/sections/hero-cinematic";
+import ProductsShowcase from "@/components/sections/products-showcase";
+import MarqueeBand from "@/components/sections/marquee-band";
 import StatsSection from "@/components/sections/stats-section";
 import Services from "@/components/sections/services";
 import TechStackSection from "@/components/sections/tech-stack-section";
 import IndustriesSection from "@/components/sections/industries-section";
-import Timeline from "@/components/sections/timeline";
 import TestimonialsSection from "@/components/sections/testimonials-section";
-import BlogSection from "@/components/sections/blog-section";
 import FaqSection from "@/components/sections/faq-section";
 import CtaSection from "@/components/sections/cta-section";
 import { getLandingPageData } from "@/server/actions/landing";
-import { getBlogPosts } from "@/server/actions/blog";
-import { getJourneyPage } from "@/server/actions/journey";
 import { getApprovedTestimonials } from "@/server/actions/testimonials";
 import { getFaqs } from "@/server/actions/faqs";
 import { getContactPage } from "@/server/actions/contact";
@@ -28,8 +26,6 @@ const HOMEPAGE_FAQ_PREVIEW_COUNT = 6;
 export default async function Home() {
   const [
     landingData,
-    blogPosts,
-    journeyContent,
     approvedTestimonials,
     faqs,
     contactContent,
@@ -37,8 +33,6 @@ export default async function Home() {
     industriesPageContent,
   ] = await Promise.all([
     getLandingPageData(),
-    getBlogPosts(),
-    getJourneyPage(),
     getApprovedTestimonials(),
     getFaqs(),
     getContactPage(),
@@ -79,30 +73,41 @@ export default async function Home() {
       ? approvedTestimonials.filter((t: any) => selectedTestimonialIds.includes(t.id))
       : approvedTestimonials;
 
-  // Blog Manual Filter
-  const selectedBlogIds: string[] = landingData?.blogHeader?.selectedBlogIds || [];
-  const landingBlogs =
-    selectedBlogIds.length > 0
-      ? blogPosts.filter((b) => selectedBlogIds.includes(b.id) || selectedBlogIds.includes(b.slug))
-      : blogPosts;
+  // Social proof for the hero rail, computed server-side from approved testimonials
+  const ratedTestimonials = approvedTestimonials.filter((t: any) => typeof t.rating === "number");
+  const heroRating =
+    ratedTestimonials.length > 0
+      ? {
+          average: (
+            ratedTestimonials.reduce((sum: number, t: any) => sum + t.rating, 0) / ratedTestimonials.length
+          ).toFixed(1),
+          count: ratedTestimonials.length,
+        }
+      : undefined;
 
   return (
     <main className="relative bg-background text-ink">
-      <Navbar initialData={landingData?.navbar} />
-      <ScrollTabletExperience initialData={landingData?.hero} initialTabletData={landingData?.tabletShowcase} />
+      <Navbar initialData={landingData?.navbar} transparentOnTop />
+      {/* 1 · Cinematic hero (dark) */}
+      <HeroCinematic initialData={landingData?.hero} rating={heroRating} />
+      {/* 2 · Value statement + stats (light) */}
       <StatsSection initialHeader={landingData?.statsHeader} initialStats={landingData?.stats} />
+      {/* 3 · Services (dark) */}
       <Services initialHeader={landingData?.servicesHeader} initialServices={landingServices} />
+      {/* Kinetic capability ribbon (CMS service titles) bridging services → products */}
+      <MarqueeBand items={(allServices || []).map((s: any) => s.title).filter(Boolean).slice(0, 8)} />
+      {/* 4 · Our own products — Rudranntra (dark) */}
+      <ProductsShowcase />
       <TechStackSection initialHeader={landingData?.techStackHeader} initialCategories={landingData?.techCategories} initialItems={landingData?.techItems} />
       <IndustriesSection initialHeader={landingData?.industriesHeader} initialIndustries={landingIndustries} />
-      {/* <Timeline initialContent={journeyContent} landingHeader={landingData?.timelineHeader || landingData?.journeyHeader} /> */}
       <TestimonialsSection initialHeader={landingData?.testimonialsHeader} initialTestimonials={landingTestimonials} />
-      <BlogSection initialHeader={landingData?.blogHeader} initialBlogs={landingBlogs} />
       <FaqSection
         initialHeader={landingData?.faqHeader || landingData?.faqsHeader}
         initialFaqs={landingFaqs}
         phone={contactContent.contactInfo.phone}
         phoneSubtext={contactContent.contactInfo.phoneSubtext}
       />
+      {/* Closing CTA + footer (dark) */}
       <CtaSection initialData={landingData?.ctaBanner} />
       <Footer initialData={landingData?.footer || landingData?.footerData} />
     </main>

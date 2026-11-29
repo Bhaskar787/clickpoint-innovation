@@ -1,42 +1,53 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { DEFAULT_STATS_HEADER, DEFAULT_STATS_DATA } from "@/data/default-landing-data";
 
+import { MaskReveal } from "@/components/common/mask-reveal";
 function CounterNumber({ value, suffix }: { value: number; suffix: string }) {
-  const [displayValue, setDisplayValue] = useState(0);
+  const reduceMotion = useReducedMotion();
+  // Server and first client render both show the final number (hydration-safe, readable without JS).
+  // After mount, if motion is allowed, reset to 0 and count up once the stat scrolls into view.
+  const [displayValue, setDisplayValue] = useState(value);
+  const [armed, setArmed] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
 
   useEffect(() => {
-    if (!isInView) return;
+    if (reduceMotion || isInView) return;
+    setDisplayValue(0);
+    setArmed(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduceMotion]);
 
-    let start = 0;
-    const end = value;
+  useEffect(() => {
+    if (!isInView) return;
+    if (reduceMotion || !armed) {
+      setDisplayValue(value);
+      return;
+    }
+
     const duration = 1600; // ms
     const startTime = performance.now();
+    let frame = 0;
 
     const updateCount = (currentTime: number) => {
-      const elapsedTime = currentTime - startTime;
-      if (elapsedTime < duration) {
-        const progress = elapsedTime / duration;
-        // Ease out quad
-        const easedProgress = 1 - (1 - progress) * (1 - progress);
-        setDisplayValue(Math.floor(easedProgress * end));
-        requestAnimationFrame(updateCount);
-      } else {
-        setDisplayValue(end);
-      }
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      // Ease-out expo: fast start, soft landing
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      setDisplayValue(Math.floor(eased * value));
+      if (progress < 1) frame = requestAnimationFrame(updateCount);
     };
 
-    requestAnimationFrame(updateCount);
-  }, [isInView, value]);
+    frame = requestAnimationFrame(updateCount);
+    return () => cancelAnimationFrame(frame);
+  }, [isInView, value, reduceMotion, armed]);
 
   return (
-    <span ref={ref} className="stat-number text-ink dark:text-white">
+    <span ref={ref} className="font-display text-[clamp(2.75rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.04em] text-ink dark:text-white tabular-nums">
       {displayValue}
-      <span className="text-violet-600 dark:text-violet-300 font-extrabold">{suffix}</span>
+      <span className="text-brand-600 dark:text-accent-500">{suffix}</span>
     </span>
   );
 }
@@ -46,6 +57,10 @@ interface StatsSectionProps {
   initialStats?: any[];
 }
 
+/**
+ * "Value we provide" — Editorial statement block. A large editorial statement on the left,
+ * supporting copy on the right, then the CMS stats laid out on hairline rules.
+ */
 export default function StatsSection({ initialHeader, initialStats }: StatsSectionProps = {}) {
   const [statsHeader, setStatsHeader] = useState(initialHeader || DEFAULT_STATS_HEADER);
   const [statsItems, setStatsItems] = useState<
@@ -76,53 +91,58 @@ export default function StatsSection({ initialHeader, initialStats }: StatsSecti
   }, [initialHeader, initialStats]);
 
   return (
-    <section className="relative py-20 lg:py-28 bg-cloud-100/60 dark:bg-[#0f172a]/50 border-y border-slate-200/60 dark:border-slate-800/40 transition-colors duration-300">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-14 max-w-2xl">
-          <span className="section-badge mb-3 inline-flex items-center gap-1.5 rounded-xs border border-violet-200/80 dark:border-white/[0.08] bg-violet-50 dark:bg-white/[0.04] px-2.5 py-1 text-violet-600 dark:text-violet-300 text-[12px] font-semibold uppercase tracking-[0.06em]">
-            {statsHeader.badge}
-          </span>
-          <h2 className="section-title text-ink dark:text-white">
+    <section id="value" className="relative scroll-mt-20 py-24 lg:py-36">
+      <div className="container">
+        <p className="eyebrow text-ink/60 dark:text-white/60">
+          <span className="h-1.5 w-1.5 bg-accent-500" aria-hidden="true" />
+          {statsHeader.badge}
+        </p>
+
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <h2 className="display-md text-ink dark:text-white lg:col-span-7">
+<MaskReveal>
             {statsHeader.title}{" "}
-            <span className="text-violet-600 dark:text-[#f58220]">
-              {statsHeader.titleHighlight}
-            </span>
-          </h2>
-          <p className="mt-3 section-subtitle text-ink/70 dark:text-slate-300">
-            {statsHeader.subtitle}
-          </p>
+            <span className="text-brand-600 dark:text-accent-500">{statsHeader.titleHighlight}</span>
+          </MaskReveal>
+</h2>
+          {statsHeader.subtitle && (
+            <p className="text-[16px] leading-relaxed text-ink/65 dark:text-white/65 lg:col-span-4 lg:col-start-9 lg:self-end">
+              {statsHeader.subtitle}
+            </p>
+          )}
         </div>
 
-        {/* 3 cols x 2 rows Desktop, 2 cols Mobile */}
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+        <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 lg:mt-24 lg:grid-cols-3 lg:gap-x-10">
           {statsItems.map((s, idx) => {
             const rawSuffix = s.suffix || "";
-            const cleanSuffix = (rawSuffix === "-" || rawSuffix === "–" || rawSuffix === "—") ? "+" : rawSuffix;
+            const cleanSuffix = rawSuffix === "-" || rawSuffix === "–" || rawSuffix === "—" ? "+" : rawSuffix;
 
             return (
               <motion.div
                 key={s.id || idx}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.04, ease: "easeOut" }}
-                className="h-full"
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="relative pt-6"
               >
-                <div className="h-full group flex flex-col justify-between rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-sm transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:-translate-y-0.5">
-                  <div>
-                    <CounterNumber value={Number(s.value) || 0} suffix={cleanSuffix} />
-                    <p className="mt-2 text-[14px] leading-normal font-medium text-ink/75 dark:text-slate-300 group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors">
-                      {s.label}
-                    </p>
-                  </div>
-                </div>
+                {/* Hairline that draws in, echoing the progress rails */}
+                <span className="absolute inset-x-0 top-0 h-px bg-ink/10 dark:bg-white/10" aria-hidden="true" />
+                <motion.span
+                  className="absolute left-0 top-0 h-px origin-left bg-brand-600 dark:bg-accent-500"
+                  style={{ width: "100%" }}
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 1.2, delay: 0.2 + (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  aria-hidden="true"
+                />
+                <CounterNumber value={Number(s.value) || 0} suffix={cleanSuffix} />
+                <p className="mt-3 max-w-[16rem] text-[14px] leading-snug text-ink/65 dark:text-white/60">{s.label}</p>
               </motion.div>
             );
           })}
         </div>
-
       </div>
     </section>
   );

@@ -136,7 +136,7 @@ export default function ScrollGrowImageSection() {
             <div ref={growTextRef} className="max-w-3xl space-y-4">
               <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
                 Where Human Genius Meets{" "}
-                <span className="text-[#f58220]">
+                <span className="text-[#FF9B00]">
                   Autonomous AI
                 </span>
               </h2>

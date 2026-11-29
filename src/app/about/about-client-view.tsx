@@ -1,27 +1,23 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowRight,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   CheckCircle2,
-  Building2,
-  Users,
   Globe2,
   Code2,
   Linkedin,
   Twitter,
-  Target,
   X,
 } from "lucide-react";
 import Navbar from "@/components/layout/navbar";
+import { PageHeader, PageHeaderStats } from "@/components/layout/page-header";
 import Footer from "@/components/layout/footer";
 import Timeline from "@/components/sections/timeline";
 import CtaSection from "@/components/sections/cta-section";
-import { Button } from "@/components/ui/button";
 import { STATS_DATA } from "@/data/landing-data";
 
 function getInitials(name: string): string {
@@ -152,14 +148,19 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
     };
   })();
 
+  // Same rule as before: the last two words of the CMS title are highlighted
+  const heroWords: string[] = (content.hero.title || "").split(" ").filter(Boolean);
+  const heroTitle = content.hero.title
+    ? { lead: heroWords.slice(0, -2).join(" "), highlight: heroWords.slice(-2).join(" ") }
+    : { lead: "Architecting Tomorrow’s", highlight: "Digital Ecosystems" };
+
   return (
     <main className="relative overflow-x-hidden bg-background text-ink">
       <Navbar transparentOnTop />
 
-      {/* Hero Section - Direct Text Over Video covering 100% full height on desktop */}
-      <section className="relative overflow-hidden min-h-screen w-full flex flex-col justify-center items-center pt-28 pb-16 lg:pt-24 lg:pb-16">
-        {/* Background Video */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      {/* Hero — shared page header over the CMS background video */}
+      <div className="surface-night relative isolate overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <video
             key={content.hero.videoUrl || "default-video"}
             src={content.hero.videoUrl || "/images/video.mp4"}
@@ -168,94 +169,48 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
             muted
             playsInline
             preload="auto"
-            className="h-full w-full object-cover object-center filter brightness-[0.75] contrast-[1.05]"
+            className="h-full w-full object-cover object-center opacity-30"
           >
             <source src={content.hero.videoUrl || "/images/video.mp4"} type="video/mp4" />
-            Your browser does not support the video tag.
           </video>
-
-          <div className="absolute inset-0 bg-slate-950/60" />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/90 via-slate-950/40 to-cloud-100/35 dark:to-[#0b1120]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-night/70 via-night/80 to-night" />
         </div>
 
-        {/* Ambient Glow Accents */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div className="absolute -top-32 right-[-10%] h-[600px] w-[600px] rounded-full bg-gradient-to-br from-violet-500/30 via-indigo-500/20 to-transparent blur-[120px]" />
-          <div className="absolute top-1/3 left-[-10%] h-[450px] w-[450px] rounded-full bg-gradient-to-tr from-amber-500/20 to-transparent blur-[110px]" />
-        </div>
-
-        <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-          {/* LEFT-ALIGNED BREADCRUMB ROUTE */}
-          <div className="mb-8 flex items-center justify-start gap-2 text-xs font-semibold text-slate-200 drop-shadow-sm">
-            <Link href="/" className="hover:text-violet-300 transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-            <span className="text-violet-300 font-bold">About Us</span>
+        <PageHeader
+          className="!bg-transparent"
+          breadcrumb={[{ label: "About Us" }]}
+          badge={content.hero.badge || "About Click Point Innovations"}
+          title={heroTitle.lead}
+          highlight={heroTitle.highlight}
+          subtitle={content.hero.subtitle}
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="#leadership" className="btn-pill btn-pill-light">
+              {content.hero.primaryBtnText}
+              <span className="btn-pill-icon">
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </a>
+            <a href="#story" className="btn-pill btn-pill-ghost">
+              {content.hero.secondaryBtnText}
+            </a>
           </div>
 
-          {/* CENTER-ALIGNED HERO CONTENT */}
-          <div className="mx-auto max-w-4xl text-center space-y-4">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 rounded-xs border border-violet-400/40 bg-slate-900/80 px-3 py-1 text-[12px] font-semibold text-violet-200 backdrop-blur-md shadow-xs uppercase tracking-[0.06em]">
-              <Building2 className="h-3.5 w-3.5 text-violet-400" />
-              <span>{content.hero.badge || "About Click Point Innovations"}</span>
-            </div>
-
-            {/* Main Title with Adaptive Highlighting */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-lg leading-[1.12]">
-              {content.hero.title ? (
-                <>
-                  {content.hero.title.split(" ").slice(0, -2).join(" ")}{" "}
-                  <span className="text-violet-400 dark:text-orange-500">
-                    {content.hero.title.split(" ").slice(-2).join(" ")}
-                  </span>
-                </>
-              ) : (
-                <>
-                  Architecting Tomorrow’s{" "}
-                  <span className="text-violet-400 dark:text-orange-500">
-                    Digital Ecosystems
-                  </span>
-                </>
-              )}
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-sm sm:text-lg text-slate-100 max-w-2xl mx-auto font-medium drop-shadow-md pt-1">
-              {content.hero.subtitle}
-            </p>
-
-            {/* Glassmorphic Stats Banner */}
-            <div className="mt-12 grid grid-cols-2 gap-4 rounded-md border border-white/10 bg-slate-900/70 p-6 sm:grid-cols-4 shadow-xs backdrop-blur-xl">
-              {(content.stats && content.stats.length > 0 ? content.stats : STATS_DATA).map((stat: any) => (
-                <div key={stat.id} className="p-2 text-center">
-                  <p className="font-display text-3xl font-black text-white sm:text-4xl drop-shadow-sm">
-                    <span className="text-violet-400">{stat.value}</span>
-                    <span className="text-amber-400">{stat.suffix}</span>
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-slate-200 tracking-wide">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* Action Buttons */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <a href="#leadership">
-                <Button size="lg" className="group bg-violet-600 hover:bg-violet-500 text-white font-semibold shadow-xl border-none px-6 cursor-pointer">
-                  {content.hero.primaryBtnText}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </a>
-              <a href="#story">
-                <Button variant="outline" size="lg" className="border-white/40 bg-slate-900/60 text-white font-semibold backdrop-blur-md hover:bg-slate-800 hover:text-white px-6 shadow-lg cursor-pointer">
-                  {content.hero.secondaryBtnText}
-                </Button>
-              </a>
-            </div>
+          <div className="mt-14">
+            <PageHeaderStats
+              items={(content.stats && content.stats.length > 0 ? content.stats : STATS_DATA).map((stat: any) => ({
+                value: (
+                  <>
+                    {stat.value}
+                    <span className="text-accent-500">{stat.suffix}</span>
+                  </>
+                ),
+                label: stat.label,
+              }))}
+            />
           </div>
-        </div>
-      </section>
+        </PageHeader>
+      </div>
 
       {/* Story & Vision Section */}
       <section id="story" className="py-20 lg:py-28 bg-cloud-100/70 dark:bg-slate-900/40 border-y border-violet-100/80 dark:border-slate-800">
@@ -304,8 +259,7 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
 
             {/* Dynamic Global Engineering Pods Visual Card */}
             <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-              <div className="group relative overflow-hidden rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-xs">
-                <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-violet-400/20 blur-3xl transition-all duration-700 group-hover:scale-125" />
+              <div className="group relative overflow-hidden rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-6 shadow-xs">
                 <div className="relative z-10">
                   <div className="flex h-12 w-12 items-center justify-center rounded-sm bg-violet-600 text-white shadow-xs">
                     <Globe2 className="h-6 w-6" />
@@ -373,7 +327,7 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
             {content.values.items.map((val: any) => (
               <div
                 key={val.id}
-                className="group rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#131c31] p-6 shadow-xs transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:shadow-md hover:-translate-y-0.5"
+                className="group rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0E1426] p-6 shadow-xs transition-all duration-200 hover:border-slate-300 dark:hover:border-white/[0.16] hover:shadow-md hover:-translate-y-0.5"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-sm bg-violet-100 dark:bg-slate-800 text-violet-700 dark:text-violet-300 group-hover:bg-violet-600 group-hover:text-white transition-colors">
                   <Code2 className="h-5 w-5" />
@@ -389,7 +343,7 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
       </section>
 
       {/* Leadership & Team Section */}
-      <section id="leadership" className="py-20 lg:py-28 bg-cloud-100/70 dark:bg-[#0f172a]/50 border-t border-violet-100 dark:border-slate-800">
+      <section id="leadership" className="py-20 lg:py-28 bg-cloud-100/70 dark:bg-[#0B1020]/50 border-t border-violet-100 dark:border-slate-800">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14 max-w-2xl space-y-3 text-left">
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-violet-600 dark:text-violet-400">
@@ -448,7 +402,7 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
                       className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   ) : (
-                    <div className="absolute inset-0 h-full w-full bg-gradient-to-tr from-violet-600 via-indigo-600 to-amber-500 flex items-center justify-center text-white">
+                    <div className="absolute inset-0 h-full w-full bg-brand-600 flex items-center justify-center text-white">
                       <span className="font-display text-5xl sm:text-6xl font-black text-white drop-shadow-md">
                         {initials}
                       </span>
@@ -530,7 +484,7 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
                             initial={{ opacity: 0.4 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0.4 }}
-                            className="h-44 w-44 rounded-xs bg-gradient-to-tr from-violet-600 via-indigo-600 to-amber-500 flex items-center justify-center text-white"
+                            className="h-44 w-44 rounded-xs bg-brand-600 flex items-center justify-center text-white"
                           >
                             <span className="font-display text-7xl font-black text-white drop-shadow-md">
                               {getInitials(selectedMember.name)}
@@ -584,7 +538,7 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
                   </div>
 
                   {/* Right Column: Clean Detail Panel (~32% on Desktop, matching Broadway Infosys) */}
-                  <div className="relative md:w-[35%] lg:w-[32%] h-[55%] md:h-full bg-white dark:bg-[#131c31] border-t md:border-t-0 md:border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-hidden">
+                  <div className="relative md:w-[35%] lg:w-[32%] h-[55%] md:h-full bg-white dark:bg-[#0E1426] border-t md:border-t-0 md:border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-hidden">
                     {/* Header with Title and Close Button */}
                     <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 shrink-0 relative pr-14 text-left">
                       <button
