@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { BrowserToolbar } from "@/components/browser/browser-toolbar";
 import { BrowserLoadingState } from "@/components/browser/browser-loading-state";
-import { BrowserErrorState } from "@/components/browser/browser-error-state";
+import { BrowserPreviewFallback, PreviewProject } from "@/components/browser/browser-preview-fallback";
 import { BrowserSearchResults } from "@/components/browser/browser-search-results";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +18,7 @@ interface EmbeddedBrowserProps {
    */
   active?: boolean;
   /** Projects from the CMS, used for the "alternative projects" shortcuts on the blocked screen */
-  projects?: { id: string; name: string; liveUrl: string }[];
+  projects?: PreviewProject[];
 }
 
 export function EmbeddedBrowser({
@@ -109,13 +109,24 @@ export function EmbeddedBrowser({
     }
   }, [initialUrl, currentUrl, historyIndex]);
 
-  // Pre-check (server side) whether the site allows being framed. Sites that send
-  // X-Frame-Options / CSP frame-ancestors show Chrome's "refused to connect" page,
-  // which an iframe can never detect on its own.
+  // Pre-check whether the site allows being framed. Sites that send X-Frame-Options /
+  // CSP frame-ancestors show Chrome's "refused to connect" page, which an iframe can never
+  // detect on its own. The admin saves the last check result on each project (embedStatus),
+  // so known-blocked sites show the preview instantly with no flash of the broken iframe.
   useEffect(() => {
     if (!active || isSearchMode || !/^https?:\/\//.test(currentUrl)) return;
     let cancelled = false;
-    setBlockReason("");
+
+    const saved = projects?.find((p: any) => p.liveUrl === currentUrl) as any;
+    const preBlocked = saved?.embedStatus === "blocked" || saved?.embedStatus === "unreachable";
+    if (preBlocked) {
+      setBlockReason(saved.embedStatus === "unreachable" ? "unreachable" : "saved-blocked");
+      setIsLoading(false);
+      setHasError(true);
+    } else {
+      setBlockReason("");
+    }
+
     (async () => {
       try {
         const res = await fetch(`/api/embed-check?url=${encodeURIComponent(currentUrl)}`);
@@ -125,15 +136,22 @@ export function EmbeddedBrowser({
           setBlockReason(json.reason || "blocked");
           setIsLoading(false);
           setHasError(true);
+        } else if (preBlocked) {
+          // site changed its headers and can be embedded now
+          setBlockReason("");
+          setHasError(false);
+          setIsLoading(true);
+          setLoadKey((k) => k + 1);
         }
       } catch {
-        // check failed -> just try loading the iframe normally
+        // check failed -> keep whatever we know
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [currentUrl, loadKey, active, isSearchMode]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUrl, active, isSearchMode]);
 
   // Notify parent of current URL
   useEffect(() => {
@@ -266,13 +284,14 @@ export function EmbeddedBrowser({
             onNavigate={handleNavigate}
           />
         ) : hasError ? (
-          /* Error Fallback State (X-Frame-Options or CSP Restrictions) */
-          <BrowserErrorState
+          /* Fallback: screenshot / custom preview when the site cannot be embedded */
+          <BrowserPreviewFallback
             url={currentUrl}
-            onRetry={handleReload}
-            onSelectProject={handleNavigate}
+            project={projects?.find((p) => p.liveUrl === currentUrl)}
             projects={projects}
             reason={blockReason}
+            onRetry={handleReload}
+            onSelectProject={handleNavigate}
           />
         ) : (
           /* Live Project Iframe Viewport with Desktop Scaling */
