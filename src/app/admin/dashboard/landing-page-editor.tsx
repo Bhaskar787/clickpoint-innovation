@@ -43,6 +43,7 @@ import {
   Calculator,
   Code2,
   Grid,
+  Laptop,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SectionNavSidebar } from "@/components/admin/dashboard/section-nav-sidebar";
@@ -60,7 +61,10 @@ import {
   DEFAULT_STATS_HEADER,
   DEFAULT_STATS_DATA,
   DEFAULT_FOOTER_DATA,
+  DEFAULT_TABLET_SHOWCASE_DATA,
+  TabletShowcaseConfig,
 } from "@/data/default-landing-data";
+import { ShowcaseProject } from "@/data/showcase-projects";
 import { SERVICES_DATA, INDUSTRIES_DATA } from "@/data/landing-data";
 import { IndustryIcon, ServiceIcon } from "@/components/ui/industry-icon";
 
@@ -220,6 +224,14 @@ const LANDING_SECTIONS_CATALOG = [
     icon: Zap,
     desc: "Headline titles, pill badge subtext, hero subtitle, and primary/secondary CTA action buttons.",
     badge: "Hero Section",
+  },
+  {
+    id: "tabletShowcase",
+    number: "02.B",
+    title: "Interactive Tablet Browser & Live Showcase",
+    icon: Laptop,
+    desc: "Badge, icon, headline, orange highlight, subtitle, and live project URLs for the interactive iPad mini-browser on the landing page.",
+    badge: "Tablet Showcase",
   },
   {
     id: "stats",
@@ -438,6 +450,14 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
         setLandingData({
           ...DEFAULT_LANDING_DATA,
           ...json.data,
+          tabletShowcase: {
+            ...DEFAULT_TABLET_SHOWCASE_DATA,
+            ...(json.data.tabletShowcase || {}),
+            projects:
+              json.data.tabletShowcase?.projects && json.data.tabletShowcase.projects.length > 0
+                ? json.data.tabletShowcase.projects
+                : DEFAULT_TABLET_SHOWCASE_DATA.projects,
+          },
           navbar: {
             ...DEFAULT_NAVBAR_DATA,
             ...(json.data.navbar || {}),
@@ -490,6 +510,15 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
           window.dispatchEvent(new CustomEvent("clickpoint-navbar-sync", { detail: currentNavbar }));
         } catch (e) {
           console.warn("Could not broadcast navbar update:", e);
+        }
+
+        try {
+          const landingChannel = new BroadcastChannel("clickpoint-landing-sync");
+          landingChannel.postMessage(landingData);
+          landingChannel.close();
+          window.dispatchEvent(new CustomEvent("clickpoint-landing-sync", { detail: landingData }));
+        } catch (e) {
+          console.warn("Could not broadcast landing update:", e);
         }
       } else {
         toast.error(json.error || "Failed to save configuration", { id: toastId });
@@ -633,6 +662,170 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
       ...landingData,
       hero: { ...landingData.hero, pillars: currentPillars },
     });
+  }
+
+  // Tablet Showcase (iPad Mockup) State & CRUD Handlers
+  const tabletConfigData = landingData.tabletShowcase || DEFAULT_TABLET_SHOWCASE_DATA;
+  const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
+  const [showAddProjectForm, setShowAddProjectForm] = useState(false);
+  const [projectFormName, setProjectFormName] = useState("");
+  const [projectFormLiveUrl, setProjectFormLiveUrl] = useState("");
+  const [projectFormDisplayUrl, setProjectFormDisplayUrl] = useState("");
+  const [projectFormCategory, setProjectFormCategory] = useState("Web App");
+  const [projectFormStatus, setProjectFormStatus] = useState<"live" | "demo" | "preview">("live");
+
+  function handleOpenAddProject() {
+    setEditingProjectId(null);
+    setProjectFormName("");
+    setProjectFormLiveUrl("");
+    setProjectFormDisplayUrl("");
+    setProjectFormCategory("Web App");
+    setProjectFormStatus("live");
+    setShowAddProjectForm(true);
+  }
+
+  function handleOpenEditProject(project: ShowcaseProject) {
+    setEditingProjectId(project.id);
+    setProjectFormName(project.name);
+    setProjectFormLiveUrl(project.liveUrl);
+    setProjectFormDisplayUrl(project.displayUrl || project.liveUrl);
+    setProjectFormCategory(project.category || "Web App");
+    setProjectFormStatus(project.status || "live");
+    setShowAddProjectForm(true);
+  }
+
+  function handleCancelProjectForm() {
+    setEditingProjectId(null);
+    setShowAddProjectForm(false);
+    setProjectFormName("");
+    setProjectFormLiveUrl("");
+    setProjectFormDisplayUrl("");
+  }
+
+  function handleSaveProjectForm() {
+    if (!projectFormName.trim()) {
+      toast.error("Please enter project name");
+      return;
+    }
+    if (!projectFormLiveUrl.trim()) {
+      toast.error("Please enter project live URL");
+      return;
+    }
+
+    let formattedUrl = projectFormLiveUrl.trim();
+    if (!formattedUrl.startsWith("http://") && !formattedUrl.startsWith("https://")) {
+      formattedUrl = "https://" + formattedUrl;
+    }
+
+    let display = projectFormDisplayUrl.trim();
+    if (!display) {
+      try {
+        const urlObj = new URL(formattedUrl);
+        display = urlObj.hostname.replace(/^www\./, "");
+      } catch {
+        display = formattedUrl;
+      }
+    }
+
+    const currentProjects: ShowcaseProject[] = tabletConfigData.projects || DEFAULT_TABLET_SHOWCASE_DATA.projects;
+
+    if (editingProjectId) {
+      const updated = currentProjects.map((p) => {
+        if (p.id === editingProjectId) {
+          return {
+            ...p,
+            name: projectFormName.trim(),
+            liveUrl: formattedUrl,
+            displayUrl: display,
+            category: projectFormCategory,
+            status: projectFormStatus,
+          };
+        }
+        return p;
+      });
+
+      setLandingData({
+        ...landingData,
+        tabletShowcase: {
+          ...tabletConfigData,
+          projects: updated,
+        },
+      });
+      toast.success(`Updated project "${projectFormName.trim()}"`);
+    } else {
+      const newId = projectFormName.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString(36);
+      const newProj: ShowcaseProject = {
+        id: newId,
+        name: projectFormName.trim(),
+        subtitle: projectFormCategory,
+        description: `Live deployment of ${projectFormName.trim()}`,
+        liveUrl: formattedUrl,
+        displayUrl: display,
+        category: projectFormCategory,
+        status: projectFormStatus,
+        tags: [projectFormCategory],
+      };
+
+      setLandingData({
+        ...landingData,
+        tabletShowcase: {
+          ...tabletConfigData,
+          projects: [...currentProjects, newProj],
+        },
+      });
+      toast.success(`Added new showcase project "${projectFormName.trim()}"`);
+    }
+
+    handleCancelProjectForm();
+  }
+
+  function handleDeleteProject(id: string) {
+    const currentProjects: ShowcaseProject[] = tabletConfigData.projects || DEFAULT_TABLET_SHOWCASE_DATA.projects;
+    if (currentProjects.length <= 1) {
+      toast.error("You must have at least one showcase project");
+      return;
+    }
+    const filtered = currentProjects.filter((p) => p.id !== id);
+    let defaultId = tabletConfigData.defaultProjectId;
+    if (defaultId === id) {
+      defaultId = filtered[0]?.id || "";
+    }
+    setLandingData({
+      ...landingData,
+      tabletShowcase: {
+        ...tabletConfigData,
+        projects: filtered,
+        defaultProjectId: defaultId,
+      },
+    });
+    toast.info("Removed project link");
+  }
+
+  function handleMoveProject(index: number, direction: "up" | "down") {
+    const currentProjects: ShowcaseProject[] = [...(tabletConfigData.projects || DEFAULT_TABLET_SHOWCASE_DATA.projects)];
+    const targetIndex = direction === "up" ? index - 1 : index + 1;
+    if (targetIndex < 0 || targetIndex >= currentProjects.length) return;
+    const temp = currentProjects[index];
+    currentProjects[index] = currentProjects[targetIndex];
+    currentProjects[targetIndex] = temp;
+    setLandingData({
+      ...landingData,
+      tabletShowcase: {
+        ...tabletConfigData,
+        projects: currentProjects,
+      },
+    });
+  }
+
+  function handleSetDefaultProject(id: string) {
+    setLandingData({
+      ...landingData,
+      tabletShowcase: {
+        ...tabletConfigData,
+        defaultProjectId: id,
+      },
+    });
+    toast.success("Default project updated");
   }
 
   // Tech Stack & Categories Input State (Inside TechStack Config)
@@ -2842,6 +3035,428 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                   }
                   className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-medium"
                 />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* SECTION 02.B: INTERACTIVE TABLET BROWSER & LIVE PROJECTS SHOWCASE */}
+        {activeSectionId === "tabletShowcase" && (
+          <div className="space-y-6">
+            {/* 1. Header & Text Content Configuration */}
+            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-xs font-extrabold text-violet-600 bg-violet-500/10 px-2 py-0.5 rounded">
+                    02.B
+                  </span>
+                  <h3 className="text-sm font-bold">Interactive iPad Browser Header & Settings</h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLandingData({
+                      ...landingData,
+                      tabletShowcase: DEFAULT_TABLET_SHOWCASE_DATA,
+                    });
+                    toast.info("Reset tablet showcase to defaults");
+                  }}
+                  className="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1 cursor-pointer"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Reset Defaults</span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Section Pill Badge Text
+                  </label>
+                  <input
+                    type="text"
+                    value={tabletConfigData.badge || ""}
+                    placeholder="e.g. Interactive Production Sandbox"
+                    onChange={(e) =>
+                      setLandingData({
+                        ...landingData,
+                        tabletShowcase: { ...tabletConfigData, badge: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Pill Badge Icon
+                  </label>
+                  <select
+                    value={tabletConfigData.badgeIcon || "sparkles"}
+                    onChange={(e) =>
+                      setLandingData({
+                        ...landingData,
+                        tabletShowcase: { ...tabletConfigData, badgeIcon: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold cursor-pointer"
+                  >
+                    <option value="sparkles">Sparkles (Default)</option>
+                    <option value="globe">Globe (Worldwide)</option>
+                    <option value="laptop">Laptop / Device</option>
+                    <option value="zap">Zap / Fast</option>
+                    <option value="code2">Code2 / Engineering</option>
+                    <option value="layers">Layers / Architecture</option>
+                    <option value="boxes">Boxes / Pods</option>
+                    <option value="terminal">Terminal / CLI</option>
+                    <option value="shield">Shield / Enterprise</option>
+                    <option value="bot">Bot / AI Copilot</option>
+                    <option value="cpu">Cpu / Hardware</option>
+                    <option value="compass">Compass / Explore</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Headline Title (Prefix)
+                  </label>
+                  <input
+                    type="text"
+                    value={tabletConfigData.title || ""}
+                    placeholder="e.g. Explore Deployed"
+                    onChange={(e) =>
+                      setLandingData({
+                        ...landingData,
+                        tabletShowcase: { ...tabletConfigData, title: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Headline Highlight (Orange Accent Text)
+                  </label>
+                  <input
+                    type="text"
+                    value={tabletConfigData.titleHighlight || ""}
+                    placeholder="e.g. Architectures Live"
+                    onChange={(e) =>
+                      setLandingData({
+                        ...landingData,
+                        tabletShowcase: { ...tabletConfigData, titleHighlight: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-amber-500 font-extrabold"
+                  />
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Section Subtitle / Description Paragraph
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={tabletConfigData.subtitle || ""}
+                    placeholder="Browse real websites and web applications directly inside the embedded iPad..."
+                    onChange={(e) =>
+                      setLandingData({
+                        ...landingData,
+                        tabletShowcase: { ...tabletConfigData, subtitle: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] p-3 text-xs text-slate-900 dark:text-white font-medium"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Side Project List Title
+                  </label>
+                  <input
+                    type="text"
+                    value={tabletConfigData.projectsTitle || ""}
+                    placeholder="e.g. Deployed Systems"
+                    onChange={(e) =>
+                      setLandingData({
+                        ...landingData,
+                        tabletShowcase: { ...tabletConfigData, projectsTitle: e.target.value },
+                      })
+                    }
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Default Selected Project (On Load)
+                  </label>
+                  <select
+                    value={tabletConfigData.defaultProjectId || (tabletConfigData.projects?.[0]?.id || "")}
+                    onChange={(e) => handleSetDefaultProject(e.target.value)}
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-semibold cursor-pointer"
+                  >
+                    {(tabletConfigData.projects || []).map((p: ShowcaseProject) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name} ({p.displayUrl || p.liveUrl})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            {/* 2. Deployed Projects Link Manager (Full CRUD) */}
+            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#131927] p-6 space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex items-center gap-2">
+                  <Globe className="h-4 w-4 text-violet-600" />
+                  <h3 className="text-sm font-bold">
+                    Live Deployed Projects ({(tabletConfigData.projects || []).length})
+                  </h3>
+                </div>
+                {!showAddProjectForm && (
+                  <button
+                    type="button"
+                    onClick={handleOpenAddProject}
+                    className="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add Live Project</span>
+                  </button>
+                )}
+              </div>
+
+              {/* Add / Edit Project Form Box */}
+              {showAddProjectForm && (
+                <div className="p-4 rounded-xl bg-violet-50/50 dark:bg-violet-950/20 border border-violet-200 dark:border-violet-900/40 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">
+                      {editingProjectId ? "Edit Deployed Project" : "Add New Live Deployed Project"}
+                    </h4>
+                    <button
+                      type="button"
+                      onClick={handleCancelProjectForm}
+                      className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Project Name
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Bhaskar Budha Portfolio"
+                        value={projectFormName}
+                        onChange={(e) => setProjectFormName(e.target.value)}
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-bold text-slate-900 dark:text-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Category Tag
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. AI Portfolio, Enterprise, Community Portal"
+                        value={projectFormCategory}
+                        onChange={(e) => setProjectFormCategory(e.target.value)}
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs text-slate-900 dark:text-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Live Site URL (Embedded in iPad)
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://example.com"
+                        value={projectFormLiveUrl}
+                        onChange={(e) => setProjectFormLiveUrl(e.target.value)}
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-mono text-violet-600 dark:text-violet-400"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Clean Display Domain (In Address Bar)
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. example.com"
+                        value={projectFormDisplayUrl}
+                        onChange={(e) => setProjectFormDisplayUrl(e.target.value)}
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-mono text-slate-700 dark:text-slate-300"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        System Status
+                      </label>
+                      <select
+                        value={projectFormStatus}
+                        onChange={(e) => setProjectFormStatus(e.target.value as "live" | "demo" | "preview")}
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3 py-2 text-xs font-semibold cursor-pointer"
+                      >
+                        <option value="live">Live Production (Green Dot)</option>
+                        <option value="demo">Demo Sandbox (Amber Dot)</option>
+                        <option value="preview">Preview Stage (Blue Dot)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-end gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={handleCancelProjectForm}
+                      className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSaveProjectForm}
+                      className="px-4 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                      <span>{editingProjectId ? "Update Project" : "Add Project"}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Projects List */}
+              <div className="space-y-2">
+                {(tabletConfigData.projects || []).map((project: ShowcaseProject, idx: number) => {
+                  const isDefault = (tabletConfigData.defaultProjectId || tabletConfigData.projects?.[0]?.id) === project.id;
+
+                  return (
+                    <div
+                      key={project.id}
+                      className={cn(
+                        "flex items-center justify-between p-3.5 rounded-xl border transition-all duration-150",
+                        isDefault
+                          ? "border-violet-300 dark:border-violet-900/60 bg-violet-50/40 dark:bg-violet-950/20"
+                          : "border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-[#0f1422]"
+                      )}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        {/* Reorder Buttons */}
+                        <div className="flex flex-col gap-0.5">
+                          <button
+                            type="button"
+                            disabled={idx === 0}
+                            onClick={() => handleMoveProject(idx, "up")}
+                            className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-20 text-slate-500 cursor-pointer"
+                            title="Move Up"
+                          >
+                            <ArrowUp className="h-3 w-3" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={idx === (tabletConfigData.projects?.length || 1) - 1}
+                            onClick={() => handleMoveProject(idx, "down")}
+                            className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-20 text-slate-500 cursor-pointer"
+                            title="Move Down"
+                          >
+                            <ArrowDown className="h-3 w-3" />
+                          </button>
+                        </div>
+
+                        {/* Status Dot */}
+                        <span
+                          className={cn(
+                            "h-2.5 w-2.5 rounded-full shrink-0",
+                            project.status === "demo"
+                              ? "bg-amber-400"
+                              : project.status === "preview"
+                              ? "bg-blue-400"
+                              : "bg-emerald-400 animate-pulse"
+                          )}
+                          title={
+                            project.status === "demo"
+                              ? "Demo Sandbox"
+                              : project.status === "preview"
+                              ? "Preview Stage"
+                              : "Live Production"
+                          }
+                        />
+
+                        {/* Title & URLs */}
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-xs text-slate-900 dark:text-white truncate">
+                              {project.name}
+                            </span>
+                            {project.category && (
+                              <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                {project.category}
+                              </span>
+                            )}
+                            {isDefault && (
+                              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
+                                Default Active
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                            {project.displayUrl || project.liveUrl}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Actions */}
+                      <div className="flex items-center gap-1.5 shrink-0 ml-3">
+                        {!isDefault && (
+                          <button
+                            type="button"
+                            onClick={() => handleSetDefaultProject(project.id)}
+                            className="px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                            title="Set as Default Active Project on page load"
+                          >
+                            Make Default
+                          </button>
+                        )}
+
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                          title="Open live URL in new tab"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={() => handleOpenEditProject(project)}
+                          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-violet-600 cursor-pointer"
+                          title="Edit Project"
+                        >
+                          <Edit2 className="h-3.5 w-3.5" />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteProject(project.id)}
+                          className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 text-slate-400 hover:text-red-500 cursor-pointer"
+                          title="Delete Project"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

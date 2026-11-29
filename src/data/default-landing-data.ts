@@ -1,4 +1,28 @@
 import { DEFAULT_NAVBAR_DATA } from "./default-navbar-data";
+import { SHOWCASE_PROJECTS, ShowcaseProject } from "./showcase-projects";
+
+export interface TabletShowcaseConfig {
+  badge: string;
+  badgeIcon: string;
+  title: string;
+  titleHighlight: string;
+  subtitle: string;
+  projectsTitle: string;
+  defaultProjectId?: string;
+  projects: ShowcaseProject[];
+}
+
+export const DEFAULT_TABLET_SHOWCASE_DATA: TabletShowcaseConfig = {
+  badge: "Interactive Production Sandbox",
+  badgeIcon: "Sparkles",
+  title: "Explore Deployed",
+  titleHighlight: "Architectures Live",
+  subtitle:
+    "Browse real websites and web applications directly inside the embedded iPad or select any deployed project from the list.",
+  projectsTitle: "Deployed Systems",
+  defaultProjectId: "portfolio",
+  projects: SHOWCASE_PROJECTS,
+};
 
 export const DEFAULT_TECH_CATEGORIES = [
   { id: "all", name: "All Technologies" },
@@ -183,6 +207,7 @@ export const DEFAULT_LANDING_DATA = {
     showcaseBadgeBottomRightLabel: "AI Core",
     showcaseBadgeBottomRight: "Autonomous RAG",
   },
+  tabletShowcase: DEFAULT_TABLET_SHOWCASE_DATA,
   statsHeader: DEFAULT_STATS_HEADER,
   stats: DEFAULT_STATS_DATA,
   servicesHeader: {
