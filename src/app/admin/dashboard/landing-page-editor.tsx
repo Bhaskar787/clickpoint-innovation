@@ -62,11 +62,100 @@ import {
   DEFAULT_STATS_DATA,
   DEFAULT_FOOTER_DATA,
   DEFAULT_TABLET_SHOWCASE_DATA,
+  DEFAULT_EXPLORE_MORE_BUTTON,
   TabletShowcaseConfig,
 } from "@/data/default-landing-data";
 import { ShowcaseProject } from "@/data/showcase-projects";
 import { SERVICES_DATA, INDUSTRIES_DATA } from "@/data/landing-data";
 import { IndustryIcon, ServiceIcon } from "@/components/ui/industry-icon";
+
+/** Optional portrait screenshot used in the phone (mobile) view when the site blocks embedding. */
+function MobilePreviewUploader({ imageUrl, onImageChange }: { imageUrl: string; onImageChange: (url: string) => void }) {
+  const [isUploading, setIsUploading] = useState(false);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  async function uploadFile(file: File) {
+    if (!["image/png", "image/jpeg", "image/webp", "image/gif"].includes(file.type)) {
+      toast.error("Please choose a PNG, JPG, WEBP or GIF image");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image is too large. Maximum size is 5 MB");
+      return;
+    }
+    setIsUploading(true);
+    const toastId = toast.loading("Uploading mobile preview...");
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("folder", "showcase");
+      if (imageUrl) fd.append("previousUrl", imageUrl);
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      if (data.success && data.url) {
+        onImageChange(data.url);
+        toast.success("Mobile preview uploaded. Click Update Project to save.", { id: toastId });
+      } else {
+        toast.error(data.error || "Upload failed", { id: toastId });
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Upload failed", { id: toastId });
+    } finally {
+      setIsUploading(false);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  }
+
+  return (
+    <div className="space-y-2">
+      <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300">
+        Mobile Preview (optional, shown in the phone view when the site blocks embedding)
+      </label>
+      <p className="text-[10px] text-slate-500 dark:text-slate-400">
+        Tip: open the site in Chrome, press F12, switch on the device toolbar (iPhone 14, 390 x 844), then use
+        Cmd/Ctrl+Shift+P → &quot;Capture screenshot&quot; and upload it here. Without it, the desktop preview is shown.
+      </p>
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/gif"
+        className="hidden"
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f) uploadFile(f);
+        }}
+      />
+      <div className="flex items-center gap-3">
+        {imageUrl ? (
+          <div className="h-28 w-[52px] shrink-0 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900">
+            <img src={imageUrl} alt="Mobile preview" className="h-full w-full object-cover object-top" />
+          </div>
+        ) : null}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={isUploading}
+            onClick={() => inputRef.current?.click()}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-60 cursor-pointer"
+          >
+            {isUploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <UploadCloud className="h-3.5 w-3.5" />}
+            {imageUrl ? "Replace mobile image" : "Upload mobile image"}
+          </button>
+          {imageUrl && (
+            <button
+              type="button"
+              onClick={() => onImageChange("")}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 dark:border-red-900/50 px-3 py-1.5 text-xs font-bold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+              Remove
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 interface PreviewImageUploaderProps {
   mode: "auto" | "custom" | "none";
@@ -866,6 +955,12 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
   // Tablet Showcase (iPad Mockup) State & CRUD Handlers
   const tabletConfigData = landingData.tabletShowcase || DEFAULT_TABLET_SHOWCASE_DATA;
+  const exploreMoreData = { ...DEFAULT_EXPLORE_MORE_BUTTON, ...(tabletConfigData.exploreMoreButton || {}) };
+  const updateExploreMore = (patch: Partial<typeof exploreMoreData>) =>
+    setLandingData({
+      ...landingData,
+      tabletShowcase: { ...tabletConfigData, exploreMoreButton: { ...exploreMoreData, ...patch } },
+    });
   const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
   const [showAddProjectForm, setShowAddProjectForm] = useState(false);
   const [projectFormName, setProjectFormName] = useState("");
@@ -874,6 +969,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
   const [projectFormCategory, setProjectFormCategory] = useState("Web App");
   const [projectFormStatus, setProjectFormStatus] = useState<"live" | "demo" | "preview">("live");
   const [projectFormThumbnail, setProjectFormThumbnail] = useState("");
+  const [projectFormMobileThumbnail, setProjectFormMobileThumbnail] = useState("");
   const [projectFormPreviewMode, setProjectFormPreviewMode] = useState<"auto" | "custom" | "none">("auto");
 
   // Saves ONLY the tablet showcase to the database right away (no need to hit the big Save button),
@@ -948,6 +1044,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     setProjectFormCategory("Web App");
     setProjectFormStatus("live");
     setProjectFormThumbnail("");
+    setProjectFormMobileThumbnail("");
     setProjectFormPreviewMode("auto");
     setShowAddProjectForm(true);
   }
@@ -960,6 +1057,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     setProjectFormCategory(project.category || "Web App");
     setProjectFormStatus(project.status || "live");
     setProjectFormThumbnail(project.thumbnailUrl || "");
+    setProjectFormMobileThumbnail(project.mobileThumbnailUrl || "");
     setProjectFormPreviewMode(project.previewMode || (project.thumbnailUrl ? "custom" : "auto"));
     setShowAddProjectForm(true);
   }
@@ -971,6 +1069,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
     setProjectFormLiveUrl("");
     setProjectFormDisplayUrl("");
     setProjectFormThumbnail("");
+    setProjectFormMobileThumbnail("");
     setProjectFormPreviewMode("auto");
   }
 
@@ -1023,6 +1122,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
             category: projectFormCategory,
             status: projectFormStatus,
             thumbnailUrl: projectFormThumbnail.trim() || undefined,
+            mobileThumbnailUrl: projectFormMobileThumbnail.trim() || undefined,
             previewMode: projectFormPreviewMode,
             ...embedFields,
           };
@@ -1046,6 +1146,7 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
         category: projectFormCategory,
         status: projectFormStatus,
         thumbnailUrl: projectFormThumbnail.trim() || undefined,
+        mobileThumbnailUrl: projectFormMobileThumbnail.trim() || undefined,
         previewMode: projectFormPreviewMode,
         ...embedFields,
         tags: [projectFormCategory],
@@ -3474,6 +3575,62 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                     ))}
                   </select>
                 </div>
+
+                {/* "Explore more" button under the Deployed Systems list */}
+                <div className="md:col-span-2 rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-bold text-slate-700 dark:text-slate-300">&quot;Explore more&quot; Button</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Shown below the project list on the left of the tablet.
+                      </p>
+                    </div>
+                    <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={exploreMoreData.enabled}
+                        onChange={(e) => updateExploreMore({ enabled: e.target.checked })}
+                        className="h-4 w-4 accent-violet-600"
+                      />
+                      Show button
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Button Text</label>
+                      <input
+                        type="text"
+                        value={exploreMoreData.label}
+                        placeholder="e.g. Explore more"
+                        onChange={(e) => updateExploreMore({ label: e.target.value })}
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        Navigate Link (page path or full URL)
+                      </label>
+                      <input
+                        type="text"
+                        value={exploreMoreData.href}
+                        placeholder="e.g. /case-studies or https://example.com"
+                        onChange={(e) => updateExploreMore({ href: e.target.value })}
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs text-slate-900 dark:text-white font-bold"
+                      />
+                    </div>
+                  </div>
+
+                  <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={!!exploreMoreData.openInNewTab}
+                      onChange={(e) => updateExploreMore({ openInNewTab: e.target.checked })}
+                      className="h-4 w-4 accent-violet-600"
+                    />
+                    Open in a new tab
+                  </label>
+                </div>
               </div>
             </div>
 
@@ -3589,6 +3746,13 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                         imageUrl={projectFormThumbnail}
                         onImageChange={setProjectFormThumbnail}
                         liveUrl={projectFormLiveUrl}
+                      />
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <MobilePreviewUploader
+                        imageUrl={projectFormMobileThumbnail}
+                        onImageChange={setProjectFormMobileThumbnail}
                       />
                     </div>
                   </div>

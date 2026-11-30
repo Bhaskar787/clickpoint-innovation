@@ -10,7 +10,23 @@ export interface TabletShowcaseConfig {
   projectsTitle: string;
   defaultProjectId?: string;
   projects: ShowcaseProject[];
+  /** "Explore more" button shown under the project list (editable in Admin -> Landing Page -> Tablet section) */
+  exploreMoreButton?: ExploreMoreButtonConfig;
 }
+
+export interface ExploreMoreButtonConfig {
+  enabled: boolean;
+  label: string;
+  href: string;
+  openInNewTab?: boolean;
+}
+
+export const DEFAULT_EXPLORE_MORE_BUTTON: ExploreMoreButtonConfig = {
+  enabled: true,
+  label: "Explore more",
+  href: "/case-studies",
+  openInNewTab: false,
+};
 
 export const DEFAULT_TABLET_SHOWCASE_DATA: TabletShowcaseConfig = {
   badge: "Interactive Production Sandbox",
@@ -22,6 +38,7 @@ export const DEFAULT_TABLET_SHOWCASE_DATA: TabletShowcaseConfig = {
   projectsTitle: "Deployed Systems",
   defaultProjectId: "portfolio",
   projects: SHOWCASE_PROJECTS,
+  exploreMoreButton: DEFAULT_EXPLORE_MORE_BUTTON,
 };
 
 export const DEFAULT_TECH_CATEGORIES = [

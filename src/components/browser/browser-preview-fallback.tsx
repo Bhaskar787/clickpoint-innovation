@@ -15,6 +15,7 @@ export interface PreviewProject {
   tags?: string[];
   metrics?: { label: string; value: string }[];
   thumbnailUrl?: string;
+  mobileThumbnailUrl?: string;
   previewMode?: "auto" | "custom" | "none";
   accentColor?: string;
 }
@@ -27,6 +28,8 @@ interface BrowserPreviewFallbackProps {
   reason?: string;
   onRetry: () => void;
   onSelectProject?: (url: string) => void;
+  /** true when the device is shown as a phone (mobile view) */
+  phone?: boolean;
 }
 
 /** Automatic screenshot of the live site (used when no custom preview image is uploaded). */
@@ -45,16 +48,22 @@ export function BrowserPreviewFallback({
   reason,
   onRetry,
   onSelectProject,
+  phone = false,
 }: BrowserPreviewFallbackProps) {
   const unreachable = reason === "unreachable" || reason === "timeout";
-  const custom = project?.thumbnailUrl?.trim() || "";
+  // Mobile view: a portrait screenshot uploaded in the admin wins over the desktop one
+  const phoneImage = phone ? project?.mobileThumbnailUrl?.trim() || "" : "";
+  const custom = phoneImage || project?.thumbnailUrl?.trim() || "";
   // Mode: explicit choice from the admin, otherwise custom image if present, else automatic screenshot
-  const mode = project?.previewMode || (custom ? "custom" : "auto");
+  const baseMode = project?.previewMode || (custom ? "custom" : "auto");
+  const mode = baseMode === "none" ? "none" : phoneImage ? "custom" : baseMode;
   const [stage, setStage] = useState<"custom" | "auto" | "none">(() => {
     if (mode === "none") return "none";
     if (mode === "custom" && custom) return "custom";
     return unreachable ? "none" : "auto";
   });
+  // A landscape (desktop) picture inside a portrait phone screen: show all of it instead of cropping the middle
+  const letterbox = phone && !(stage === "custom" && phoneImage);
   const [loaded, setLoaded] = useState(false);
 
   const imgSrc =
@@ -84,6 +93,19 @@ export function BrowserPreviewFallback({
             <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-slate-200 to-slate-100 dark:from-[#0e1426] dark:to-[#090d1a]" />
           )}
           {/* eslint-disable-next-line @next/next/no-img-element */}
+          {letterbox && (
+            <img
+              key={`bg-${imgSrc}`}
+              src={imgSrc}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              className={`absolute inset-0 h-full w-full scale-125 object-cover blur-2xl transition-opacity duration-500 ${
+                loaded ? "opacity-50" : "opacity-0"
+              }`}
+            />
+          )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             key={imgSrc}
             src={imgSrc}
@@ -91,9 +113,9 @@ export function BrowserPreviewFallback({
             onLoad={() => setLoaded(true)}
             onError={handleImgError}
             referrerPolicy="no-referrer"
-            className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500 ${
-              loaded ? "opacity-100" : "opacity-0"
-            }`}
+            className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${
+              letterbox ? "object-contain object-center" : "object-cover object-top"
+            } ${loaded ? "opacity-100" : "opacity-0"}`}
           />
           {/* soft bottom fade so the info bar reads well on any screenshot */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />

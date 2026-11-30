@@ -1,7 +1,8 @@
 "use client";
 
 import { SHOWCASE_PROJECTS, ShowcaseProject } from "@/data/showcase-projects";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface LiveProjectListProps {
@@ -10,6 +11,8 @@ interface LiveProjectListProps {
   projects?: ShowcaseProject[];
   title?: string;
   className?: string;
+  /** "Explore more" button under the list (label + link are managed in the admin dashboard) */
+  action?: { label: string; href: string; openInNewTab?: boolean } | null;
 }
 
 export function LiveProjectList({
@@ -18,6 +21,7 @@ export function LiveProjectList({
   projects,
   title = "Deployed Systems",
   className,
+  action,
 }: LiveProjectListProps) {
   const displayProjects = projects && projects.length > 0 ? projects : SHOWCASE_PROJECTS;
 
@@ -89,6 +93,43 @@ export function LiveProjectList({
           );
         })}
       </div>
+
+      {action && action.label && action.href && (
+        <ExploreMoreLink action={action} />
+      )}
     </div>
+  );
+}
+
+function ExploreMoreLink({ action }: { action: { label: string; href: string; openInNewTab?: boolean } }) {
+  const href = action.href.trim();
+  const isExternal = /^(https?:)?\/\//i.test(href) || /^(mailto|tel):/i.test(href);
+  const newTab = !!action.openInNewTab;
+  // Plain text link: no box, no border (not even on hover). Hover only deepens the colour and nudges the arrow.
+  const className =
+    "group/explore mt-1 inline-flex w-fit items-center gap-1.5 text-[14px] font-semibold text-violet-700 transition-colors hover:text-violet-900 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-500 dark:text-violet-300 dark:hover:text-white";
+  const content = (
+    <>
+      {action.label}
+      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/explore:translate-x-0.5" />
+    </>
+  );
+
+  if (isExternal || newTab) {
+    return (
+      <a
+        href={href}
+        className={className}
+        target={newTab ? "_blank" : undefined}
+        rel={newTab ? "noopener noreferrer" : undefined}
+      >
+        {content}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className}>
+      {content}
+    </Link>
   );
 }

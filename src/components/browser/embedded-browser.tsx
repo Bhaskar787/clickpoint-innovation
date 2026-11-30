@@ -299,6 +299,7 @@ export function EmbeddedBrowser({
             reason={blockReason}
             onRetry={handleReload}
             onSelectProject={handleNavigate}
+            phone={compact}
           />
         ) : (
           /* Live Project Iframe Viewport with Desktop Scaling */

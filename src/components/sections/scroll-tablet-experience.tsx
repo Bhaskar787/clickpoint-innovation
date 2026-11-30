@@ -25,6 +25,7 @@ import { Button } from "@/components/ui/button";
 import {
   DEFAULT_LANDING_DATA,
   DEFAULT_TABLET_SHOWCASE_DATA,
+  DEFAULT_EXPLORE_MORE_BUTTON,
   TabletShowcaseConfig,
 } from "@/data/default-landing-data";
 import { SHOWCASE_PROJECTS, ShowcaseProject } from "@/data/showcase-projects";
@@ -114,6 +115,10 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
   const [tabletConfig, setTabletConfig] = useState<TabletShowcaseConfig>(
     initialTabletData || DEFAULT_TABLET_SHOWCASE_DATA
   );
+
+  // "Explore more" button under the project list (label / link / on-off come from the admin dashboard)
+  const exploreMore = { ...DEFAULT_EXPLORE_MORE_BUTTON, ...(tabletConfig?.exploreMoreButton || {}) };
+  const exploreMoreAction = exploreMore.enabled ? exploreMore : null;
 
   const projectsList =
     tabletConfig?.projects && tabletConfig.projects.length > 0
@@ -777,7 +782,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           {/* ================= SIDE PROJECT LINKS (Revealed on Scroll beside iPad) ================= */}
           <div
             ref={projectRailRef}
-            className="absolute left-4 sm:left-6 lg:left-8 top-[255px] bottom-16 w-[220px] z-20 pointer-events-none opacity-0 invisible flex items-center"
+            className="absolute left-4 sm:left-6 lg:left-8 top-[252px] bottom-16 w-[220px] z-20 pointer-events-none opacity-0 invisible flex items-start"
             style={{ opacity: 0, visibility: "hidden" }}
           >
             <LiveProjectList
@@ -785,6 +790,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               title={tabletConfig?.projectsTitle || "Deployed Systems"}
               activeProject={activeProject}
               onSelectProject={(p) => setActiveProject(p)}
+              action={exploreMoreAction}
               className="w-full"
             />
           </div>
@@ -931,6 +937,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               title={tabletConfig?.projectsTitle || "Deployed Systems"}
               activeProject={activeProject}
               onSelectProject={(p) => setActiveProject(p)}
+              action={exploreMoreAction}
             />
           </div>
         </div>

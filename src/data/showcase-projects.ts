@@ -10,6 +10,8 @@ export interface ShowcaseProject {
   fallbackUrl?: string;
   iconName?: string;
   thumbnailUrl?: string;
+  /** Portrait screenshot used instead of thumbnailUrl when the tablet is shown as a phone (mobile view) */
+  mobileThumbnailUrl?: string;
   /** How the tablet looks when the site cannot be embedded: custom upload, automatic screenshot, or info card only */
   /** Result of the last server-side embedding check (saved by the admin so the tablet knows instantly) */
   embedStatus?: "embeddable" | "blocked" | "unreachable";
