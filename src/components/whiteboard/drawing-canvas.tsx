@@ -284,7 +284,7 @@ export function DrawingCanvas({
           }
 
           case "text": {
-            ctx.font = `600 ${el.fontSize}px 'Inter', sans-serif`;
+            ctx.font = `600 ${el.fontSize}px 'Switzer', sans-serif`;
             ctx.fillText(el.text, el.x, el.y);
             break;
           }

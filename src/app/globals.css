@@ -8,8 +8,9 @@
   --border: 248 30% 90%;
   --accent-amber: #f58220; /* hsl(36.28deg 99.22% 50%) */
   --accent-blue: #1b4397; /* hsl(229.05deg 68.16% 39.41%) */
-  --font-display: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-switzer: "Switzer", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-switzer);
+  --font-body: var(--font-switzer);
 }
 
 html.dark {
@@ -47,7 +48,7 @@ html.dark {
 
 @layer base {
   body {
-    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-switzer);
     @apply bg-background text-foreground transition-colors duration-300;
   }
 }
@@ -104,7 +105,7 @@ html.dark {
 
 * {
   scroll-behavior: smooth;
-  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-switzer);
 }
 
 body {
@@ -306,7 +307,7 @@ html.dark header.bg-white\/90 {
    NEWSPAPER & EDITORIAL ARTICLE PROSE STYLES
    ------------------------------------------------------------- */
 .font-editorial {
-  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-switzer);
 }
 
 .prose figure,
@@ -529,7 +530,7 @@ html.dark .prose .editorial-callout {
 
 .prose h1,
 .ProseMirror h1 {
-  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  font-family: var(--font-switzer) !important;
   font-size: 2.25rem !important; /* 36px */
   line-height: 1.25 !important;
   font-weight: 700 !important;
@@ -540,7 +541,7 @@ html.dark .prose .editorial-callout {
 
 .prose h2,
 .ProseMirror h2 {
-  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  font-family: var(--font-switzer) !important;
   font-size: 1.75rem !important; /* 28px */
   line-height: 1.3 !important;
   font-weight: 700 !important;
@@ -551,7 +552,7 @@ html.dark .prose .editorial-callout {
 
 .prose h3,
 .ProseMirror h3 {
-  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  font-family: var(--font-switzer) !important;
   font-size: 1.35rem !important; /* 21.6px */
   line-height: 1.4 !important;
   font-weight: 600 !important;

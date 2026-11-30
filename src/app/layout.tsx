@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { ThemeProvider, SiteDataProvider } from "@/components/common/theme-provider";
 import { ChatbotWidget } from "@/components/common/chatbot-widget";
 import { Toaster } from "sonner";
@@ -7,12 +6,10 @@ import { getChatbotServerData, getLandingPageData } from "@/server/actions/landi
 import TopLoader from "@/components/common/top-loader";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
+// Switzer (Indestructible Type, via Fontshare) is the site-wide font.
+// It is loaded with the <link> tags in <head> below and exposed as --font-switzer in globals.css.
+const SWITZER_CSS =
+  "https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700,800&display=swap";
 
 export async function generateMetadata(): Promise<Metadata> {
   const landingData = await getLandingPageData();
@@ -47,8 +44,11 @@ export default async function RootLayout({
   const faviconUrl = landingData?.systemSettings?.faviconUrl || "/images/fav3.png";
 
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={SWITZER_CSS} />
         <link rel="icon" href={faviconUrl} />
         <link rel="shortcut icon" href={faviconUrl} />
         <link rel="apple-touch-icon" href={faviconUrl} />
@@ -69,7 +69,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="font-poppins font-sans antialiased">
+      <body className="font-sans antialiased">
         <TopLoader />
         <SiteDataProvider
           navbar={landingData?.navbar}

@@ -57,9 +57,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "sans-serif"],
-        display: ["var(--font-inter)", "Inter", "sans-serif"],
-        body: ["var(--font-inter)", "Inter", "sans-serif"],
+        sans: ["var(--font-switzer)", "Switzer", "sans-serif"],
+        display: ["var(--font-switzer)", "Switzer", "sans-serif"],
+        body: ["var(--font-switzer)", "Switzer", "sans-serif"],
       },
       fontSize: {
         "fluid-2xs": ["clamp(0.6875rem, 0.2vw + 0.65rem, 0.75rem)", { lineHeight: "1.4" }], // 11-12px
