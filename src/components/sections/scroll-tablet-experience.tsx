@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -28,8 +28,9 @@ import {
   TabletShowcaseConfig,
 } from "@/data/default-landing-data";
 import { SHOWCASE_PROJECTS, ShowcaseProject } from "@/data/showcase-projects";
-import { TabletFrame } from "@/components/sections/tablet-frame";
+import { DeviceShell, useAutoDevice, DEVICE_VIRTUAL_WIDTH, DeviceType } from "@/components/browser/device-frames";
 import { EmbeddedBrowser } from "@/components/browser/embedded-browser";
+import { BootScreen, PowerOnHand, PowerCursorHome, createPowerSequence, usePowerRefs, PowerRefs } from "@/components/browser/device-power-on";
 import { LiveProjectList } from "@/components/browser/live-project-list";
 import { cn } from "@/lib/utils";
 
@@ -100,6 +101,14 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
   const explorationHeaderRef = useRef<HTMLDivElement>(null);
   const ambientFloorGlowRef = useRef<HTMLDivElement>(null);
   const contactShadowRef = useRef<HTMLDivElement>(null);
+  // Mobile / small-tablet layout refs (image -> live site cross-fade while scrolling)
+  const mobileDeviceRef = useRef<HTMLDivElement>(null);
+  const mobileImageRef = useRef<HTMLDivElement>(null);
+  const mobileBrowserRef = useRef<HTMLDivElement>(null);
+  const didInitialScrollReset = useRef(false);
+  // Power-on animation refs (pointer, ripple, boot screen) for the desktop stage and the mobile layout
+  const desktopPower = usePowerRefs();
+  const mobilePower = usePowerRefs();
 
   // Dynamic Tablet Showcase Configuration State
   const [tabletConfig, setTabletConfig] = useState<TabletShowcaseConfig>(
@@ -127,6 +136,13 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
     SHOWCASE_PROJECTS[0];
 
   const setActiveProject = (p: ShowcaseProject) => setActiveProjectId(p.id);
+
+  // Device preview is fully AUTOMATIC (no switcher):
+  //   phone screens (< 640px)  -> phone frame
+  //   everything else          -> the original tablet frame
+  // It follows the screen live, so rotating a phone or switching the device in Chrome DevTools updates it.
+  const { device: autoDevice, ready: deviceReady, isCompact } = useAutoDevice();
+  const previewDevice: DeviceType = autoDevice;
 
   // The embedded browser only starts loading its first site once the visitor starts scrolling,
   // so the "Connecting to Live Project..." state is actually seen inside the tablet.
@@ -270,7 +286,10 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
       if ("scrollRestoration" in history) {
         history.scrollRestoration = "manual";
       }
-      window.scrollTo(0, 0);
+      if (!didInitialScrollReset.current) {
+        didInitialScrollReset.current = true;
+        window.scrollTo(0, 0);
+      }
     }
 
     const ctx = gsap.context(() => {
@@ -301,6 +320,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           gsap.set(tabletWrapperRef.current.querySelector(".tablet-3d-tilted"), { "--tablet-extrude": 0 });
           activateBrowser();
           gsap.set(developerImageRef.current, { autoAlpha: 0 });
+          gsap.set(desktopPower.boot.current, { autoAlpha: 0 });
           gsap.set(browserScreenRef.current, { autoAlpha: 1, pointerEvents: "auto" });
           gsap.set(projectRailRef.current, { autoAlpha: 1, pointerEvents: "auto", x: 0 });
           gsap.set(explorationHeaderRef.current, { autoAlpha: 1, y: 0 });
@@ -314,8 +334,12 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
         // Explicitly zero the components GSAP would otherwise "inherit" by decomposing the CSS matrix.
         // Without skewX/skewY: 0, a leftover ~1.8deg skewX survived to the final flat pose and made
         // the tablet look sheared/tilted.
+        // Hero starts as the tilted 3D tablet (the desktop stage only ever shows the tablet)
+        const initialPose = TABLET_INITIAL;
+        const initialExtrude = 1;
+
         gsap.set(tabletWrapperRef.current, {
-          ...TABLET_INITIAL,
+          ...initialPose,
           z: 0,
           xPercent: 0,
           yPercent: 0,
@@ -325,7 +349,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
         });
 
         const tabletFrameEl = tabletWrapperRef.current.querySelector<HTMLElement>(".tablet-3d-tilted");
-        if (tabletFrameEl) gsap.set(tabletFrameEl, { "--tablet-extrude": 1 });
+        if (tabletFrameEl) gsap.set(tabletFrameEl, { "--tablet-extrude": initialExtrude });
 
         gsap.set(developerImageRef.current, { autoAlpha: 1 });
         gsap.set(browserScreenRef.current, { autoAlpha: 0 });
@@ -333,6 +357,14 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
         gsap.set(explorationHeaderRef.current, { autoAlpha: 0, y: -15 });
         gsap.set(ambientFloorGlowRef.current, { scale: 1, opacity: 0.5 });
         gsap.set(contactShadowRef.current, { scaleX: 1, opacity: 0.65 });
+
+        // Power-on sequence (pointer clicks the power button -> boot logo -> live website)
+        const power = createPowerSequence({
+          device: previewDevice,
+          refs: desktopPower,
+          browser: browserScreenRef.current,
+          onStart: activateBrowser, // website starts loading when the boot screen dissolves (loading state shows in the device)
+        });
 
         // Master ScrollTrigger timeline with scrub
         const tl = gsap.timeline({
@@ -344,9 +376,11 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
             scrub: 1.1,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            // Start connecting to the first site as soon as the morph begins
+            // Play the power-on once the hero image has started to fade; replay when scrolled back to the top
             onUpdate: (self) => {
-              if (self.progress > 0.06) activateBrowser();
+              const t = self.progress * tl.duration();
+              if (t > 0.4) power.start();
+              else if (t < 0.05) power.reset();
             },
           },
         });
@@ -399,16 +433,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               ease: "power1.inOut",
             },
             0.12
-          )
-          .to(
-            browserScreenRef.current,
-            {
-              autoAlpha: 1,
-              pointerEvents: "auto",
-              duration: 0.25,
-              ease: "power1.inOut",
-            },
-            0.15
           )
           // Reveal Exploration Header & Side Project Rail
           .to(
@@ -475,20 +499,112 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           window.removeEventListener("load", refresh);
         };
       });
+
+      // MOBILE / SMALL TABLET EXPERIENCE (< 1024px)
+      // The device first shows the hero image. While the visitor scrolls it into the middle of the
+      // screen it straightens up and cross-fades into the live website (inside the SAME device frame).
+      mm.add("(max-width: 1023px)", () => {
+        if (!mobileDeviceRef.current || !mobileImageRef.current || !mobileBrowserRef.current) return;
+
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) {
+          activateBrowser();
+          gsap.set(mobileImageRef.current, { autoAlpha: 0 });
+          gsap.set(mobilePower.boot.current, { autoAlpha: 0 });
+          gsap.set(mobileBrowserRef.current, { autoAlpha: 1, pointerEvents: "auto" });
+          return;
+        }
+
+        gsap.set(mobileDeviceRef.current, { transformPerspective: 1000, rotateX: 12, scale: 0.92, transformOrigin: "50% 60%" });
+        gsap.set(mobileImageRef.current, { autoAlpha: 1 });
+
+        const power = createPowerSequence({
+          device: previewDevice,
+          refs: mobilePower,
+          browser: mobileBrowserRef.current,
+          onStart: activateBrowser,
+        });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: mobileDeviceRef.current,
+            start: "top 88%",
+            end: "top 22%",
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              // device is nearly in view -> press the power button; scrolled back up -> reset
+              if (self.progress > 0.4) power.start();
+              else if (self.progress < 0.1) power.reset();
+            },
+          },
+        });
+
+        tl.to(mobileDeviceRef.current, { rotateX: 0, scale: 1, ease: "none", duration: 1 }, 0)
+          .to(mobileImageRef.current, { autoAlpha: 0, ease: "none", duration: 0.35 }, 0.15);
+
+        const refresh = () => ScrollTrigger.refresh();
+        const t = setTimeout(refresh, 150);
+        return () => clearTimeout(t);
+      });
     }, experienceContainerRef);
 
     return () => ctx.revert();
-  }, []);
+    // Rebuilt when the device changes, because the frame (and the layers inside it) is replaced.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [previewDevice, deviceReady]);
+
+  // Image layer + live-website layer shown inside the selected device.
+  // The same markup is used by the pinned desktop stage and by the stacked mobile layout.
+  const renderDeviceLayers = (
+    imageRef: RefObject<HTMLDivElement>,
+    browserRef: RefObject<HTMLDivElement>,
+    browserIsActive: boolean,
+    power: PowerRefs
+  ) => (
+    <>
+      {/* Layer 1: hero image (initial state) */}
+      <div
+        ref={imageRef}
+        className="absolute inset-0 w-full h-full z-10 transition-opacity duration-300 opacity-100"
+        style={{ opacity: 1, visibility: "visible" }}
+      >
+        <img src={imageUrl} alt="Click Point Engineering" className="h-full w-full object-cover object-top" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
+      </div>
+
+      {/* Layer 3: boot screen shown while the device "wakes up" (above the website until it is revealed) */}
+      <BootScreen refs={power} />
+
+      {/* Layer 2: live website browser */}
+      <div
+        ref={browserRef}
+        className={`absolute inset-0 w-full h-full z-10 opacity-0 invisible pointer-events-none ${
+          previewDevice === "phone" ? "pt-8 bg-slate-50 dark:bg-[#0c1020]" : ""
+        }`}
+        style={{ opacity: 0, visibility: "hidden" }}
+      >
+        <EmbeddedBrowser
+          initialUrl={activeProject.liveUrl}
+          activeProjectName={activeProject.name}
+          active={browserIsActive}
+          projects={projectsList}
+          virtualWidth={DEVICE_VIRTUAL_WIDTH[previewDevice]}
+          compact={previewDevice === "phone"}
+        />
+      </div>
+    </>
+  );
 
   return (
     <div
       ref={experienceContainerRef}
-      className="relative w-full overflow-hidden transition-colors duration-300 bg-slate-50 dark:bg-[#0b0d22] text-slate-900 dark:text-slate-100"
+      className="relative w-full overflow-hidden transition-colors duration-300 bg-[#ffffff] dark:bg-[#0b0d22] text-slate-900 dark:text-slate-100"
     >
       {/* Background Graphic Grid */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#0000000a_1px,transparent_1px),linear-gradient(to_bottom,#0000000a_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff0d_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0d_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,#000_60%,transparent_100%)]" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[550px] w-[850px] rounded-full bg-gradient-to-tr from-violet-600/25 via-indigo-600/20 to-blue-500/10 dark:from-violet-600/30 dark:via-indigo-500/20 dark:to-purple-500/15 blur-[130px]" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[550px] w-[850px] rounded-full bg-gradient-to-tr from-violet-500/[0.09] via-indigo-500/[0.06] to-blue-400/[0.03] dark:from-violet-600/30 dark:via-indigo-500/20 dark:to-purple-500/15 blur-[130px]" />
       </div>
 
       {/* ══════════════════════════════════════════════════════════════
@@ -510,6 +626,8 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
                 <TabletBadgeIcon name={tabletConfig?.badgeIcon} className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
                 <span>{tabletConfig?.badge || "Interactive Production Sandbox"}</span>
               </div>
+              {/* mouse pointer that flies to the power button */}
+              <PowerCursorHome refs={desktopPower} />
               <h2 className="section-title text-ink dark:text-white text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight">
                 {tabletConfig?.title || "Explore Deployed"}{" "}
                 <span className="text-violet-600 dark:text-[#f58220] whitespace-nowrap">
@@ -704,41 +822,17 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
                 aria-hidden="true"
               />
 
-              {/* Tablet Unibody Titanium Hardware Frame */}
-              <TabletFrame
-                className="tablet-3d-tilted shadow-2xl"
-                aspectRatio="aspect-[16/10]"
-                showCamera={true}
-                showButtons={true}
+              {/* Device frame (tablet; phone frames are used only in the mobile layout) holding the hero image and the live site */}
+              <DeviceShell
+                device={previewDevice}
+                frameClassName="tablet-3d-tilted shadow-2xl"
+                tabletAspect="aspect-[16/10]"
+                showButtons
               >
-                {/* Layer 1: Original Developer Photo (Phase 1 Initial State) */}
-                <div
-                  ref={developerImageRef}
-                  className="absolute inset-0 w-full h-full z-10 transition-opacity duration-300 opacity-100"
-                  style={{ opacity: 1, visibility: "visible" }}
-                >
-                  <img
-                    src={imageUrl}
-                    alt="Click Point Engineering"
-                    className="h-full w-full object-cover object-top"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
-                </div>
-
-                {/* Layer 2: Interactive iPad Web Browser (Phase 2 & 3 Exploration State) */}
-                <div
-                  ref={browserScreenRef}
-                  className="absolute inset-0 w-full h-full z-10 opacity-0 invisible pointer-events-none"
-                  style={{ opacity: 0, visibility: "hidden" }}
-                >
-                  <EmbeddedBrowser
-                    initialUrl={activeProject.liveUrl}
-                    activeProjectName={activeProject.name}
-                    active={browserActive}
-                    projects={projectsList}
-                  />
-                </div>
-              </TabletFrame>
+                {renderDeviceLayers(developerImageRef, browserScreenRef, browserActive && !isCompact, desktopPower)}
+              </DeviceShell>
+              {/* Power button anchor + flying pointer */}
+              <PowerOnHand device={previewDevice} refs={desktopPower} />
             </div>
           </div>
           </div>
@@ -792,6 +886,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               <TabletBadgeIcon name={tabletConfig?.badgeIcon} className="h-3 w-3 text-violet-600 dark:text-violet-300" />
               <span>{tabletConfig?.badge || "Interactive Production Sandbox"}</span>
             </div>
+            <PowerCursorHome refs={mobilePower} />
             <h3 className="section-title text-xl font-bold text-slate-900 dark:text-white">
               {tabletConfig?.title || "Explore Deployed"}{" "}
               <span className="text-violet-600 dark:text-[#f58220]">
@@ -803,19 +898,28 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
             </p>
           </div>
 
-          <div className="relative w-full max-w-[620px] mx-auto">
-            <TabletFrame
-              aspectRatio="aspect-[16/11]"
-              showCamera={true}
-              showButtons={false}
-              className="shadow-xl"
-            >
-              <EmbeddedBrowser
-                initialUrl={activeProject.liveUrl}
-                activeProjectName={activeProject.name}
-                projects={projectsList}
-              />
-            </TabletFrame>
+          <div
+            ref={mobileDeviceRef}
+            className={`relative w-full mx-auto will-change-transform ${
+              previewDevice === "phone" ? "max-w-[300px]" : "max-w-[620px]"
+            }`}
+          >
+            {!deviceReady ? (
+              <div className="aspect-[16/11] w-full animate-pulse rounded-[28px] bg-slate-200/70 dark:bg-white/5" />
+            ) : (
+              <>
+                <DeviceShell
+                  device={previewDevice}
+                  frameClassName="shadow-xl"
+                  tabletAspect="aspect-[4/3]"
+                  showButtons
+                >
+                  {renderDeviceLayers(mobileImageRef, mobileBrowserRef, browserActive && isCompact, mobilePower)}
+                </DeviceShell>
+                {/* Power button anchor + flying pointer */}
+                <PowerOnHand device={previewDevice} refs={mobilePower} />
+              </>
+            )}
           </div>
         </div>
 

@@ -14,6 +14,8 @@ interface BrowserToolbarProps {
   onReload: () => void;
   onNavigate: (url: string) => void;
   className?: string;
+  /** Phone mode: hides the forward and open-in-new-tab buttons so the address bar has room */
+  compact?: boolean;
 }
 
 export function BrowserToolbar({
@@ -26,6 +28,7 @@ export function BrowserToolbar({
   onReload,
   onNavigate,
   className,
+  compact = false,
 }: BrowserToolbarProps) {
   return (
     <div
@@ -54,7 +57,7 @@ export function BrowserToolbar({
       </button>
 
       {/* 2. Forward Navigation Button */}
-      <button
+      {!compact && <button
         type="button"
         onClick={onForward}
         disabled={!canGoForward}
@@ -67,7 +70,7 @@ export function BrowserToolbar({
         )}
       >
         <ChevronRight className="h-4 w-4" />
-      </button>
+      </button>}
 
       {/* 3. Reload Button */}
       <button
@@ -88,7 +91,7 @@ export function BrowserToolbar({
       />
 
       {/* 5. Open in New Tab Button */}
-      {(() => {
+      {!compact && (() => {
         const externalHref = currentUrl.startsWith("search://")
           ? `https://www.google.com/search?q=${encodeURIComponent(decodeURIComponent(currentUrl.replace("search://", "")))}`
           : currentUrl;

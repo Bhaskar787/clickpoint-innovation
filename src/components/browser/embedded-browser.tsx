@@ -19,6 +19,10 @@ interface EmbeddedBrowserProps {
   active?: boolean;
   /** Projects from the CMS, used for the "alternative projects" shortcuts on the blocked screen */
   projects?: PreviewProject[];
+  /** Width in px the site is rendered at before being scaled to fit the device screen (phone 390, tablet 1024, laptop 1150) */
+  virtualWidth?: number;
+  /** Phone mode: slimmer toolbar */
+  compact?: boolean;
 }
 
 export function EmbeddedBrowser({
@@ -28,6 +32,8 @@ export function EmbeddedBrowser({
   className,
   active = true,
   projects,
+  virtualWidth = 1150,
+  compact = false,
 }: EmbeddedBrowserProps) {
   // Navigation stack state
   const [historyStack, setHistoryStack] = useState<string[]>([initialUrl]);
@@ -47,8 +53,8 @@ export function EmbeddedBrowser({
   const loadTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const minLoadTimerRef = useRef<NodeJS.Timeout | null>(null);
   const loadStartRef = useRef<number>(0);
-  // Keep the first loading state on screen at least this long so it is actually seen while scrolling
-  const minLoadMsRef = useRef<number>(active ? 0 : 1400);
+  // Keep the first loading state on screen at least this long so it is clearly seen after the device powers on
+  const minLoadMsRef = useRef<number>(900);
 
   // Simulated progress bar (the real load progress of a cross-origin iframe is not observable)
   const [progress, setProgress] = useState(12);
@@ -236,10 +242,10 @@ export function EmbeddedBrowser({
 
   // Virtual Desktop Resolution: 1150px
   // Prevents websites from blowing up mobile elements and makes layouts look properly scaled
-  const targetVirtualWidth = 1150;
+  const targetVirtualWidth = virtualWidth;
   const scale =
     viewportSize.width > 0
-      ? Math.min(1, Math.max(0.4, viewportSize.width / targetVirtualWidth))
+      ? Math.min(1, Math.max(0.3, viewportSize.width / targetVirtualWidth))
       : 0.65;
   const scaledWidth = viewportSize.width > 0 ? targetVirtualWidth : "100%";
   const scaledHeight =
@@ -260,6 +266,7 @@ export function EmbeddedBrowser({
         canGoForward={historyIndex < historyStack.length - 1}
         onBack={handleBack}
         onForward={handleForward}
+        compact={compact}
         onReload={handleReload}
         onNavigate={handleNavigate}
       />
@@ -322,7 +329,7 @@ export function EmbeddedBrowser({
             )}
 
             {/* Subtle Zoom & Resolution Status Pill in corner */}
-            {viewportSize.width > 0 && (
+            {viewportSize.width > 0 && !compact && (
               <div className="absolute bottom-2.5 right-3 z-20 pointer-events-none opacity-60 hover:opacity-100 transition-opacity">
                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-medium text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-black/70 backdrop-blur-xs border border-slate-200/80 dark:border-white/10 shadow-2xs">
                   <span>Pro View</span>
