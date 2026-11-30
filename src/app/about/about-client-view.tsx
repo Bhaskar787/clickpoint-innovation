@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  ChevronLeft,
   ChevronRight,
   CheckCircle2,
   Building2,
@@ -69,40 +68,12 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
     setSelectedMember(null);
   }, [selectedMember]);
 
-  const handleSelectMember = useCallback((member: any) => {
-    setSelectedMember(member);
-    const cardEl = document.getElementById(`team-card-${member.id}`);
-    if (cardEl) {
-      const rect = cardEl.getBoundingClientRect();
-      setOriginRect({
-        x: rect.left + rect.width / 2,
-        y: rect.top + rect.height / 2,
-        width: rect.width,
-        height: rect.height,
-      });
-    }
-  }, []);
-
   useEffect(() => {
     if (selectedMember) {
       document.body.style.overflow = "hidden";
       const onKeyDown = (e: KeyboardEvent) => {
         if (e.key === "Escape") {
           handleClose();
-        } else if (e.key === "ArrowLeft") {
-          const team = content.leadership?.team || [];
-          if (team.length > 0) {
-            const idx = team.findIndex((m: any) => m.id === selectedMember.id);
-            const newIdx = (idx - 1 + team.length) % team.length;
-            handleSelectMember(team[newIdx]);
-          }
-        } else if (e.key === "ArrowRight") {
-          const team = content.leadership?.team || [];
-          if (team.length > 0) {
-            const idx = team.findIndex((m: any) => m.id === selectedMember.id);
-            const newIdx = (idx + 1) % team.length;
-            handleSelectMember(team[newIdx]);
-          }
         }
       };
       window.addEventListener("keydown", onKeyDown);
@@ -113,7 +84,7 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
     } else {
       document.body.style.overflow = "";
     }
-  }, [selectedMember, content.leadership?.team, handleClose, handleSelectMember]);
+  }, [selectedMember, handleClose]);
 
   const originAnim = (() => {
     if (!originRect || typeof window === "undefined") {
@@ -549,38 +520,6 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
                         {selectedMember.name}
                       </h3>
                     </div>
-
-                    {/* Prev/Next Navigation Controls */}
-                    {content.leadership?.team?.length > 1 && (
-                      <>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            const team = content.leadership.team;
-                            const idx = team.findIndex((m: any) => m.id === selectedMember.id);
-                            const newIdx = (idx - 1 + team.length) % team.length;
-                            handleSelectMember(team[newIdx]);
-                          }}
-                          aria-label="Previous leader"
-                          className="absolute left-3 top-1/2 -translate-y-1/2 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-sm bg-slate-900/80 hover:bg-slate-900 text-white backdrop-blur-md border border-white/20 transition-all shadow-md"
-                        >
-                          <ChevronLeft className="h-5 w-5" />
-                        </button>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            const team = content.leadership.team;
-                            const idx = team.findIndex((m: any) => m.id === selectedMember.id);
-                            const newIdx = (idx + 1) % team.length;
-                            handleSelectMember(team[newIdx]);
-                          }}
-                          aria-label="Next leader"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-sm bg-slate-900/80 hover:bg-slate-900 text-white backdrop-blur-md border border-white/20 transition-all shadow-md"
-                        >
-                          <ChevronRight className="h-5 w-5" />
-                        </button>
-                      </>
-                    )}
                   </div>
 
                   {/* Right Column: Clean Detail Panel (~32% on Desktop, matching Broadway Infosys) */}
@@ -601,61 +540,10 @@ export default function AboutClientView({ initialContent, journeyContent }: Abou
                       <p className="mt-0.5 text-xs sm:text-sm font-semibold text-violet-600 dark:text-violet-400">
                         {selectedMember.role}
                       </p>
-                      <p className="mt-1 text-[11px] font-medium text-slate-400">
-                        {(() => {
-                          const team = content.leadership?.team || [];
-                          const idx = team.findIndex((m: any) => m.id === selectedMember.id);
-                          return `${idx >= 0 ? idx + 1 : 1} of ${team.length} Team Members`;
-                        })()}
-                      </p>
                     </div>
 
                     {/* Scrollable Details Body */}
                     <div className="p-5 sm:p-6 overflow-y-auto space-y-5 text-left flex-1">
-                      {/* Team Roster Thumbnails (Broadway Infosys Gallery Style) */}
-                      {content.leadership?.team?.length > 1 && (
-                        <div>
-                          <h5 className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5">
-                            Team Members
-                          </h5>
-                          <div className="grid grid-cols-3 gap-2">
-                            {content.leadership.team.map((m: any) => {
-                              const isCurrent = m.id === selectedMember.id;
-                              return (
-                                <button
-                                  key={m.id}
-                                  type="button"
-                                  onClick={() => handleSelectMember(m)}
-                                  title={m.name}
-                                  className={`group/thumb relative aspect-square overflow-hidden rounded-xs border transition-all text-left ${
-                                    isCurrent
-                                      ? "border-violet-600 ring-2 ring-violet-600/40 dark:ring-violet-400/50 scale-[1.02]"
-                                      : "border-slate-200/80 dark:border-white/[0.08] opacity-70 hover:opacity-100 hover:border-violet-400"
-                                  }`}
-                                >
-                                  {m.imageUrl && m.imageUrl.trim() !== "" ? (
-                                    <img
-                                      src={m.imageUrl}
-                                      alt={m.name}
-                                      className="h-full w-full object-cover object-top"
-                                    />
-                                  ) : (
-                                    <div className="h-full w-full bg-violet-600 flex items-center justify-center text-white text-xs font-bold">
-                                      {getInitials(m.name)}
-                                    </div>
-                                  )}
-                                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-1">
-                                    <p className="text-[9px] font-bold text-white truncate text-center">
-                                      {m.name.split(" ")[0]}
-                                    </p>
-                                  </div>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
-
                       {/* Professional Background */}
                       {selectedMember.bio && (
                         <div className="pt-2">
