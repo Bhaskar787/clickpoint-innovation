@@ -6,6 +6,7 @@ import { ArrowRight, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_LANDING_DATA } from "@/data/default-landing-data";
 import { useSiteData } from "@/components/common/theme-provider";
+import Link from "next/link";
 
 const CTA_CACHE_KEY = "clickpoint_cta_cache_v2";
 
@@ -100,14 +101,14 @@ export default function CtaSection({ initialData }: CtaSectionProps = {}) {
 
             {/* Dynamic Action Buttons (44px height, 6px radius, 12px gap) */}
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a href={ctaData.buttonLink || "/contact"} className="w-full sm:w-auto">
+              <Link href={ctaData.buttonLink || "/contact"} className="w-full sm:w-auto">
                 <Button size="default" className="group w-full sm:w-auto h-11 px-6 rounded-sm font-semibold shadow-sm transition-all">
                   <span>{ctaData.buttonText || "Schedule Technical Consultation"}</span>
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Button>
-              </a>
+              </Link>
 
-              <a href={ctaData.secondaryButtonLink || "/case-studies"} className="w-full sm:w-auto">
+              <Link href={ctaData.secondaryButtonLink || "/case-studies"} className="w-full sm:w-auto">
                 <Button
                   variant="outline"
                   size="default"
@@ -115,7 +116,7 @@ export default function CtaSection({ initialData }: CtaSectionProps = {}) {
                 >
                   <span>{ctaData.secondaryButtonText || "Explore Case Studies"}</span>
                 </Button>
-              </a>
+              </Link>
             </div>
           </div>
         </motion.div>

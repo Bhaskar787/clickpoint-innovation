@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -39,29 +40,51 @@ export function BrandArrowGlyph({ className, style }: { className?: string; styl
 
 export const BRAND_CURSOR_CLASS = "cp-brand-cursor";
 const BRAND_CURSOR_STYLE_ID = "cp-brand-cursor-style";
-export const BRAND_CURSOR_SIZE = { w: 36, h: 36 }; // CSS px, a little bigger than a system cursor
+// CSS px. Kept at 32: Chrome refuses custom cursors larger than 32 x 32 whenever they would touch the edge of the
+// page (near the bottom / right of the window) and silently falls back to the default arrow.
+export const BRAND_CURSOR_SIZE = { w: 32, h: 32 };
 
+/**
+ * The cursor is drawn as a PNG bitmap (not an SVG data-URI). Chrome decodes SVG cursors asynchronously, so right after a
+ * click (page changes under the mouse) it has nothing to draw and the cursor vanishes until the mouse moves.
+ * A bitmap is ready instantly. Path2D draws the same arrow synchronously, so no image has to load first.
+ */
 function cursorUrl(scale: number) {
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${BRAND_CURSOR_SIZE.w * scale}" height="${BRAND_CURSOR_SIZE.h * scale}" viewBox="0 0 24 24">` +
-    // soft dark halo so the pointer also reads on light backgrounds
-    `<path d="${CURSOR_PATH}" fill="rgba(15,23,42,0.28)" stroke="rgba(15,23,42,0.28)" stroke-width="2.4" stroke-linejoin="round"/>` +
-    `<path d="${CURSOR_PATH}" fill="${BRAND_ORANGE}" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>` +
-    `</svg>`;
-  return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+  const canvas = document.createElement("canvas");
+  canvas.width = BRAND_CURSOR_SIZE.w * scale;
+  canvas.height = BRAND_CURSOR_SIZE.h * scale;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return "";
+  ctx.scale(canvas.width / 24, canvas.height / 24);
+  const path = new Path2D(CURSOR_PATH);
+  ctx.lineJoin = "round";
+  // soft dark halo so the pointer also reads on light backgrounds
+  ctx.fillStyle = "rgba(15,23,42,0.28)";
+  ctx.strokeStyle = "rgba(15,23,42,0.28)";
+  ctx.lineWidth = 2.4;
+  ctx.fill(path);
+  ctx.stroke(path);
+  // brand arrow with white edge
+  ctx.fillStyle = BRAND_ORANGE;
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 1.2;
+  ctx.fill(path);
+  ctx.stroke(path);
+  return `url("${canvas.toDataURL("image/png")}")`;
 }
 
 export function isBrandCursorActive() {
   return typeof document !== "undefined" && document.documentElement.classList.contains(BRAND_CURSOR_CLASS);
 }
 
-/** Turns the visitor's real mouse cursor into the Click Point pointer (until the page is reloaded). */
+/** Turns the visitor's real mouse cursor into the Click Point pointer (the site applies it permanently through <BrandCursorKeeper/>). */
 export function applyBrandCursor() {
   if (typeof document === "undefined") return;
 
   if (!document.getElementById(BRAND_CURSOR_STYLE_ID)) {
     const x1 = cursorUrl(1);
     const x2 = cursorUrl(2);
+    if (!x1 || !x2) return;
     const hot = `${Math.round(CURSOR_TIP.x * BRAND_CURSOR_SIZE.w)} ${Math.round(CURSOR_TIP.y * BRAND_CURSOR_SIZE.h)}`; // tip (top-left corner)
     const style = document.createElement("style");
     style.id = BRAND_CURSOR_STYLE_ID;
@@ -77,6 +100,37 @@ html.${BRAND_CURSOR_CLASS} :is(input, textarea, [contenteditable="true"]) { curs
     document.head.appendChild(style);
   }
   document.documentElement.classList.add(BRAND_CURSOR_CLASS);
+}
+
+/**
+ * Makes the Click Point pointer the mouse cursor of the public website, permanently (no click needed).
+ * - mouse devices only (touch screens have no cursor)
+ * - not in the admin dashboard, which keeps the normal system cursor
+ * - re-added if anything removes the class from <html>
+ * Mounted once in the root layout.
+ */
+export function BrandCursorKeeper() {
+  const pathname = usePathname();
+  const enabled = !pathname?.startsWith("/admin");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (!enabled || !hasMouse) {
+      root.classList.remove(BRAND_CURSOR_CLASS);
+      return;
+    }
+
+    applyBrandCursor();
+    const observer = new MutationObserver(() => {
+      if (!root.classList.contains(BRAND_CURSOR_CLASS)) root.classList.add(BRAND_CURSOR_CLASS);
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, [enabled]);
+
+  return null;
 }
 
 interface ScrollArrowProps {

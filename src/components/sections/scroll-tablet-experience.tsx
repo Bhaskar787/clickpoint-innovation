@@ -34,6 +34,7 @@ import { EmbeddedBrowser } from "@/components/browser/embedded-browser";
 import { BootScreen, PowerOnHand, PowerCursorHome, createPowerSequence, usePowerRefs, PowerRefs } from "@/components/browser/device-power-on";
 import { LiveProjectList } from "@/components/browser/live-project-list";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -694,17 +695,17 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
-              <a href={currentHero.primaryCtaLink || "/contact"}>
-                <Button variant="primary" size="default" className="rounded-sm shadow-xs font-semibold gap-2">
-                  <span>{currentHero.primaryCtaText || "Schedule Consultation"}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </a>
-              <a href={currentHero.secondaryCtaLink || "/case-studies"}>
+         <Link href={currentHero.primaryCtaLink || "/contact"}>
+  <Button variant="primary" size="default" className="rounded-sm shadow-xs font-semibold gap-2">
+    <span>{currentHero.primaryCtaText || "Schedule Consultation"}</span>
+    <ArrowRight className="h-4 w-4" />
+  </Button>
+</Link>
+              <Link href={currentHero.secondaryCtaLink || "/case-studies"}>
                 <Button variant="outline" size="default" className="rounded-sm font-semibold">
                   <span>{currentHero.secondaryCtaText || "Explore Our Work"}</span>
                 </Button>
-              </a>
+              </Link>
             </div>
 
             {/* Instant Estimator Widget */}

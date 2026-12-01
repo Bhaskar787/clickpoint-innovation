@@ -4,6 +4,7 @@ import { ChatbotWidget } from "@/components/common/chatbot-widget";
 import { Toaster } from "sonner";
 import { getChatbotServerData, getLandingPageData } from "@/server/actions/landing";
 import TopLoader from "@/components/common/top-loader";
+import { BrandCursorKeeper } from "@/components/common/brand-arrow";
 import "./globals.css";
 
 // Switzer (Indestructible Type, via Fontshare) is the site-wide font.
@@ -71,6 +72,7 @@ export default async function RootLayout({
       </head>
       <body className="font-sans antialiased">
         <TopLoader />
+        <BrandCursorKeeper />
         <SiteDataProvider
           navbar={landingData?.navbar}
           footer={landingData?.footer || landingData?.footerData}

@@ -31,6 +31,7 @@ import {
   ChevronRight,
   ChevronDown,
 } from "lucide-react";
+import { TbMessageChatbotFilled } from "react-icons/tb";
 import { toast } from "sonner";
 import { ChatNode, ChatReply } from "@/data/chatbot-data";
 
@@ -478,7 +479,7 @@ export default function ChatbotEditor({ sectionId, onCloseSection }: ChatbotEdit
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131927] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 font-bold">
-            <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />
+            <TbMessageChatbotFilled className="h-5 w-5 sm:h-6 sm:w-6" />
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
