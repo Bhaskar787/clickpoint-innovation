@@ -35,19 +35,351 @@ import { BootScreen, PowerOnHand, PowerCursorHome, createPowerSequence, usePower
 import { LiveProjectList } from "@/components/browser/live-project-list";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { ShowcaseBadgeIcon } from "@/components/ui/showcase-badge-icon";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-// useLayoutEffect runs before the browser paints (no visible jump); fall back to
-// useEffect on the server to avoid React's SSR warning.
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-// Single source of truth for the tablet's starting pose.
-// IMPORTANT: GSAP composes transforms as translate -> rotateZ -> rotateY -> rotateX -> scale.
-// The old CSS string used a different order (scale -> rotateX -> rotateY -> rotateZ), which
-// produces a *different* matrix, so the tablet visibly snapped when GSAP took over after hydration.
+/* ============================================================================
+   HERO SHOWCASE BADGES  (Admin -> Hero Section -> Hero Right Media Showcase)
+   - Top-left badge: stays BEHIND the tablet (z-10) and slides out upward.
+   - Bottom-right badge: travels BEHIND the tablet (z-10) down under the bottom
+     bezel, then hands off to a FRONT layer (z-30) that arcs up & forward to
+     overlap the bottom-right corner cleanly.
+   ============================================================================ */
+const HERO_BADGE_CSS = `
+@keyframes hero-badge-float-top {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+@keyframes hero-badge-float-bottom {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 6px, 0); }
+}
+.hero-badge-float-top { animation: hero-badge-float-top 6s ease-in-out infinite; }
+.hero-badge-float-bottom { animation: hero-badge-float-bottom 6.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge-float-top, .hero-badge-float-bottom { animation: none; }
+}
+`;
+
+const heroBadgeIntroStatus: Record<string, "playing" | "done"> = {};
+const HERO_BADGE_HIDDEN_STYLE = { opacity: 0, visibility: "hidden" as const };
+
+function HeroBadgeChipView({
+  label,
+  value,
+  tone,
+  icon,
+  className,
+}: {
+  label?: string;
+  value: string;
+  tone: "live" | "ai";
+  icon?: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-3 rounded-2xl border p-2.5 pr-4 backdrop-blur-xl",
+        "border-slate-200/80 bg-white/95 shadow-[0_20px_44px_-12px_rgba(79,70,229,0.28)]",
+        "dark:border-white/15 dark:bg-[#141737]/95 dark:shadow-[0_20px_44px_-12px_rgba(0,0,0,0.85)]",
+        className
+      )}
+    >
+      <span
+        className={cn(
+          "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white",
+          tone === "live"
+            ? "bg-gradient-to-br from-emerald-400 to-teal-600 shadow-[0_6px_14px_-4px_rgba(16,185,129,0.6)]"
+            : "bg-gradient-to-br from-violet-500 to-indigo-600 shadow-[0_6px_14px_-4px_rgba(99,102,241,0.6)]"
+        )}
+      >
+        <ShowcaseBadgeIcon
+          name={icon}
+          fallback={tone === "live" ? "activity" : "sparkles"}
+          className="h-4 w-4"
+        />
+        {tone === "live" && (
+          <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500 dark:border-[#141737]" />
+          </span>
+        )}
+      </span>
+      <span className="min-w-0 leading-tight">
+        {label && (
+          <span className="block text-[11px] font-medium text-slate-600 dark:text-slate-300">
+            {label}
+          </span>
+        )}
+        <span className="block truncate text-[14px] font-bold text-slate-900 dark:text-white">
+          {value}
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/** Bottom-right badge: slides down behind the tablet (under-edge) then hands off to a front arc that overlaps the corner. */
+function BottomRightWrapAroundBadge({
+  hero,
+  ready,
+}: {
+  hero: any;
+  ready: boolean;
+}) {
+  const id = "bottom-right";
+  const brValue = hero?.showcaseBadgeBottomRight?.trim();
+  const backOuterRef = useRef<HTMLDivElement>(null);
+  const frontOuterRef = useRef<HTMLDivElement>(null);
+  const frontFloatRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!brValue) return;
+    const backEl = backOuterRef.current;
+    const frontEl = frontOuterRef.current;
+    if (!backEl || !frontEl) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (heroBadgeIntroStatus[id] === "done" || reduced) {
+      heroBadgeIntroStatus[id] = "done";
+      gsap.set(backEl, { autoAlpha: 0 });
+      gsap.set(frontEl, { autoAlpha: 1, x: 0, y: 0, scale: 1, rotateZ: 0 });
+      frontFloatRef.current?.classList.add("hero-badge-float-bottom");
+      return;
+    }
+    if (!ready) return;
+
+    heroBadgeIntroStatus[id] = "playing";
+    gsap.set(backEl, { autoAlpha: 0, x: -22, y: -26, scale: 0.86, rotateZ: 3 });
+    gsap.set(frontEl, { autoAlpha: 0, x: 10, y: 34, scale: 0.94, rotateZ: 2 });
+
+    const tl = gsap.timeline({ delay: 0.48 });
+
+    // 1. Slide down behind the tablet toward the bottom edge
+    tl.to(backEl, {
+      autoAlpha: 1,
+      x: 10,
+      y: 34,
+      scale: 0.94,
+      rotateZ: 2,
+      duration: 0.48,
+      ease: "power2.inOut",
+    })
+      // 2. Seamless handoff at the bottom lip: back fades out as front appears over the lower edge
+      .set(backEl, { autoAlpha: 0 })
+      .set(frontEl, { autoAlpha: 1 })
+      // 3. Arc up & forward in front of the tablet to overlap the bottom-right corner
+      .to(frontEl, {
+        x: 0,
+        y: 0,
+        scale: 1,
+        rotateZ: 0,
+        duration: 0.56,
+        ease: "back.out(1.4)",
+        onComplete: () => {
+          heroBadgeIntroStatus[id] = "done";
+          frontFloatRef.current?.classList.add("hero-badge-float-bottom");
+        },
+      });
+
+    return () => {
+      tl.kill();
+    };
+  }, [ready, brValue]);
+
+  if (!brValue) return null;
+
+  const chip = (
+    <HeroBadgeChipView
+      tone="ai"
+      icon={hero?.showcaseBadgeBottomRightIcon}
+      label={hero?.showcaseBadgeBottomRightLabel}
+      value={brValue}
+    />
+  );
+
+  return (
+    <>
+      {/* Behind-the-tablet pass (z-10) */}
+      <div className="hero-showcase-badge-layer pointer-events-none absolute inset-0 z-10 hidden pt-20 pb-12 lg:block">
+        <div className="container mx-auto flex h-full items-center justify-end px-4 sm:px-6 lg:px-8">
+          <div className="relative aspect-[16/10] w-full lg:max-w-[660px] xl:max-w-[760px] 2xl:max-w-[820px]">
+            <div
+              className="absolute left-1/2 top-1/2 h-[68%] w-[68%]"
+              style={{
+                transform: `translate(calc(-50% + ${TABLET_INITIAL.x}px), calc(-50% + ${TABLET_INITIAL.y}px))`,
+              }}
+            >
+              <div className="absolute -bottom-[24px] -right-[16px]">
+                <div ref={backOuterRef} style={HERO_BADGE_HIDDEN_STYLE} className="will-change-transform">
+                  {chip}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Front-of-tablet overlapping finish (z-30) */}
+      <div className="hero-showcase-badge-layer pointer-events-none absolute inset-0 z-30 hidden pt-20 pb-12 lg:block">
+        <div className="container mx-auto flex h-full items-center justify-end px-4 sm:px-6 lg:px-8">
+          <div className="relative aspect-[16/10] w-full lg:max-w-[660px] xl:max-w-[760px] 2xl:max-w-[820px]">
+            <div
+              className="absolute left-1/2 top-1/2 h-[68%] w-[68%]"
+              style={{
+                transform: `translate(calc(-50% + ${TABLET_INITIAL.x}px), calc(-50% + ${TABLET_INITIAL.y}px))`,
+              }}
+            >
+              <div className="absolute -bottom-[24px] -right-[16px]">
+                <div ref={frontOuterRef} style={HERO_BADGE_HIDDEN_STYLE} className="will-change-transform">
+                  <div ref={frontFloatRef}>{chip}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** Top-left badge: rises out from behind the tablet's top edge, then hands off to a front layer (z-30) that drops down and forward to overlap the top-left corner. */
+function TopLeftBadgeLayer({ hero, ready }: { hero: any; ready: boolean }) {
+  const id = "top-left";
+  const tlValue = hero?.showcaseBadgeTopLeft?.trim();
+  const backOuterRef = useRef<HTMLDivElement>(null);
+  const frontOuterRef = useRef<HTMLDivElement>(null);
+  const frontFloatRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!tlValue) return;
+    const backEl = backOuterRef.current;
+    const frontEl = frontOuterRef.current;
+    if (!backEl || !frontEl) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (heroBadgeIntroStatus[id] === "done" || reduced) {
+      heroBadgeIntroStatus[id] = "done";
+      gsap.set(backEl, { autoAlpha: 0 });
+      gsap.set(frontEl, { autoAlpha: 1, x: 0, y: 0, scale: 1, rotateZ: 0 });
+      frontFloatRef.current?.classList.add("hero-badge-float-top");
+      return;
+    }
+    if (!ready) return;
+
+    heroBadgeIntroStatus[id] = "playing";
+    // Start fully tucked BEHIND the tablet (pushed down into the tablet area, hidden by it)
+    gsap.set(backEl, { autoAlpha: 1, x: 8, y: 64, scale: 0.88, rotateZ: 2 });
+    gsap.set(frontEl, { autoAlpha: 0, x: -6, y: -34, scale: 0.96, rotateZ: -2 });
+
+    const tl = gsap.timeline({ delay: 0.4 });
+
+    // 1. Rise out from behind the tablet's top edge, up into the open space above it
+    tl.to(backEl, {
+      x: -6,
+      y: -34,
+      scale: 0.96,
+      rotateZ: -2,
+      duration: 0.55,
+      ease: "power2.out",
+    })
+      // 2. Seamless handoff at the apex: back copy hides, front copy takes over in the same spot
+      .set(backEl, { autoAlpha: 0 })
+      .set(frontEl, { autoAlpha: 1 })
+      // 3. Drop down & forward IN FRONT of the tablet, landing on the top-left corner
+      .to(frontEl, {
+        x: 0,
+        y: 0,
+        scale: 1,
+        rotateZ: 0,
+        duration: 0.6,
+        ease: "back.out(1.5)",
+        onComplete: () => {
+          heroBadgeIntroStatus[id] = "done";
+          frontFloatRef.current?.classList.add("hero-badge-float-top");
+        },
+      });
+
+    return () => {
+      tl.kill();
+    };
+  }, [ready, tlValue]);
+
+  if (!tlValue) return null;
+
+  const chip = (
+    <HeroBadgeChipView
+      tone="live"
+      icon={hero?.showcaseBadgeTopLeftIcon}
+      label={hero?.showcaseBadgeTopLeftLabel}
+      value={tlValue}
+    />
+  );
+
+  const renderLayer = (zClass: string, inner: React.ReactNode) => (
+    <div
+      className={cn(
+        "hero-showcase-badge-layer pointer-events-none absolute inset-0 hidden pt-20 pb-12 lg:block",
+        zClass
+      )}
+    >
+      <div className="container mx-auto flex h-full items-center justify-end px-4 sm:px-6 lg:px-8">
+        <div className="relative aspect-[16/10] w-full lg:max-w-[660px] xl:max-w-[760px] 2xl:max-w-[820px]">
+          <div
+            className="absolute left-1/2 top-1/2 h-[68%] w-[68%]"
+            style={{
+              transform: `translate(calc(-50% + ${TABLET_INITIAL.x}px), calc(-50% + ${TABLET_INITIAL.y}px))`,
+            }}
+          >
+            <div className="absolute -top-[40px] left-[2%]">{inner}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Behind-the-tablet pass (z-10) */}
+      {renderLayer(
+        "z-10",
+        <div ref={backOuterRef} style={HERO_BADGE_HIDDEN_STYLE} className="will-change-transform">
+          {chip}
+        </div>
+      )}
+
+      {/* Front-of-tablet overlapping finish (z-30) */}
+      {renderLayer(
+        "z-30",
+        <div ref={frontOuterRef} style={HERO_BADGE_HIDDEN_STYLE} className="will-change-transform">
+          <div ref={frontFloatRef}>{chip}</div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Mobile / small tablets: both badges in one static row under the device. */
+function HeroShowcaseBadgesRow({ hero }: { hero: any }) {
+  const tlValue = hero?.showcaseBadgeTopLeft?.trim();
+  const brValue = hero?.showcaseBadgeBottomRight?.trim();
+  if (!tlValue && !brValue) return null;
+  return (
+    <div className="mx-auto flex max-w-[620px] flex-wrap gap-3">
+      {tlValue && <HeroBadgeChipView tone="live" icon={hero?.showcaseBadgeTopLeftIcon} label={hero?.showcaseBadgeTopLeftLabel} value={tlValue} />}
+      {brValue && <HeroBadgeChipView tone="ai" icon={hero?.showcaseBadgeBottomRightIcon} label={hero?.showcaseBadgeBottomRightLabel} value={brValue} />}
+    </div>
+  );
+}
+
 const TABLET_INITIAL = { x: 105, y: 0, scale: 0.68, rotateX: 12, rotateY: -16, rotateZ: 2.5 };
 const TABLET_INITIAL_CSS = `translate3d(${TABLET_INITIAL.x}px, ${TABLET_INITIAL.y}px, 0px) rotate(${TABLET_INITIAL.rotateZ}deg) rotateY(${TABLET_INITIAL.rotateY}deg) rotateX(${TABLET_INITIAL.rotateX}deg) scale(${TABLET_INITIAL.scale})`;
 
@@ -91,33 +423,27 @@ interface ScrollTabletExperienceProps {
 }
 
 export default function ScrollTabletExperience({ initialData, initialTabletData }: ScrollTabletExperienceProps = {}) {
-  // GSAP Container & Animation Element Refs
   const experienceContainerRef = useRef<HTMLDivElement>(null);
   const pinStageRef = useRef<HTMLDivElement>(null);
   const heroLeftRef = useRef<HTMLDivElement>(null);
   const tabletWrapperRef = useRef<HTMLDivElement>(null);
   const developerImageRef = useRef<HTMLDivElement>(null);
   const browserScreenRef = useRef<HTMLDivElement>(null);
-  const browserExplorationStageRef = useRef<HTMLDivElement>(null);
   const projectRailRef = useRef<HTMLDivElement>(null);
   const explorationHeaderRef = useRef<HTMLDivElement>(null);
   const ambientFloorGlowRef = useRef<HTMLDivElement>(null);
   const contactShadowRef = useRef<HTMLDivElement>(null);
-  // Mobile / small-tablet layout refs (image -> live site cross-fade while scrolling)
   const mobileDeviceRef = useRef<HTMLDivElement>(null);
   const mobileImageRef = useRef<HTMLDivElement>(null);
   const mobileBrowserRef = useRef<HTMLDivElement>(null);
   const didInitialScrollReset = useRef(false);
-  // Power-on animation refs (pointer, ripple, boot screen) for the desktop stage and the mobile layout
   const desktopPower = usePowerRefs();
   const mobilePower = usePowerRefs();
 
-  // Dynamic Tablet Showcase Configuration State
   const [tabletConfig, setTabletConfig] = useState<TabletShowcaseConfig>(
     initialTabletData || DEFAULT_TABLET_SHOWCASE_DATA
   );
 
-  // "Explore more" button under the project list (label / link / on-off come from the admin dashboard)
   const exploreMore = { ...DEFAULT_EXPLORE_MORE_BUTTON, ...(tabletConfig?.exploreMoreButton || {}) };
   const exploreMoreAction = exploreMore.enabled ? exploreMore : null;
 
@@ -126,8 +452,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
       ? tabletConfig.projects
       : SHOWCASE_PROJECTS;
 
-  // Active project is tracked by ID and always derived from the current list,
-  // so editing a project's URL in the CMS is reflected immediately (no stale copy).
   const [activeProjectId, setActiveProjectId] = useState<string>(() => {
     if (tabletConfig?.defaultProjectId && projectsList.some((p) => p.id === tabletConfig.defaultProjectId)) {
       return tabletConfig.defaultProjectId;
@@ -143,15 +467,9 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
 
   const setActiveProject = (p: ShowcaseProject) => setActiveProjectId(p.id);
 
-  // Device preview is fully AUTOMATIC (no switcher):
-  //   phone screens (< 640px)  -> phone frame
-  //   everything else          -> the original tablet frame
-  // It follows the screen live, so rotating a phone or switching the device in Chrome DevTools updates it.
   const { device: autoDevice, ready: deviceReady, isCompact } = useAutoDevice();
   const previewDevice: DeviceType = autoDevice;
 
-  // The embedded browser only starts loading its first site once the visitor starts scrolling,
-  // so the "Connecting to Live Project..." state is actually seen inside the tablet.
   const [browserActive, setBrowserActive] = useState(false);
   const browserActiveRef = useRef(false);
   const activateBrowser = () => {
@@ -160,13 +478,9 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
     setBrowserActive(true);
   };
 
-  // Interactivity state for Estimator in Hero
   const [projectScope, setProjectScope] = useState<"mvp" | "scale">("mvp");
-
-  // Dynamic Landing Content State
   const [heroData, setHeroData] = useState<any>(initialData || null);
 
-  // Dynamic Testimonial Ratings State
   const [ratingStats, setRatingStats] = useState<{
     avgRating: string;
     totalReviews: number;
@@ -182,7 +496,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
     ],
   });
 
-  // Fetch dynamic Hero & Tablet showcase landing configuration & real testimonials
   useEffect(() => {
     async function loadDynamicHeroData() {
       try {
@@ -231,23 +544,18 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
             });
           }
         }
-      } catch (err) {
-        // Keep initial ratingStats
-      }
+      } catch {}
 
-      // Content may have changed height -> re-measure pin positions after React commits
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }
 
     loadDynamicHeroData();
 
-    // Re-pull the latest config whenever the visitor / admin comes back to this tab
     const handleVisibility = () => {
       if (document.visibilityState === "visible") loadDynamicHeroData();
     };
     document.addEventListener("visibilitychange", handleVisibility);
 
-    // BroadcastChannel sync across tabs for instant admin preview
     const handleBroadcast = (e: MessageEvent) => {
       if (e.data) {
         if (e.data.hero) setHeroData(e.data.hero);
@@ -283,11 +591,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
   const estimatedWeeks = projectScope === "mvp" ? mvpWeeks : scaleWeeks;
   const pillars = currentHero.pillars || DEFAULT_LANDING_DATA.hero.pillars;
 
-  // Master GSAP ScrollTrigger Sequence
   useIsomorphicLayoutEffect(() => {
-    // The scrubbed timeline animates from its start pose toward wherever the page is scrolled.
-    // If the browser restores a mid-page scroll position on refresh, the tablet visibly "flies"
-    // from the hero pose to that point. Start from the top instead.
     if (typeof window !== "undefined") {
       if ("scrollRestoration" in history) {
         history.scrollRestoration = "manual";
@@ -301,17 +605,15 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // DESKTOP EXPERIENCE (>= 1024px)
       mm.add("(min-width: 1024px)", () => {
         if (!experienceContainerRef.current || !pinStageRef.current || !tabletWrapperRef.current) {
           return;
         }
 
-        // Check prefers-reduced-motion
         const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const badgeLayers = gsap.utils.toArray<HTMLElement>(".hero-showcase-badge-layer", pinStageRef.current);
 
         if (prefersReducedMotion) {
-          // If reduced motion requested, set straight static position
           gsap.set(tabletWrapperRef.current, {
             x: -25,
             y: 12,
@@ -326,6 +628,7 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           gsap.set(tabletWrapperRef.current.querySelector(".tablet-3d-tilted"), { "--tablet-extrude": 0 });
           activateBrowser();
           gsap.set(developerImageRef.current, { autoAlpha: 0 });
+          gsap.set(badgeLayers, { autoAlpha: 0 });
           gsap.set(desktopPower.boot.current, { autoAlpha: 0 });
           gsap.set(browserScreenRef.current, { autoAlpha: 1, pointerEvents: "auto" });
           gsap.set(projectRailRef.current, { autoAlpha: 1, pointerEvents: "auto", x: 0 });
@@ -333,14 +636,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           return;
         }
 
-        // Initial 3D Isometric State on Right Column of Hero
-        // Strictly contained inside right margin matching navbar Quick Enquiry button
-        // NOTE: no transformPerspective here - the parent wrapper already sets perspective: 1200.
-        // Adding it again stacked two perspectives and shifted the tablet on hydration.
-        // Explicitly zero the components GSAP would otherwise "inherit" by decomposing the CSS matrix.
-        // Without skewX/skewY: 0, a leftover ~1.8deg skewX survived to the final flat pose and made
-        // the tablet look sheared/tilted.
-        // Hero starts as the tilted 3D tablet (the desktop stage only ever shows the tablet)
         const initialPose = TABLET_INITIAL;
         const initialExtrude = 1;
 
@@ -358,21 +653,20 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
         if (tabletFrameEl) gsap.set(tabletFrameEl, { "--tablet-extrude": initialExtrude });
 
         gsap.set(developerImageRef.current, { autoAlpha: 1 });
+        gsap.set(badgeLayers, { autoAlpha: 1 });
         gsap.set(browserScreenRef.current, { autoAlpha: 0 });
         gsap.set(projectRailRef.current, { autoAlpha: 0, x: -35 });
         gsap.set(explorationHeaderRef.current, { autoAlpha: 0, y: -15 });
         gsap.set(ambientFloorGlowRef.current, { scale: 1, opacity: 0.5 });
         gsap.set(contactShadowRef.current, { scaleX: 1, opacity: 0.65 });
 
-        // Power-on sequence (pointer clicks the power button -> boot logo -> live website)
         const power = createPowerSequence({
           device: previewDevice,
           refs: desktopPower,
           browser: browserScreenRef.current,
-          onStart: activateBrowser, // website starts loading when the boot screen dissolves (loading state shows in the device)
+          onStart: activateBrowser,
         });
 
-        // Master ScrollTrigger timeline with scrub
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: experienceContainerRef.current,
@@ -382,7 +676,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
             scrub: 1.1,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            // Play the power-on once the hero image has started to fade; replay when scrolled back to the top
             onUpdate: (self) => {
               const t = self.progress * tl.duration();
               if (t > 0.4) power.start();
@@ -391,36 +684,37 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           },
         });
 
-        // ════════════════════════════════════════════════════════════════
-        // Phase 1: Morph from Hero to Centered iPad Browser (0.00 -> 0.35)
-        // ════════════════════════════════════════════════════════════════
         tl.to(
-          heroLeftRef.current,
-          {
-            autoAlpha: 0,
-            y: -50,
-            duration: 0.28,
-            ease: "power2.inOut",
-          },
+          badgeLayers,
+          { autoAlpha: 0, duration: 0.14, ease: "power2.in" },
           0
         )
           .to(
+            heroLeftRef.current,
+            {
+              autoAlpha: 0,
+              y: -50,
+              duration: 0.28,
+              ease: "power2.inOut",
+            },
+            0
+          )
+          .to(
             tabletWrapperRef.current,
             {
-              x: -25, // Smoothly glides beside project rail with clean ~70px gap
+              x: -25,
               y: 12,
-              scale: 1, // Smoothly expands to bigger size filling exploration stage (Image 2)
+              scale: 1,
               rotateX: 0,
               rotateY: 0,
               rotateZ: 0,
               skewX: 0,
               skewY: 0,
-              duration: 0.28, // fully flat well before the pinned "hold" phase starts
+              duration: 0.28,
               ease: "power2.inOut",
             },
             0
           )
-          // Fade the 3D slab thickness/shadow out with the tilt so the flat tablet looks flat
           .to(
             tabletFrameEl,
             {
@@ -430,7 +724,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
             },
             0
           )
-          // Cross-fade developer image into iPad Browser
           .to(
             developerImageRef.current,
             {
@@ -440,7 +733,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
             },
             0.12
           )
-          // Reveal Exploration Header & Side Project Rail
           .to(
             explorationHeaderRef.current,
             {
@@ -462,7 +754,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
             },
             0.18
           )
-          // Enhance Ambient Floor Glow for Centered Browser
           .to(
             ambientFloorGlowRef.current,
             {
@@ -481,20 +772,9 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
             },
             0
           )
-
-          // ════════════════════════════════════════════════════════════════
-          // Phase 2: Pinned Exploration Hold Range (0.35 -> 0.85)
-          // Pinned hold so visitor can interact, click links & switch projects
-          // ════════════════════════════════════════════════════════════════
           .to({}, { duration: 0.5 })
-
-          // Phase 3 (no blank exit): the stage is NOT faded out any more. Previously the tablet,
-          // header and rail were faded to 0 while the section was still pinned, which left a full
-          // empty screen before the next section. Now the pin simply releases at the end of the
-          // hold and the fully visible stage scrolls up while the next section slides in below it.
           .to({}, { duration: 0.02 });
 
-        // Refresh ScrollTrigger after initial hydration/render settles on hard refresh
         const refresh = () => ScrollTrigger.refresh();
         const refreshTimer = setTimeout(refresh, 120);
         window.addEventListener("load", refresh);
@@ -506,9 +786,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
         };
       });
 
-      // MOBILE / SMALL TABLET EXPERIENCE (< 1024px)
-      // The device first shows the hero image. While the visitor scrolls it into the middle of the
-      // screen it straightens up and cross-fades into the live website (inside the SAME device frame).
       mm.add("(max-width: 1023px)", () => {
         if (!mobileDeviceRef.current || !mobileImageRef.current || !mobileBrowserRef.current) return;
 
@@ -539,7 +816,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
             scrub: 0.6,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
-              // device is nearly in view -> press the power button; scrolled back up -> reset
               if (self.progress > 0.4) power.start();
               else if (self.progress < 0.1) power.reset();
             },
@@ -556,12 +832,9 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
     }, experienceContainerRef);
 
     return () => ctx.revert();
-    // Rebuilt when the device changes, because the frame (and the layers inside it) is replaced.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [previewDevice, deviceReady]);
 
-  // Image layer + live-website layer shown inside the selected device.
-  // The same markup is used by the pinned desktop stage and by the stacked mobile layout.
   const renderDeviceLayers = (
     imageRef: RefObject<HTMLDivElement>,
     browserRef: RefObject<HTMLDivElement>,
@@ -569,7 +842,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
     power: PowerRefs
   ) => (
     <>
-      {/* Layer 1: hero image (initial state) */}
       <div
         ref={imageRef}
         className="absolute inset-0 w-full h-full z-10 transition-opacity duration-300 opacity-100"
@@ -579,10 +851,8 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
       </div>
 
-      {/* Layer 3: boot screen shown while the device "wakes up" (above the website until it is revealed) */}
       <BootScreen refs={power} />
 
-      {/* Layer 2: live website browser */}
       <div
         ref={browserRef}
         className={`absolute inset-0 w-full h-full z-10 opacity-0 invisible pointer-events-none ${
@@ -607,20 +877,17 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
       ref={experienceContainerRef}
       className="relative w-full overflow-hidden transition-colors duration-300 bg-[#ffffff] dark:bg-[#0b0d22] text-slate-900 dark:text-slate-100"
     >
-      {/* Background Graphic Grid */}
+      <style>{HERO_BADGE_CSS}</style>
+
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#0000000a_1px,transparent_1px),linear-gradient(to_bottom,#0000000a_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff0d_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0d_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,#000_60%,transparent_100%)]" />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[550px] w-[850px] rounded-full bg-gradient-to-tr from-violet-500/[0.09] via-indigo-500/[0.06] to-blue-400/[0.03] dark:from-violet-600/30 dark:via-indigo-500/20 dark:to-purple-500/15 blur-[130px]" />
       </div>
 
-      {/* ══════════════════════════════════════════════════════════════
-          DESKTOP & PINNED STAGE (GSAP ScrollTrigger on lg+)
-          ══════════════════════════════════════════════════════════════ */}
       <div
         ref={pinStageRef}
         className="hidden lg:flex min-h-screen w-full relative flex-col justify-center items-center overflow-hidden pt-20 pb-12"
       >
-        {/* 1. Live Exploration Header (Revealed on Scroll in Phase 2) */}
         <div
           ref={explorationHeaderRef}
           className="absolute top-[96px] sm:top-[104px] lg:top-[108px] left-0 right-0 z-30 pointer-events-none opacity-0 invisible"
@@ -632,7 +899,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
                 <TabletBadgeIcon name={tabletConfig?.badgeIcon} className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
                 <span>{tabletConfig?.badge || "Interactive Production Sandbox"}</span>
               </div>
-              {/* mouse pointer that flies to the power button */}
               <PowerCursorHome refs={desktopPower} />
               <h2 className="section-title text-ink dark:text-white text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight">
                 {tabletConfig?.title || "Explore Deployed"}{" "}
@@ -647,11 +913,8 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           </div>
         </div>
 
-        {/* 2. Main Container with Hero Left Column & Tablet Center */}
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 w-full relative flex items-center justify-between">
-          {/* ================= HERO LEFT COLUMN (Visible at scroll 0) ================= */}
           <div ref={heroLeftRef} className="w-full max-w-[520px] lg:max-w-[530px] z-20 space-y-5">
-            {/* Top Badge */}
             <div className="inline-flex max-w-full">
               <div className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-xs border border-violet-200/80 bg-violet-50/90 dark:border-white/[0.08] dark:bg-white/[0.04] px-3.5 py-1 text-fluid-2xs font-semibold uppercase tracking-[0.06em] text-violet-600 dark:text-violet-300">
                 <Zap className="h-3.5 w-3.5 shrink-0 text-violet-600 dark:text-violet-300 animate-pulse" />
@@ -667,7 +930,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               </div>
             </div>
 
-            {/* Main Headline */}
             <h1 className="hero-title text-slate-900 dark:text-white">
               {currentHero.title || "Empowering Business with"}{" "}
               <span className="bg-gradient-to-r from-orange-500 via-amber-500 to-violet-600 dark:from-orange-400 dark:via-amber-400 dark:to-violet-400 bg-clip-text text-transparent">
@@ -675,13 +937,11 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               </span>
             </h1>
 
-            {/* Subtitle */}
             <p className="max-w-[640px] hero-subtitle text-slate-600 dark:text-slate-300 font-normal">
               {currentHero.subtitle ||
                 "We build high-performance web apps, scalable cloud platforms, and custom enterprise AI solutions tailored to drive exponential business growth."}
             </p>
 
-            {/* Value Pillars */}
             {pillars && pillars.length > 0 && (
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-slate-700 dark:text-slate-300 font-medium">
                 {pillars.map((pillarText: string, idx: number) => (
@@ -693,14 +953,13 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               </div>
             )}
 
-            {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
-         <Link href={currentHero.primaryCtaLink || "/contact"}>
-  <Button variant="primary" size="default" className="rounded-sm shadow-xs font-semibold gap-2">
-    <span>{currentHero.primaryCtaText || "Schedule Consultation"}</span>
-    <ArrowRight className="h-4 w-4" />
-  </Button>
-</Link>
+              <Link href={currentHero.primaryCtaLink || "/contact"}>
+                <Button variant="primary" size="default" className="rounded-sm shadow-xs font-semibold gap-2">
+                  <span>{currentHero.primaryCtaText || "Schedule Consultation"}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
               <Link href={currentHero.secondaryCtaLink || "/case-studies"}>
                 <Button variant="outline" size="default" className="rounded-sm font-semibold">
                   <span>{currentHero.secondaryCtaText || "Explore Our Work"}</span>
@@ -708,7 +967,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               </Link>
             </div>
 
-            {/* Instant Estimator Widget */}
             <div className="p-4 sm:p-5 rounded-md border border-slate-200/80 dark:border-white/[0.08] bg-white/70 dark:bg-white/[0.02] backdrop-blur-md shadow-xs max-w-lg">
               <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100 dark:border-slate-800/80">
                 <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -755,7 +1013,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               </div>
             </div>
 
-            {/* Verified Reviews Social Proof */}
             <div className="pt-2 flex items-center gap-3">
               <div className="flex -space-x-2">
                 {ratingStats.avatars.map((avatar, idx) => (
@@ -780,7 +1037,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
             </div>
           </div>
 
-          {/* ================= SIDE PROJECT LINKS (Revealed on Scroll beside iPad) ================= */}
           <div
             ref={projectRailRef}
             className="absolute left-4 sm:left-6 lg:left-8 top-[252px] bottom-16 w-[220px] z-20 pointer-events-none opacity-0 invisible flex items-start"
@@ -797,10 +1053,12 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           </div>
         </div>
 
-        {/* ================= THE ANIMATED TABLET BROWSER CONTAINER ================= */}
-          {/* Now a direct child of the pinned stage (not of the hero-copy column), so it is centred on the
-              viewport-high stage and cannot shift when the hero text height changes. */}
-          <div className="absolute inset-0 pt-20 pb-12 pointer-events-none">
+        {/* Top-left badge behind tablet (z-10) + bottom-right behind-tablet pass (z-10) */}
+        <TopLeftBadgeLayer hero={currentHero} ready={deviceReady} />
+        <BottomRightWrapAroundBadge hero={currentHero} ready={deviceReady} />
+
+        {/* Tablet frame (z-20) */}
+        <div className="absolute inset-0 z-20 pt-20 pb-12 pointer-events-none">
           <div
             className="container mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-end"
             style={{ perspective: 1200 }}
@@ -815,21 +1073,18 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
                 transform: TABLET_INITIAL_CSS,
               }}
             >
-              {/* Ambient Floor Glow */}
               <div
                 ref={ambientFloorGlowRef}
                 className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 w-[88%] h-16 bg-gradient-to-r from-violet-500/20 via-indigo-500/25 to-purple-500/15 dark:from-violet-600/50 dark:via-indigo-500/60 dark:to-purple-600/40 blur-2xl dark:blur-3xl rounded-[100%]"
                 aria-hidden="true"
               />
 
-              {/* Soft Floor Contact Shadow */}
               <div
                 ref={contactShadowRef}
                 className="pointer-events-none absolute -bottom-3 left-1/2 -translate-x-1/2 w-[82%] h-6 bg-slate-900/15 dark:bg-black/75 blur-md dark:blur-xl rounded-[100%]"
                 aria-hidden="true"
               />
 
-              {/* Device frame (tablet; phone frames are used only in the mobile layout) holding the hero image and the live site */}
               <DeviceShell
                 device={previewDevice}
                 frameClassName="tablet-3d-tilted shadow-2xl"
@@ -838,19 +1093,14 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
               >
                 {renderDeviceLayers(developerImageRef, browserScreenRef, browserActive && !isCompact, desktopPower)}
               </DeviceShell>
-              {/* Power button anchor + flying pointer */}
               <PowerOnHand device={previewDevice} refs={desktopPower} />
             </div>
           </div>
-          </div>
+        </div>
       </div>
 
-      {/* ══════════════════════════════════════════════════════════════
-          MOBILE & TABLET VIEW (< 1024px)
-          Streamlined stacked layout without horizontal overflow
-          ══════════════════════════════════════════════════════════════ */}
+      {/* MOBILE & TABLET VIEW (< 1024px) */}
       <div className="lg:hidden w-full pt-20 pb-16 space-y-10">
-        {/* Mobile Hero Content */}
         <div className="container mx-auto px-4 sm:px-6">
           <div className="space-y-6 text-left">
             <div className="inline-flex items-center gap-2 rounded-xs border border-violet-200/80 dark:border-white/[0.08] bg-violet-50/80 dark:bg-white/[0.04] px-3 py-1.5 text-xs font-bold text-violet-700 dark:text-violet-300">
@@ -886,7 +1136,6 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
           </div>
         </div>
 
-        {/* Mobile Centered iPad Mini-Browser */}
         <div className="container mx-auto px-4 sm:px-6">
           <div className="mb-4 text-left space-y-1">
             <div className="section-badge mb-2 inline-flex items-center gap-1.5 rounded-xs border border-violet-200/80 dark:border-white/[0.08] bg-violet-50 dark:bg-white/[0.04] px-2.5 py-1 text-violet-600 dark:text-violet-300 text-[11px] font-semibold uppercase tracking-[0.06em]">
@@ -923,14 +1172,16 @@ export default function ScrollTabletExperience({ initialData, initialTabletData 
                 >
                   {renderDeviceLayers(mobileImageRef, mobileBrowserRef, browserActive && isCompact, mobilePower)}
                 </DeviceShell>
-                {/* Power button anchor + flying pointer */}
                 <PowerOnHand device={previewDevice} refs={mobilePower} />
               </>
             )}
           </div>
         </div>
 
-        {/* Mobile Project Selector Below Tablet */}
+        <div className="container mx-auto px-4 sm:px-6">
+          <HeroShowcaseBadgesRow hero={currentHero} />
+        </div>
+
         <div className="container mx-auto px-4 sm:px-6">
           <div className="max-w-[620px] mx-auto">
             <LiveProjectList

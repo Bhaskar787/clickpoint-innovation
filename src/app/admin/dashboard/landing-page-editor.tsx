@@ -68,6 +68,7 @@ import {
 import { ShowcaseProject } from "@/data/showcase-projects";
 import { SERVICES_DATA, INDUSTRIES_DATA } from "@/data/landing-data";
 import { IndustryIcon, ServiceIcon } from "@/components/ui/industry-icon";
+import { ShowcaseBadgeIcon, SHOWCASE_BADGE_ICONS } from "@/components/ui/showcase-badge-icon";
 
 /** Optional portrait screenshot used in the phone (mobile) view when the site blocks embedding. */
 function MobilePreviewUploader({ imageUrl, onImageChange }: { imageUrl: string; onImageChange: (url: string) => void }) {
@@ -3287,23 +3288,6 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                      Showcase Window Title Label
-                    </label>
-                    <input
-                      type="text"
-                      value={landingData.hero?.showcaseTitle || "clickpoint-studio-v2.ts"}
-                      onChange={(e) =>
-                        setLandingData({
-                          ...landingData,
-                          hero: { ...landingData.hero, showcaseTitle: e.target.value },
-                        })
-                      }
-                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-mono font-bold"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       Top-Left Badge Label
                     </label>
                     <input
@@ -3340,6 +3324,33 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      Top-Left Badge Icon
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white">
+                        <ShowcaseBadgeIcon name={landingData.hero?.showcaseBadgeTopLeftIcon} fallback="activity" className="h-4 w-4" />
+                      </span>
+                      <select
+                        value={landingData.hero?.showcaseBadgeTopLeftIcon || "activity"}
+                        onChange={(e) =>
+                          setLandingData({
+                            ...landingData,
+                            hero: { ...landingData.hero, showcaseBadgeTopLeftIcon: e.target.value },
+                          })
+                        }
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold cursor-pointer"
+                      >
+                        {Object.entries(SHOWCASE_BADGE_ICONS).map(([key, { label }]) => (
+                          <option key={key} value={key}>
+                            {label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       Bottom-Right Badge Label
                     </label>
                     <input
@@ -3372,6 +3383,33 @@ export default function LandingPageEditor({ sectionId, onCloseSection }: Landing
                       }
                       className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold"
                     />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      Bottom-Right Badge Icon
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white">
+                        <ShowcaseBadgeIcon name={landingData.hero?.showcaseBadgeBottomRightIcon} fallback="sparkles" className="h-4 w-4" />
+                      </span>
+                      <select
+                        value={landingData.hero?.showcaseBadgeBottomRightIcon || "sparkles"}
+                        onChange={(e) =>
+                          setLandingData({
+                            ...landingData,
+                            hero: { ...landingData.hero, showcaseBadgeBottomRightIcon: e.target.value },
+                          })
+                        }
+                        className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b0f19] px-3.5 py-2 text-xs font-bold cursor-pointer"
+                      >
+                        {Object.entries(SHOWCASE_BADGE_ICONS).map(([key, { label }]) => (
+                          <option key={key} value={key}>
+                            {label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
                   <div className="md:col-span-2">
